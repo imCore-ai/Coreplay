@@ -205,6 +205,7 @@ MainWindow::MainWindow() {
     QSettings st;
     if (!restoreGeometry(st.value("win/geometry").toByteArray())) resize(1280, 800);
     restoreState(st.value("win/state").toByteArray());
+    playlistDock_->hide();  // the shelf starts off every time, whatever the last session left
     volume_ = st.value("audio/volume", 100).toInt();
     muted_ = st.value("audio/muted", false).toBool();
     repeat_ = Repeat(st.value("play/repeat", int(Repeat::All)).toInt());  // loop is on unless turned off
@@ -459,7 +460,7 @@ void MainWindow::buildUi() {
     playlistDock_->setWidget(playlist_);
     playlistDock_->setAllowedAreas(Qt::BottomDockWidgetArea | Qt::TopDockWidgetArea);
     addDockWidget(Qt::BottomDockWidgetArea, playlistDock_);
-    playlistDock_->hide();  // off until shown (Ctrl+7, View > Shelf); then as the user left it
+    playlistDock_->hide();  // off until shown (Ctrl+7, View > Shelf)
     // A click or a scrub on the shelf: the viewer goes there.
     connect(playlist_, &Playlist::seekRequested, this, [this](int row, int seg, double t) {
         const Segments segs = playlist_->segmentsAt(row);

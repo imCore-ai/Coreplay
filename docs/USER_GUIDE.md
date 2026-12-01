@@ -131,7 +131,7 @@ Subtitles show on movies, not on image sequences.
 
 ## Shelf
 
-The playlist is a shelf along the bottom of the window (Ctrl+7 shows or hides it), as in
+The playlist is a shelf along the bottom of the window (off at start; Ctrl+7 shows or hides it), as in
 QuickTime Player: each clip is a filmstrip as wide as it is long, with frames from along it.
 Drop files or folders on it (a folder adds its movies and sequences, and the sequences one
 folder down). A drop on the video opens (replaces the shelf); Shift+drop appends.
