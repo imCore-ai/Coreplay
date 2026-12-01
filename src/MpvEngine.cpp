@@ -332,7 +332,7 @@ MpvEngine::MpvEngine(QWidget* parentWidget, QObject* parent) : Engine(parent) {
     mpv_observe_property(mpv_, 0, "container-fps", MPV_FORMAT_DOUBLE);
     mpv_observe_property(mpv_, 0, "dwidth", MPV_FORMAT_INT64);
     mpv_observe_property(mpv_, 0, "dheight", MPV_FORMAT_INT64);
-    mpv_observe_property(mpv_, 0, "chapter-list", MPV_FORMAT_NONE);
+    mpv_observe_property(mpv_, 0, "chapter-list", MPV_FORMAT_NODE);  // the list comes with the event
     mpv_set_wakeup_callback(mpv_, [](void* ctx) {
         auto* self = static_cast<MpvEngine*>(ctx);
         QMetaObject::invokeMethod(self, [self] { self->drainEvents(); }, Qt::QueuedConnection);
@@ -399,6 +399,27 @@ void MpvEngine::drainEvents() {
                 } else if (name == "eof-reached") {
                     if (has && *static_cast<int*>(p->data)) emit endReached();
                 } else if (name == "chapter-list") {
+                    // Kept from the event: read back synchronously at every file load (for the
+                    // seek bar's marks), it held the GUI thread while mpv opened the next clip,
+                    // and the picture stopped for ~0.4 s between two clips.
+                    chapters_.clear();
+                    if (p->format == MPV_FORMAT_NODE && p->data) {
+                        const mpv_node* list = static_cast<mpv_node*>(p->data);
+                        if (list->format == MPV_FORMAT_NODE_ARRAY)
+                            for (int i = 0; i < list->u.list->num; ++i) {
+                                const mpv_node& m = list->u.list->values[i];
+                                if (m.format != MPV_FORMAT_NODE_MAP) continue;
+                                Chapter c;
+                                for (int k = 0; k < m.u.list->num; ++k) {
+                                    const QByteArray key(m.u.list->keys[k]);
+                                    const mpv_node& v = m.u.list->values[k];
+                                    if (key == "title" && v.format == MPV_FORMAT_STRING) c.title = QString::fromUtf8(v.u.string);
+                                    else if (key == "time" && v.format == MPV_FORMAT_DOUBLE) c.time = v.u.double_;
+                                    else if (key == "time" && v.format == MPV_FORMAT_INT64) c.time = double(v.u.int64);
+                                }
+                                chapters_ << c;
+                            }
+                    }
                     emit chaptersChanged();
                 } else if (name == "container-fps") {
                     const double f = has ? *static_cast<double*>(p->data) : 0.0;
@@ -448,37 +469,13 @@ void MpvEngine::drainEvents() {
                 } else if (!next_.isEmpty()) {  // mpv went on to the queued file by itself
                     const QString p = next_;
                     next_.clear();
+                    nextKey_.clear();
                     emit advanced(p);
                 }
                 break;
-            case MPV_EVENT_FILE_LOADED: {
-                // open() forgets the old file's length and rate, but mpv reports a property
-                // only when it differs from what it reported before: a next clip of the same
-                // length and rate (gap_a -> gap_b) sent nothing, and the length stayed 0
-                // (the frame number -1). Read them now that the file is open.
-                double d = 0, f = 0;
-                if (mpv_get_property(mpv_, "duration", MPV_FORMAT_DOUBLE, &d) >= 0 && d != dur_) {
-                    dur_ = d;
-                    emit durationChanged(dur_);
-                }
-                if (mpv_get_property(mpv_, "container-fps", MPV_FORMAT_DOUBLE, &f) >= 0 && (f > 0 || !comparing())) fps_ = f;
+            case MPV_EVENT_FILE_LOADED:
                 emit loaded();
                 break;
-            }
-            case MPV_EVENT_VIDEO_RECONFIG: {
-                // The picture size, for the same reason (open() forgot it; the same size again
-                // sends no dwidth / dheight change).
-                int64_t w = 0, h = 0;
-                mpv_get_property(mpv_, "dwidth", MPV_FORMAT_INT64, &w);
-                mpv_get_property(mpv_, "dheight", MPV_FORMAT_INT64, &h);
-                const QSize shown{int(w), int(h)};
-                if (shown != size_ && !shown.isEmpty()) {
-                    size_ = shown;
-                    syncCompareView();
-                    emit mediaSizeChanged();
-                }
-                break;
-            }
             case MPV_EVENT_END_FILE: {
                 auto* ef = static_cast<mpv_event_end_file*>(e->data);
                 if (ef->reason == MPV_END_FILE_REASON_ERROR)
@@ -496,32 +493,58 @@ static QString target(const QString& path) {
     return Link::isRemote(path) ? path : QFileInfo(path).absoluteFilePath();
 }
 
-bool MpvEngine::open(const QString& path) {
+bool MpvEngine::open(const QString& path) { return openPiece(path, -1, -1); }
+
+// mpv's own per-file options for a piece: it starts at `start` and ends at `end` by itself, so
+// the next queued piece follows with no stop (gapless), as whole files do.
+static QString pieceOptions(double start, double end) {
+    QStringList o;
+    if (start > 0) o << "start=" + QString::number(start, 'f', 6);
+    if (end >= 0) o << "end=" + QString::number(end, 'f', 6);
+    return o.join(',');
+}
+
+bool MpvEngine::openPiece(const QString& path, double start, double end) {
     if (comparing() || cmpLeaving_) {
         cmpPath_.clear();
         cmpLeaving_ = false;
         view_->setCompare(CompareView{}, {});
     }
-    pos_ = dur_ = fps_ = 0;
-    size_ = {};
+    // The length, rate and picture size are NOT forgotten here: mpv reports a property only
+    // when it differs from what it last reported (a file not open yet reports "none", which
+    // clears it). Cleared here, a next clip of the same length and rate (gap_a -> gap_b) got no
+    // report and showed length 0; read back instead (synchronously, while mpv opened the
+    // file), the picture held on the new clip's first frame for ~0.6 s.
+    pos_ = 0;
     next_.clear();
+    nextKey_.clear();
     ++expectStarts_;
-    command({"loadfile", target(path), "replace"});  // also empties the queue
+    const QString opts = pieceOptions(start, end);
+    if (opts.isEmpty()) command({"loadfile", target(path), "replace"});  // also empties the queue
+    else command({"loadfile", target(path), "replace", "-1", opts});
     setPaused(false);
     return true;
 }
 
 void MpvEngine::close() {
     next_.clear();
+    nextKey_.clear();
     command({"stop"});
 }
 
-void MpvEngine::setNext(const QString& path) {
+void MpvEngine::setNext(const QString& path) { setNextPiece(path, -1, -1); }
+
+void MpvEngine::setNextPiece(const QString& path, double start, double end) {
     if (comparing() && !path.isEmpty()) return;  // no go-on while comparing
-    if (path == next_) return;
+    const QString opts = path.isEmpty() ? QString() : pieceOptions(start, end);
+    const QString key = path.isEmpty() ? QString() : path + '|' + opts;
+    if (key == nextKey_) return;
+    nextKey_ = key;
     next_ = path;
     command({"playlist-clear"});  // keeps the current file
-    if (!path.isEmpty()) command({"loadfile", target(path), "append"});
+    if (path.isEmpty()) return;
+    if (opts.isEmpty()) command({"loadfile", target(path), "append"});
+    else command({"loadfile", target(path), "append", "-1", opts});
 }
 
 // paused_ takes the new state at once; mpv's own report (the "pause" observer) confirms it.
@@ -568,24 +591,12 @@ void MpvEngine::adjustSubScale(double d) { command({"add", "sub-scale", QString:
 void MpvEngine::gotoSub(int dir) { command({"sub-seek", QString::number(dir >= 0 ? 1 : -1)}); }
 
 bool MpvEngine::chapterStep(int dir) {
-    int64_t n = 0;
-    if (mpv_get_property(mpv_, "chapters", MPV_FORMAT_INT64, &n) < 0 || n <= 0) return false;
+    if (chapters_.isEmpty()) return false;
     command({"add", "chapter", dir >= 0 ? "1" : "-1"});
     return true;
 }
 
-QList<Chapter> MpvEngine::chapters() const {
-    QList<Chapter> out;
-    int64_t n = 0;
-    if (mpv_get_property(mpv_, "chapter-list/count", MPV_FORMAT_INT64, &n) < 0) return out;
-    for (int64_t i = 0; i < n; ++i) {
-        Chapter c;
-        c.title = getString(QString("chapter-list/%1/title").arg(i).toUtf8().constData());
-        mpv_get_property(mpv_, QString("chapter-list/%1/time").arg(i).toUtf8().constData(), MPV_FORMAT_DOUBLE, &c.time);
-        out << c;
-    }
-    return out;
-}
+QList<Chapter> MpvEngine::chapters() const { return chapters_; }
 
 int MpvEngine::chapter() const {
     int64_t c = -1;
@@ -647,10 +658,16 @@ void MpvEngine::applyShaders() {
     if (!gradeShader_.isEmpty()) list << QDir::fromNativeSeparators(gradeShader_);
     if (!channelShader_.isEmpty()) list << QDir::fromNativeSeparators(channelShader_);
 #ifdef Q_OS_WIN
-    setProp("glsl-shaders", list.join(';'));
+    const QString value = list.join(';');
 #else
-    setProp("glsl-shaders", list.join(':'));
+    const QString value = list.join(':');
 #endif
+    // Setting the list rebuilds mpv's shaders, also when it is the same list. Every clip
+    // change set it again (grade, channel), and between two clips the picture held on the
+    // new clip's first frame for ~0.6 s.
+    if (value == shadersSet_) return;
+    shadersSet_ = value;
+    setProp("glsl-shaders", value);
 }
 
 void MpvEngine::setCompareView(const CompareView& c) {

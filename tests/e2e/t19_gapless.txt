@@ -8,6 +8,8 @@ wait 4600
 expect playlist.current == 1
 expect title == gap_b.mp4 - Coreplay
 expect switch.last has gapless
+# no stop between two movies (it was ~0.6 s: reads of mpv on the GUI thread at the file change)
+expect switch.gapMs < 100
 state
 until playlist.current == 2 6000
 until engine == seq 3000

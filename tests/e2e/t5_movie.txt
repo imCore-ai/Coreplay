@@ -71,9 +71,9 @@ wait 400
 expect fullscreen == false
 expect menu.visible == true
 key Ctrl+7
-expect playlist.visible == false
-key Ctrl+7
 expect playlist.visible == true
+key Ctrl+7
+expect playlist.visible == false
 key 1
 expect menu.visible == false
 expect seekbar.visible == false

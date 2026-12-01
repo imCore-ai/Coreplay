@@ -5,6 +5,9 @@
 open $MEDIA/gap_a.mp4|$MEDIA/gap_b.mp4|$MEDIA/cmp_red.mp4
 until engine == mpv 5000
 expect playlist.count == 3
+# off by default; Ctrl+7 shows it, at the bottom
+expect playlist.visible == false
+key Ctrl+7
 expect playlist.visible == true
 expect shelf.area == bottom
 until shelf.withThumb == 3 15000

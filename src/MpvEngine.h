@@ -104,6 +104,9 @@ public:
     bool saveImage(const QString& path) override;
     QString info() const override;
     void setNext(const QString& path) override;
+    bool openPiece(const QString& path, double start, double end) override;
+    void setNextPiece(const QString& path, double start, double end) override;
+    bool rangesInEngine() const override { return true; }
     QStringList metadata() const override;
     QString property(const char* name) const { return getString(name); }
     void setLut(const QString& shaderPath);   // empty = no LUT (see Lut::bakeMpvShader)
@@ -137,6 +140,9 @@ private:
     QString gradeShader_;   // the current grade shader file ("" = no grade)
     int gradeSlot_ = 0;
     QString next_;               // queued in mpv's playlist after the current file
+    QList<Chapter> chapters_;     // from the chapter-list event (no reads at a file change)
+    QString shadersSet_;          // the glsl-shaders list last given to mpv
+    QString nextKey_;  // next_ with its piece range (a change re-queues)
     QString cmpPath_;            // B, while comparing
     CompareView cmpView_;
     ViewTransform xf_;

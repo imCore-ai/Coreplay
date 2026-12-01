@@ -459,6 +459,7 @@ void MainWindow::buildUi() {
     playlistDock_->setWidget(playlist_);
     playlistDock_->setAllowedAreas(Qt::BottomDockWidgetArea | Qt::TopDockWidgetArea);
     addDockWidget(Qt::BottomDockWidgetArea, playlistDock_);
+    playlistDock_->hide();  // off until shown (Ctrl+7, View > Shelf); then as the user left it
     // A click or a scrub on the shelf: the viewer goes there.
     connect(playlist_, &Playlist::seekRequested, this, [this](int row, int seg, double t) {
         const Segments segs = playlist_->segmentsAt(row);
@@ -1036,7 +1037,7 @@ void MainWindow::connectEngine(Engine* e) {
         if (e != cur_) return;
         seekBar_->setPosition(s);
         playlist_->setPlayhead(seg_, s);
-        if (segOut_ >= 0 && !segEnding_ && !cur_->paused() && pendingIn_ < 0) {
+        if (segOut_ >= 0 && !segEnding_ && !cur_->paused() && pendingIn_ < 0 && !cur_->rangesInEngine()) {
             const double fps = cur_->fps().valid() ? cur_->fps().value() : 24.0;
             if (s >= segOut_ - 0.5 / fps) {
                 segEnding_ = true;
@@ -1044,9 +1045,11 @@ void MainWindow::connectEngine(Engine* e) {
             }
         }
         const qint64 now = wall_.elapsed();
-        if (switchOldEnd_ >= 0 && s > 0 && !cur_->paused()) {
-            // The first frame of the new clip started at (now - s): the gap is from the old end to it.
-            const double gapMs = (now - s * 1000.0 / std::max(0.01, rate_)) - switchOldEnd_;
+        const double from = std::max(0.0, segIn_);   // a cut piece starts at its in point
+        if (switchOldEnd_ >= 0 && s > from && !cur_->paused()) {
+            // The first frame of the new piece started at (now - (s - from)): the gap is from the
+            // old end to it.
+            const double gapMs = (now - (s - from) * 1000.0 / std::max(0.01, rate_)) - switchOldEnd_;
             lastSwitch_ = QString("%1 %2").arg(switchMode_).arg(qRound(gapMs));
             switchOldEnd_ = -1;
         }
@@ -1193,8 +1196,9 @@ void MainWindow::showLinkRefused() {
 void MainWindow::markSwitch(const char* mode) {
     switchMode_ = mode;
     // Where the old clip's last frame ended on the wall clock (only when it played to its end).
-    switchOldEnd_ = lastPosWall_ >= 0 && lastDur_ > 0 && lastDur_ - lastPos_ < 0.5
-                        ? lastPosWall_ + qint64((lastDur_ - lastPos_) * 1000.0 / std::max(0.01, rate_))
+    const double end = segOut_ >= 0 ? segOut_ : lastDur_;   // a cut piece ends at its out point
+    switchOldEnd_ = lastPosWall_ >= 0 && end > 0 && end - lastPos_ < 0.5
+                        ? lastPosWall_ + qint64((end - lastPos_) * 1000.0 / std::max(0.01, rate_))
                         : -1;
     lastPosWall_ = -1;
 }
@@ -1222,7 +1226,13 @@ void MainWindow::playRow(int row, int seg, double at) {
     segEnding_ = false;
     pendingIn_ = at >= 0 ? at : piece.in > 0 ? piece.in : -1;
     seekBar_->setClipRange(segIn_, segOut_);
-    cur_->open(path);
+    if (cur_->rangesInEngine()) {
+        // mpv starts and ends the piece itself (so the next one follows with no stop)
+        cur_->openPiece(path, at >= 0 ? at : piece.in, piece.out);
+        pendingIn_ = -1;
+    } else {
+        cur_->open(path);
+    }
     cur_->setAbLoop(-1, -1);
     if (cur_ == seq_) {
         // Sequences open on the clicked frame and play from there. A single image stays still.
@@ -1523,12 +1533,26 @@ QString MainWindow::testCompare(const QStringList& a) {
 
 // The engine went on to the queued clip by itself (gapless): the playlist follows.
 void MainWindow::onAdvanced(const QString& path) {
+    markSwitch("gapless");
+    // The piece that was queued (queueNext): its block and place in the block.
+    const Segments qs = playlist_->segmentsAt(queuedRow_);
+    if (queuedRow_ >= 0 && queuedSeg_ < qs.size() && qs[queuedSeg_].path == path) {
+        const int row = queuedRow_, seg = queuedSeg_;
+        queuedRow_ = -1;
+        beginRow(row, path);
+        seg_ = seg;
+        segIn_ = qs[seg].in;
+        segOut_ = qs[seg].out;
+        segEnding_ = false;
+        seekBar_->setClipRange(segIn_, segOut_);
+        if (abA_ < 0) cur_->setAbLoop(-1, -1);
+        return;
+    }
     const int n = playlist_->count();
     int row = playlist_->currentRow() + 1 < n ? playlist_->currentRow() + 1 : 0;
     if (playlist_->pathAt(row) != path)
         for (int i = 0; i < n; ++i)
             if (playlist_->pathAt(i) == path) { row = i; break; }
-    markSwitch("gapless");
     beginRow(row);
     if (abA_ < 0) cur_->setAbLoop(-1, -1);
 }
@@ -1539,32 +1563,43 @@ void MainWindow::queueNext() {
     if (!cur_) return;
     const int n = playlist_->count();
     const int row = playlist_->currentRow();
-    QString next;
-    // A clip that loops onto itself (Loop This File, or Loop Playlist with one clip) is
-    // looped by its engine. Queued as its own "next", an image sequence was decoded a
-    // second time into the gapless cache, and playback fell to ~9 fps.
-    const bool self = repeat_ == Repeat::One || (repeat_ == Repeat::All && n == 1);
-    // Pieces (cut or merged blocks) go on by themselves (onSegmentEnd), not by the engine.
-    auto plain = [this](int r) {
-        const Segments s = playlist_->segmentsAt(r);
-        return s.size() == 1 && s[0].whole();
-    };
-    if (row >= 0 && !plain(row)) {
-        cur_->setLoopFile(false);
-        cur_->setNext({});
-        return;
-    }
-    cur_->setLoopFile(self);
+    queuedRow_ = -1;
     // Also while comparing: without the engine's loop, a looping compare STOPPED at the end,
     // the playlist reopened A alone and compare then reopened B, so for about a second at
     // every loop B was black (a difference view showed A itself).
+    const Segments segs = playlist_->segmentsAt(row);
+    const bool plainSelf = segs.size() == 1 && segs[0].whole();
+    // A whole clip that loops onto itself (Loop This File, or Loop Playlist with one clip) is
+    // looped by its engine. Queued as its own "next", an image sequence was decoded a second
+    // time into the gapless cache, and playback fell to ~9 fps.
+    const bool self = plainSelf && (repeat_ == Repeat::One || (repeat_ == Repeat::All && n == 1));
+    cur_->setLoopFile(self);
     if (comparing_) return;
-    if (!self && row >= 0 && n > 0) {
-        const int r = row + 1 < n ? row + 1 : (repeat_ == Repeat::All ? 0 : -1);
-        const QString p = r >= 0 && plain(r) ? playlist_->pathAt(r) : QString();
-        if (!p.isEmpty() && SequenceScanner::isImageFile(p) == (cur_ == seq_)) next = p;
+    if (self || row < 0 || n == 0 || segs.isEmpty()) {
+        cur_->setNext({});
+        return;
     }
-    cur_->setNext(next);
+    // The piece after this one: the block's next piece, else the next block (or, looping, the
+    // block's first piece / the shelf's first block).
+    int r = -1, k = 0;
+    const int at = std::clamp(seg_, 0, int(segs.size()) - 1);
+    if (at + 1 < segs.size()) { r = row; k = at + 1; }
+    else if (repeat_ == Repeat::One) { r = row; k = 0; }
+    else if (row + 1 < n) r = row + 1;
+    else if (repeat_ == Repeat::All) r = 0;
+    const Segments ns = playlist_->segmentsAt(r);
+    if (r < 0 || ns.isEmpty() || SequenceScanner::isImageFile(ns[k].path) != (cur_ == seq_)) {
+        cur_->setNext({});   // nothing next, or another kind of clip: it reopens (onEnd)
+        return;
+    }
+    // An image sequence goes on by itself only from a whole sequence to a whole sequence.
+    if (cur_ == seq_ && !(plainSelf && ns[k].whole())) {
+        cur_->setNext({});
+        return;
+    }
+    queuedRow_ = r;
+    queuedSeg_ = k;
+    cur_->setNextPiece(ns[k].path, ns[k].in, ns[k].out);
 }
 
 void MainWindow::beginRow(int row, const QString& piecePath) {
@@ -3227,6 +3262,7 @@ QVariantMap MainWindow::testState() const {
     m["info.text"] = infoOverlay_->isVisible() ? infoOverlay_->text().replace('\n', " | ") : QString();
     m["info.metadata"] = cur_ ? cur_->metadata().size() : 0;
     m["switch.last"] = lastSwitch_;
+    m["switch.gapMs"] = lastSwitch_.section(' ', 1).toInt();
     // Speed probes (perf reset clears them).
     if (seq_) {
         const auto [n, ns] = seq_->cache()->decodeStats();

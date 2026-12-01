@@ -85,6 +85,14 @@ public:
     virtual QStringList metadata() const { return {}; }  // "key: value" tags of the file
     // Gapless playlists: the clip to go on to, with no stop, when this one ends ("" = none).
     virtual void setNext(const QString&) {}
+    // A piece of a clip (in / out seconds, -1 = its start / end). An engine that plays the
+    // range itself (rangesInEngine) stops at `end` and goes on to the queued piece with no stop.
+    virtual bool openPiece(const QString& path, double, double) { return open(path); }
+    virtual void setNextPiece(const QString& path, double start, double end) {
+        if (start < 0 && end < 0) setNext(path);
+        else setNext({});
+    }
+    virtual bool rangesInEngine() const { return false; }
 
 signals:
     void loaded();

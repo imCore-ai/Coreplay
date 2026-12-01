@@ -113,9 +113,9 @@ private:
     void removeSelected();
     void renderVideo(int what);       // Render Video window, opened on In and Out / Selected / Shelf
     struct RenderSource renderSource(int initial) const;
-    bool buildRenderJob(int what, const class RenderSettings& rs, const QString& output, bool burnSubs, int startNumber,
+    bool buildRenderJob(int what, const struct RenderSettings& rs, const QString& output, bool burnSubs, int startNumber,
                         struct ExportJob* out) const;
-    struct ExportJob renderJob(const Segments& pieces, const class RenderSettings& rs, const QString& output) const;
+    struct ExportJob renderJob(const Segments& pieces, const struct RenderSettings& rs, const QString& output) const;
     double pieceFps(const Segment& g) const;
     bool selectionPiece(Segment* g, QString* summary) const;   // Render In and Out's piece
     Segments shelfPieces() const;                                 // every block's pieces, in order
@@ -278,6 +278,7 @@ private:
     double rate_ = 1.0;
     double abA_ = -1, abB_ = -1;
     int seg_ = 0;                  // the piece of the playing block that plays
+    int queuedRow_ = -1, queuedSeg_ = 0;   // the piece the engine goes on to by itself (gapless)
     double segIn_ = -1, segOut_ = -1;
     double pendingIn_ = -1;        // seek here once the piece's file is open
     bool segEnding_ = false;       // its out point was reached (once per piece)

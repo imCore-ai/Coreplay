@@ -1,0 +1,41 @@
+# Clips on the shelf play into each other with no stop, as one movie: a cut clip's two pieces,
+# the next clip, the loop back to the first clip, and the pieces of a merged block.
+# switch.last = "<mode> <ms>"; switch.gapMs = the ms between one piece's end and the next's start.
+# While a clip changes, nothing polls the state (a poll reads mpv synchronously and would
+# itself stop the picture): fixed waits, then the checks, as in t19.
+open $MEDIA/gap_a.mp4|$MEDIA/gap_b.mp4
+until engine == mpv 5000
+mpvset pause yes
+until paused == true 2000
+mpvset time-pos 1.5
+until position ~ 1.5 2000
+key Ctrl+B
+expect playlist.count == 3
+# piece 1 of gap_a (0-1.5 s) -> piece 2 of gap_a (1.5 s-end, the same file) -> gap_b
+shelf play 0
+wait 2200
+expect playlist.current == 1
+expect seg.in ~ 1.5
+expect switch.last has gapless
+expect switch.gapMs < 100
+wait 1500
+expect playlist.current == 2
+expect switch.last has gapless
+expect switch.gapMs < 100
+# the end of the shelf goes on to its start (loop is on): no stop either
+wait 3000
+expect playlist.current == 0
+expect switch.last has gapless
+expect switch.gapMs < 100
+# a merged block (the second piece and gap_b): its pieces play into each other
+mpvset pause yes
+until paused == true 2000
+shelf select 1 2
+key Ctrl+M
+expect playlist.count == 2
+shelf play 1
+wait 2300
+expect seg.index == 1
+expect title has gap_b
+expect switch.last has gapless
+expect switch.gapMs < 100
