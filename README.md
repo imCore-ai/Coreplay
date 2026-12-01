@@ -75,20 +75,22 @@ or a difference view that shows only what changed.
 
 **07 · Grade while it plays.** Alt+G opens a translucent grading window over the picture:
 brightness, contrast, saturation, hue, gamma, and a tint for shadows, midtones and
-highlights. Save, Save As and Export bake the grade into the new file.
+highlights. Save, Save As and Render Video bake the grade into the new file.
 
-**08 · Export anything it plays.** Convert the clip, or just the A-B section, to a movie,
-an image sequence or audio. Frame counts, frame rates and durations stay exact; a missing
-frame is held, never dropped.
+**08 · Render anything it plays.** Render Video writes the clip between its in and out
+points (I / O), the clips selected on the shelf, or the whole shelf as one movie: to a movie,
+an image sequence or audio, at the quality or bitrate, size and frame rate you choose. Frame
+counts, frame rates and durations stay exact; a missing frame is held, never dropped.
 <br><sub>ProRes 422 / 4444 · DNxHR · H.264 / H.265 · AV1 · OpenEXR half / float · DPX 10 / 16-bit · TIFF · PNG 16-bit · WAV / FLAC</sub>
 
 **09 · A viewer for checking work.** Zoom with the wheel around the cursor, pan with the
 middle button, snap to 1:1 or Fit. Show the red, green or blue channel alone. Rotate the
 picture. Step frame by frame with the arrow keys.
 
-**10 · Subtitles and playlists.** Drop a subtitle file on a movie, style it live, and burn
-it in on export. Drop files and folders on the playlist; folders add their movies and
-sequences.
+**10 · A shelf of clips.** Clips sit along the bottom as filmstrips, as in QuickTime Player,
+with a playhead that follows the picture. Drag to reorder, Ctrl+B to cut at the playhead,
+Ctrl+M to merge, Alt+wheel to zoom. Drop a subtitle file on a movie, style it live, and burn
+it in on render.
 
 ## Your hands already know it.
 
@@ -101,7 +103,8 @@ picture, and change any of them in one small file: Coreplay reloads it when you 
 | Shift ← → | Jump 5 seconds | [ ] | Mark A / B |
 | PgUp PgDn | Previous / next clip in the folder | R G B | Red, green or blue channel |
 | Ctrl G | Go to a time or a frame | Ctrl Shift A | Compare A / B |
-| Alt G | Colour grading | Ctrl Shift E | Export |
+| Alt G | Colour grading | Ctrl Shift E | Render Video |
+| I O | In / out point | Ctrl B | Cut the clip at the playhead |
 | Alt Enter | Full screen | F1 | Every hotkey |
 
 ![Press F1 for every hotkey, over the picture](docs/images/hotkeys.png)

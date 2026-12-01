@@ -103,7 +103,7 @@ expect channel == 3
 expect mpv.hwdec-current != no
 key B
 # Right-click menu holds export, LUTs, rotation and subtitles before the main menus
-expect contextMenu == Export... | LUT | Rotate Clockwise | Rotate Counter-clockwise | Load Subtitle... | Subtitle Style... | File | View | Play | Navigate | Compare | Image | Help
+expect contextMenu == Render Video... | LUT | Rotate Clockwise | Rotate Counter-clockwise | Load Subtitle... | Subtitle Style... | File | Edit | View | Play | Navigate | Compare | Image | Help
 expect contextMenu.lut == Load a LUT... | LUT Presets | Clear LUT
 # A LUT on a movie is a GPU shader: hardware decoding stays zero-copy (not "-copy")
 open $MEDIA/h264_23976.mp4

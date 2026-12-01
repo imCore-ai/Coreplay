@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>تصدير</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>التنسيق</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>استعراض...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>الحفظ في</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>المقطع كاملًا</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>علامتا A-B</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>النطاق</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>رقم الإطار الأول</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>تطبيق عرض الألوان</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>تطبيق LUT: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>تطبيق عرض الألوان: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>اللون</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>بلا تدريج ألوان</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>دمج تدريج الألوان: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>تدريج الألوان</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>تضمين الصوت</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>الصوت</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>حرق الترجمة في الصورة (بنمط الترجمة الحالي)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>الترجمة</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>مجلد الإطارات</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>تُكتب الإطارات بالصيغة name.####.ext بدءًا من رقم الإطار الأول.</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>تم التصدير، لكن تعذّر ضبط مدة الإطار الأخير: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>تم تصيير %1</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>أُلغي التصيير</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>اختر تنسيق فيديو للتصيير</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>تعذّر فتح %1: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>فشل التصيير: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>نقل الملف إلى سلة المحذوفات</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>تصدير(&amp;E)...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ The original goes to the Recycle Bin.</source>
         <source>Zoom &amp;Out</source>
         <translation>تصغير(&amp;O)</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>التحرير والتصيير</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>تصيير الفيديو(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>تعيين نقطة الدخول(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>تعيين نقطة الخروج(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>مسح الدخول والخروج(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>قص المقطع عند رأس التشغيل(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>دمج المقاطع المحددة(&amp;M)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>إزالة المقاطع المحددة(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>تصيير من الدخول إلى الخروج(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>تصيير المحدد(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>تصيير الرف(&amp;H)...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>ملاءمة الصورة كاملة في النافذة</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>قائمة التشغيل</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Open a clip first</source>
         <translation>افتح مقطعًا أولًا</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>هناك تصدير قيد التشغيل بالفعل</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Close and lose the grades?</source>
         <source>Chapter %1</source>
         <translation>الفصل %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>الرف</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>تحرير(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>لم يفتح Coreplay هذا الرابط</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>جارٍ تصيير %1...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>تصيير</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>الدخول: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>الخروج: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>تم مسح الدخول والخروج</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>شغّل مقطعًا من الرف لقصّه</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>لا يمكن القص عند بداية المقطع أو نهايته</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>قُص عند %1</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>حدد مقطعين أو أكثر على الرف (Ctrl+نقر)، ثم ادمجها</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>تم دمج %1 مقاطع</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>حدد على الرف المقاطع المراد إزالتها</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>أُزيل %1 مقطع من الرف</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>لا توجد نقاط دخول / خروج (I / O): الجزء الذي يُشغَّل بأكمله.</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1، من %2 إلى %3 (%4 ث)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>%1 مقطع محدد على الرف (%2 جزء)، واحدًا تلو الآخر</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>كل المقاطع على الرف: %1 مقطع، %2 جزء، واحدًا تلو الآخر</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>هناك تصيير قيد التشغيل بالفعل</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>لا شيء للتصيير</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,25 @@ Close and lose the grades?</source>
         <source>Playlist</source>
         <translation>قائمة التشغيل</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n أجزاء)</numerusform>
+            <numerusform>(جزء واحد)</numerusform>
+            <numerusform>(جزءان)</numerusform>
+            <numerusform>(%n أجزاء)</numerusform>
+            <numerusform>(%n جزءًا)</numerusform>
+            <numerusform>(%n جزء)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>النهاية</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>دمج(&amp;M)</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2276,245 @@ Close and lose the grades?</source>
     <message>
         <source>Select All</source>
         <translation>تحديد الكل</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>المصدر</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>الجودة %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>حجم المصدر</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>معدل إطارات المصدر</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>تصيير الفيديو</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>تصيير من الدخول إلى الخروج</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>تصيير المحدد</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>تصيير الرف</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>المقطع الذي يُشغَّل، بين نقطتي الدخول والخروج (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>المقاطع المحددة على الرف، واحدًا تلو الآخر</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>كل المقاطع على الرف، واحدًا تلو الآخر</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>التنسيق وبرنامج الترميز</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>استعراض...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>الحفظ في</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>الفيديو</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>جودة ثابتة</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>معدل البت المستهدف</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>التحكم في المعدل</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>الأفضل</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>عالية</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>متوسطة</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>منخفضة (ملف صغير)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>الجودة</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>معدل البت</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>الأسرع</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>أسرع</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>سريع جدًا</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>سريع</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>سريع نوعًا ما</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>بطيء</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>أبطأ</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>الأبطأ (أصغر ملف)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>سرعة الترميز</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>الدقة</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>ملاءمة (أشرطة سوداء)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>ملء (قص الحواف)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>تمديد</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>الشكل</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>معدل الإطارات</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>رقم الإطار الأول</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>الصوت</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>تضمين الصوت</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>معدل بت الصوت</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>الخاص بالتنسيق</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>معدل العينة</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>اللون والترجمة</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>دمج تدريج الألوان لكل مقطع</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>تطبيق LUT / عرض الألوان (لا شيء مفعّل)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>حرق الترجمة في الصورة (بنمط الترجمة الحالي)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>تصيير</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>مجلد الإطارات</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>جودة هذا التنسيق يحددها ملف تعريفه.</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>يتطلب بطاقة رسومات NVIDIA.</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>تُكتب الإطارات بالصيغة name.####.ext بدءًا من رقم الإطار الأول.</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>يُحجَّم كل مقطع إلى حجم صورة ومعدل إطارات واحد، ليُشغَّل الناتج كفيلم واحد.</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>تطبيق LUT: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>تطبيق عرض الألوان: %1</translation>
     </message>
 </context>
 <context>

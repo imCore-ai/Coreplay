@@ -1,0 +1,92 @@
+# Render Video: Render In and Out (I / O / C), Render Selected and Render Shelf, with the settings (codec, size, frame
+# rate, bitrate). Every output is checked with ffprobe.
+# --- Render In and Out: in at frame 48, out at frame 95 (out is the last frame shown) = 48 frames
+open $MEDIA/h264_23976.mp4
+until engine == mpv 5000
+until fps.rational == 24000/1001 5000
+key Space
+until paused == true 2000
+mpvset time-pos 2.002
+until position ~ 2.002 2000
+key I
+expect inPoint ~ 2.002
+mpvset time-pos 3.962
+until position ~ 3.962 2000
+key O
+expect outPoint ~ 3.962
+render inout h264 $OUT/rnd/sel.mp4
+until export.state != running 60000
+expect export.state == done
+probe $OUT/rnd/sel.mp4 codec == h264
+probe $OUT/rnd/sel.mp4 width == 1920
+probe $OUT/rnd/sel.mp4 r_frame_rate == 24000/1001
+probe $OUT/rnd/sel.mp4 frames == 48
+probe $OUT/rnd/sel.mp4 audio_codec == aac
+# C clears both points
+key C
+expect inPoint == -1
+expect outPoint == -1
+# --- settings: HEVC, 1280x720, 25 fps, 2000 kb/s, no sound; no in / out = the whole clip (10.01 s)
+render inout h265 $OUT/rnd/sel_720.mp4 w=1280 h=720 fps=25/1 bitrate=2000 noaudio
+until export.state != running 120000
+expect export.state == done
+expect render.options has b=2000k
+probe $OUT/rnd/sel_720.mp4 codec == hevc
+probe $OUT/rnd/sel_720.mp4 width == 1280
+probe $OUT/rnd/sel_720.mp4 height == 720
+probe $OUT/rnd/sel_720.mp4 r_frame_rate == 25/1
+probe $OUT/rnd/sel_720.mp4 frames ~ 250
+probe $OUT/rnd/sel_720.mp4 audio_codec == none
+# --- Render Shelf: 1280x720 23.976 with sound, 640x360 24 fps with none, 1920x1080 25 fps
+# ProRes with sound, and a PNG sequence (48 frames at 24 fps): one 1920x1080 25 fps movie of 3 + 2 + 6 + 2 s
+open $MEDIA/gap_a.mp4|$MEDIA/cmp_red.mp4|$MEDIA/prores_25.mov|$MEDIA/png_seq/comp.0001.png
+until playlist.count == 4 5000
+render shelf h264 $OUT/rnd/shelf.mp4 w=1920 h=1080 fps=25/1
+until export.state != running 180000
+expect export.state == done
+expect render.size == 1920x1080
+probe $OUT/rnd/shelf.mp4 codec == h264
+probe $OUT/rnd/shelf.mp4 width == 1920
+probe $OUT/rnd/shelf.mp4 height == 1080
+probe $OUT/rnd/shelf.mp4 r_frame_rate == 25/1
+probe $OUT/rnd/shelf.mp4 audio_codec == aac
+probe $OUT/rnd/shelf.mp4 duration ~ 13.0
+probe $OUT/rnd/shelf.mp4 frames ~ 324
+# --- Render Selected: the 640x360 clip and the sequence (no sound in either: silence), at
+# the first one's size and rate
+shelf select 1 3
+render selected h264 $OUT/rnd/selected.mp4
+until export.state != running 120000
+expect export.state == done
+expect render.size == 640x360
+probe $OUT/rnd/selected.mp4 width == 640
+probe $OUT/rnd/selected.mp4 r_frame_rate == 24/1
+probe $OUT/rnd/selected.mp4 duration ~ 4.0
+probe $OUT/rnd/selected.mp4 audio_codec == aac
+# --- a cut piece renders only its part: gap_a cut at 1.5 s, its second half removed
+open $MEDIA/gap_a.mp4|$MEDIA/gap_b.mp4
+until playlist.count == 2 5000
+until engine == mpv 5000
+key Space
+until paused == true 2000
+mpvset time-pos 1.5
+until position ~ 1.5 2000
+key Ctrl+B
+expect playlist.count == 3
+shelf select 1
+key Delete
+expect playlist.count == 2
+render shelf h264 $OUT/rnd/cut.mp4
+until export.state != running 120000
+expect export.state == done
+probe $OUT/rnd/cut.mp4 width == 1280
+probe $OUT/rnd/cut.mp4 duration ~ 4.5
+probe $OUT/rnd/cut.mp4 frames ~ 107
+probe $OUT/rnd/cut.mp4 audio_codec == aac
+# ProRes too (its PCM sound in MOV is padded by mpv's encoder at the very end, as in Export)
+render shelf prores422proxy $OUT/rnd/cut.mov
+until export.state != running 120000
+expect export.state == done
+probe $OUT/rnd/cut.mov codec == prores
+probe $OUT/rnd/cut.mov frames ~ 107
+probe $OUT/rnd/cut.mov audio_codec == pcm_s24le

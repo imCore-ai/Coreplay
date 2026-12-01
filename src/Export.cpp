@@ -3,27 +3,17 @@
 
 #include <mpv/client.h>
 
-#include <QCheckBox>
-#include <QComboBox>
 #include <QCoreApplication>
-#include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
-#include <QFileDialog>
 #include <QFileInfo>
-#include <QFormLayout>
-#include <QHBoxLayout>
-#include <QLabel>
-#include <QLineEdit>
-#include <QPushButton>
-#include <QRadioButton>
 #include <QRegularExpression>
-#include <QSettings>
-#include <QSpinBox>
-#include <QStandardItemModel>
 #include <QStandardPaths>
 #include <QTemporaryFile>
-#include <QVBoxLayout>
+#include <QApplication>
+#include <chrono>
+#include <cmath>
+#include <functional>
 #include <thread>
 
 // ------------------------------------------------------------------ presets
@@ -104,6 +94,16 @@ const std::vector<ExportPreset>& all() {
     return p;
 }
 
+// The frame-number pattern is added AFTER arg(): inside an arg() string Qt reads "%04" as
+// place marker 4, and the old "%%04d.%4" came out as "%pngd" (every frame went to one file,
+// and the export failed with "Writing packet failed").
+QString suggestedOutput(const QString& path, bool isSequence, const Sequence& seq, const ExportPreset* p, const QString& dir) {
+    const QFileInfo fi(path);
+    const QString base = isSequence ? QString(seq.prefix).remove(QRegularExpression("[._-]+$")) : fi.completeBaseName();
+    if (p->sequence()) return QString("%1/%2_%3/%2.").arg(dir, base, p->id) + "%04d." + p->ext;
+    return QString("%1/%2_%3.%4").arg(dir, base, p->id, p->ext);
+}
+
 const ExportPreset* find(const QString& id) {
     for (const auto& p : all())
         if (id == p.id) return &p;
@@ -113,9 +113,22 @@ const ExportPreset* find(const QString& id) {
 
 // ------------------------------------------------------------------ exporter
 
+namespace {
+// The picture to WxH: fit (black bars), fill (crop the edges) or stretch; square pixels.
+QString shapeFilter(QSize size, int fit) {
+    const QString W = QString::number(size.width()), H = QString::number(size.height());
+    QString f;
+    if (fit == 1) f = QString("scale=%1:%2:force_original_aspect_ratio=increase,crop=%1:%2").arg(W, H);
+    else if (fit == 2) f = QString("scale=%1:%2").arg(W, H);
+    else f = QString("scale=%1:%2:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=%1:%2:(ow-iw)/2:(oh-ih)/2:black").arg(W, H);
+    return f + ",setsar=1";
+}
+}  // namespace
+
 Exporter::Exporter(QObject* parent) : QObject(parent) {}
 
 Exporter::~Exporter() {
+    *alive_ = false;  // a probe still running reports to no one
     if (mpv_) {
         mpv_set_wakeup_callback(mpv_, nullptr, nullptr);
         mpv_handle* h = mpv_;
@@ -123,9 +136,52 @@ Exporter::~Exporter() {
         std::thread([h] { mpv_terminate_destroy(h); }).join();  // not on the GUI thread: COM
     }
     if (!listFile_.isEmpty()) QFile::remove(listFile_);
+    for (const QString& f : pieceLists_) QFile::remove(f);
+}
+
+// ------------------------------------------------------------------ encoder setup (export and render)
+
+// A windowless libmpv in encoding mode, with nothing of the user's mpv setup.
+void Exporter::createEncoder() {
+    mpv_ = mpv_create();
+    setOption("config", "no");
+    setOption("terminal", "no");
+    setOption("ytdl", "no");
+    setOption("load-scripts", "no");
+    if (const QString log = qEnvironmentVariable("COREPLAY_MPV_LOG"); !log.isEmpty()) {
+        setOption("log-file", log + ".export");   // the export's own libmpv log, next to the player's
+        setOption("msg-level", "all=v");
+    }
+}
+
+// Sets an option before the start; every one (and a refusal) goes in lastOptions().
+void Exporter::setOption(const QByteArray& k, const QString& v) {
+    const int rc = mpv_set_option_string(mpv_, k.constData(), v.toUtf8().constData());
+    options_ << QString("%1=%2%3").arg(QString::fromUtf8(k), v, rc < 0 ? QString(" [REJECTED: %1]").arg(mpv_error_string(rc)) : QString());
+}
+
+// Starts the encoder set up above: its warnings, its position and its end reach drain().
+bool Exporter::runEncoder() {
+    setOption("msg-level", "all=warn");
+    // Diagnostics: COREPLAY_EXPORT_LOG=<file> writes mpv's full log of the export.
+    if (qEnvironmentVariableIsSet("COREPLAY_EXPORT_LOG")) {
+        setOption("log-file", qEnvironmentVariable("COREPLAY_EXPORT_LOG"));
+        setOption("msg-level", "all=v");
+    }
+    if (mpv_initialize(mpv_) < 0) return false;
+    mpv_request_log_messages(mpv_, "warn");
+    mpv_observe_property(mpv_, 0, "time-pos", MPV_FORMAT_DOUBLE);
+    mpv_observe_property(mpv_, 0, "duration", MPV_FORMAT_DOUBLE);
+    mpv_set_wakeup_callback(mpv_, [](void* ctx) {
+        auto* self = static_cast<Exporter*>(ctx);
+        QMetaObject::invokeMethod(self, [self] { self->drain(); }, Qt::QueuedConnection);
+    }, this);
+    return true;
 }
 
 bool Exporter::start(const ExportJob& job, QString* error) {
+    if (!job.pieces.isEmpty()) return startPieces(job, error);
+    pieceInfo_.clear();
     const ExportPreset* p = ExportPresets::find(job.presetId);
     if (!p) { *error = tr("Unknown export format"); return false; }
     job_ = job;
@@ -159,19 +215,8 @@ bool Exporter::start(const ExportJob& job, QString* error) {
         span_ = (i1 - i0 + 1) / job.fps.value();
     }
 
-    mpv_ = mpv_create();
-    auto opt = [this](const QByteArray& k, const QString& v) {
-        const int rc = mpv_set_option_string(mpv_, k.constData(), v.toUtf8().constData());
-        options_ << QString("%1=%2%3").arg(QString::fromUtf8(k), v, rc < 0 ? QString(" [REJECTED: %1]").arg(mpv_error_string(rc)) : QString());
-    };
-    opt("config", "no");
-    opt("terminal", "no");
-    opt("ytdl", "no");
-    opt("load-scripts", "no");
-    if (const QString log = qEnvironmentVariable("COREPLAY_MPV_LOG"); !log.isEmpty()) {
-        opt("log-file", log + ".export");   // the export's own libmpv log, next to the player's
-        opt("msg-level", "all=v");
-    }
+    createEncoder();
+    auto opt = [this](const QByteArray& k, const QString& v) { setOption(k, v); };
     opt("o", QDir::toNativeSeparators(job_.output));
     if (!job.muxer.isEmpty()) opt("of", job.muxer);
     else if (*p->of) opt("of", p->of);
@@ -183,9 +228,11 @@ bool Exporter::start(const ExportJob& job, QString* error) {
     }
     if (*p->oac && job.includeAudio && !job.isSequence) {
         opt("oac", p->oac);
-        if (*p->oacopts) opt("oacopts", p->oacopts);
+        if (!job.audioOpts.isEmpty()) opt("oacopts", job.audioOpts);
+        else if (*p->oacopts) opt("oacopts", p->oacopts);
         // Editorial deliveries (ProRes / DNxHR / CineForm MOV) use 48 kHz.
-        if (QByteArray(p->oac).startsWith("pcm_") && QByteArray(p->of) != "wav" && QByteArray(p->of) != "avi")
+        if (job.sampleRate > 0) opt("audio-samplerate", QString::number(job.sampleRate));
+        else if (QByteArray(p->oac).startsWith("pcm_") && QByteArray(p->of) != "wav" && QByteArray(p->of) != "avi")
             opt("audio-samplerate", "48000");
     } else {
         opt("aid", "no");
@@ -218,6 +265,13 @@ bool Exporter::start(const ExportJob& job, QString* error) {
         graph << QString("lut3d=file='%1':interp=tetrahedral").arg(cube);
         rgb = true;
     }
+    // Render settings: another picture size and frame rate.
+    if (*p->ovc && job.size.isValid() && !job.size.isEmpty()) {
+        QSize sz = job.size;
+        if (p->yuv() || QByteArray(p->pixfmt) == "p010le") sz = QSize(sz.width() & ~1, sz.height() & ~1);
+        graph << shapeFilter(sz, job.fit);
+    }
+    if (*p->ovc && job.outFps.valid() && !p->sequence()) graph << QString("fps=%1/%2").arg(job.outFps.num).arg(job.outFps.den);
     QString primaries = "bt709", trc = "bt709", matrix = "bt709";
     if (job.colourTarget == "Rec.2020") { primaries = "bt2020"; matrix = "bt2020nc"; trc = "bt709"; }
     else if (job.colourTarget == "sRGB") { trc = "iec61966-2-1"; }
@@ -232,7 +286,7 @@ bool Exporter::start(const ExportJob& job, QString* error) {
             graph << "format=" + pix;
         }
         opt("vf", "lavfi=[" + graph.join(',') + "]");
-        QStringList vo = QString(p->ovcopts).split(',', Qt::SkipEmptyParts);
+        QStringList vo = (job.videoOpts.isEmpty() ? QString(p->ovcopts) : job.videoOpts).split(',', Qt::SkipEmptyParts);
         if (rgb && (p->yuv() || pix == "p010le"))  // tag what the picture now is
             vo << "color_primaries=" + primaries << "color_trc=" + trc << "colorspace=" + matrix;
         // Encoder time base 1/120000: every common rate is a whole number of ticks
@@ -267,25 +321,11 @@ bool Exporter::start(const ExportJob& job, QString* error) {
         opt("sid", "no");
         opt("sub-auto", "no");
     }
-    opt("msg-level", "all=warn");
-    // Diagnostics: COREPLAY_EXPORT_LOG=<file> writes mpv's full log of the export.
-    if (qEnvironmentVariableIsSet("COREPLAY_EXPORT_LOG")) {
-        opt("log-file", qEnvironmentVariable("COREPLAY_EXPORT_LOG"));
-        opt("msg-level", "all=v");
-    }
-
-    if (mpv_initialize(mpv_) < 0) {
+    if (!runEncoder()) {
         *error = tr("The encoder did not start: %1").arg(options_.join(' '));
         discard();
         return false;
     }
-    mpv_request_log_messages(mpv_, "warn");
-    mpv_observe_property(mpv_, 0, "time-pos", MPV_FORMAT_DOUBLE);
-    mpv_observe_property(mpv_, 0, "duration", MPV_FORMAT_DOUBLE);
-    mpv_set_wakeup_callback(mpv_, [](void* ctx) {
-        auto* self = static_cast<Exporter*>(ctx);
-        QMetaObject::invokeMethod(self, [self] { self->drain(); }, Qt::QueuedConnection);
-    }, this);
     if (!job.isSequence) span_ = 0;
     const QByteArray in = input.toUtf8();
     const char* cmd[] = {"loadfile", in.constData(), nullptr};
@@ -294,6 +334,10 @@ bool Exporter::start(const ExportJob& job, QString* error) {
 }
 
 void Exporter::cancel() {
+    if (probing_) {
+        cancelled_ = true;   // the encode does not start once the probe is back
+        return;
+    }
     if (!mpv_) return;
     cancelled_ = true;
     const char* cmd[] = {"stop", nullptr};
@@ -308,6 +352,13 @@ void Exporter::drain() {
             auto* pr = static_cast<mpv_event_property*>(e->data);
             if (pr->format != MPV_FORMAT_DOUBLE || !pr->data) continue;
             const double v = *static_cast<double*>(pr->data);
+            if (!pieceInfo_.isEmpty()) {
+                if (QByteArray(pr->name) == "time-pos" && span_ > 0 && piecesDone_ < pieceInfo_.size()) {
+                    const double cur = std::max(0.0, v - pieceInfo_[piecesDone_].start);
+                    emit progress(std::clamp((doneLength_ + std::min(cur, pieceInfo_[piecesDone_].length)) / span_, 0.0, 1.0));
+                }
+                continue;
+            }
             if (QByteArray(pr->name) == "duration" && span_ <= 0) {
                 const double a = job_.start >= 0 ? job_.start : 0.0;
                 const double b = job_.end >= 0 ? std::min(job_.end, v) : v;
@@ -353,7 +404,13 @@ void Exporter::drain() {
             mpv_set_property_string(mpv_, "pause", "no");
         } else if (e->event_id == MPV_EVENT_END_FILE) {
             auto* ef = static_cast<mpv_event_end_file*>(e->data);
-            if (cancelled_) finish(false, tr("Export cancelled"));
+            if (!pieceInfo_.isEmpty() && !cancelled_ && ef->reason == MPV_END_FILE_REASON_EOF) {
+                if (piecesDone_ < pieceInfo_.size()) doneLength_ += pieceInfo_[piecesDone_].length;
+                if (++piecesDone_ < pieceInfo_.size()) continue;   // the next piece follows
+                finish(true, tr("Rendered %1").arg(QDir::toNativeSeparators(job_.output)));
+                return;
+            }
+            if (cancelled_) finish(false, pieceInfo_.isEmpty() ? tr("Export cancelled") : tr("Render cancelled"));
             else if (ef->reason == MPV_END_FILE_REASON_EOF) finish(true, tr("Exported %1").arg(QDir::toNativeSeparators(job_.output)));
             else finish(false, tr("Export failed: %1").arg(lastError_.isEmpty() ? QString(mpv_error_string(ef->error)) : lastError_));
             return;
@@ -372,6 +429,8 @@ void Exporter::discard() {
         QFile::remove(listFile_);
         listFile_.clear();
     }
+    for (const QString& f : pieceLists_) QFile::remove(f);
+    pieceLists_.clear();
 }
 
 void Exporter::finish(bool ok, const QString& msg) {
@@ -386,6 +445,8 @@ void Exporter::finish(bool ok, const QString& msg) {
         QFile::remove(listFile_);
         listFile_.clear();
     }
+    for (const QString& f : pieceLists_) QFile::remove(f);
+    pieceLists_.clear();
     if (!ok && cancelled_ && !ExportPresets::find(job_.presetId)->sequence()) QFile::remove(job_.output);
     if (ok) {
         const QString ext = QFileInfo(job_.output).suffix().toLower();
@@ -403,182 +464,279 @@ void Exporter::finish(bool ok, const QString& msg) {
     emit finished(ok, msg);
 }
 
-// ------------------------------------------------------------------ dialog
+// ------------------------------------------------------------------ render (pieces)
 
-ExportDialog::ExportDialog(const Source& src, QWidget* parent) : QDialog(parent), src_(src) {
-    setWindowTitle(tr("Export"));
-    setMinimumWidth(620);
-    auto* form = new QFormLayout;
+namespace {
+// The rate as a fraction: the common NTSC rates exactly, others to 1/1000.
+Rational rateOf(double fps) {
+    if (fps <= 0) return {24, 1};
+    for (const Rational r : {Rational{24000, 1001}, Rational{30000, 1001}, Rational{60000, 1001}, Rational{120000, 1001}})
+        if (std::abs(fps - r.value()) < 0.002) return r;
+    if (std::abs(fps - std::round(fps)) < 0.001) return {int(std::lround(fps)), 1};
+    return {int(std::lround(fps * 1000)), 1000};
+}
 
-    format_ = new QComboBox(this);
-    auto* model = qobject_cast<QStandardItemModel*>(format_->model());
-    QString group;
-    for (const auto& p : ExportPresets::all()) {
-        if (src.isSequence && p.audioOnly()) continue;  // a sequence has no sound
-        if (group != p.group) {
-            group = p.group;
-            format_->addItem(tr("— %1 —").arg(QCoreApplication::translate("ExportPresets", p.group)));
-            model->item(format_->count() - 1)->setEnabled(false);
-        }
-        format_->addItem(QCoreApplication::translate("ExportPresets", p.label), QString(p.id));
+// mpv's quoting of an option value inside a loadfile option list: %<bytes>%value.
+QString quoted(const QString& v) { return "%" + QString::number(v.toUtf8().size()) + "%" + v; }
+
+QString cubeFilter(const QString& file) {
+    QString c = QDir::fromNativeSeparators(file);
+    c.replace(":", "\\:");
+    return "lut3d=file='" + c + "':interp=tetrahedral";
+}
+
+// Opens each piece's file in a windowless mpv (no picture, no sound) and reads its size,
+// frame rate, length and whether it has sound. Off the GUI thread.
+QList<PieceProbe> probePieces(const Segments& pieces) {
+    QList<PieceProbe> out;
+    mpv_handle* h = mpv_create();
+    if (!h) {
+        PieceProbe p;
+        p.error = "libmpv";
+        out << p;
+        return out;
     }
-    const QString last = QSettings().value("export/preset", "h264").toString();
-    const int li = format_->findData(last);
-    format_->setCurrentIndex(li >= 0 ? li : 1);
-    form->addRow(tr("Format"), format_);
+    const std::pair<const char*, const char*> base[] = {
+        {"config", "no"}, {"terminal", "no"}, {"ytdl", "no"}, {"load-scripts", "no"}, {"vo", "null"}, {"ao", "null"},
+        {"pause", "yes"}, {"idle", "yes"}, {"sid", "no"}, {"sub-auto", "no"}, {"audio-file-auto", "no"}, {"msg-level", "all=no"}};
+    for (const auto& [k, v] : base) mpv_set_option_string(h, k, v);
+    mpv_initialize(h);
+    QHash<QString, PieceProbe> seen;
+    for (const Segment& g : pieces) {
+        const bool seq = SequenceScanner::isImageFile(g.path);
+        if (seen.contains(g.path)) {
+            out << seen.value(g.path);
+            continue;
+        }
+        PieceProbe pr;
+        const QByteArray url = QDir::toNativeSeparators(g.path).toUtf8();
+        const char* cmd[] = {"loadfile", url.constData(), "replace", nullptr};
+        mpv_command(h, cmd);
+        const auto until = std::chrono::steady_clock::now() + std::chrono::seconds(15);
+        while (std::chrono::steady_clock::now() < until) {
+            mpv_event* e = mpv_wait_event(h, 0.1);
+            if (e->event_id == MPV_EVENT_FILE_LOADED) { pr.ok = true; break; }
+            if (e->event_id == MPV_EVENT_END_FILE) {
+                auto* ef = static_cast<mpv_event_end_file*>(e->data);
+                if (ef->reason == MPV_END_FILE_REASON_ERROR) { pr.error = mpv_error_string(ef->error); break; }
+            }
+        }
+        if (pr.ok) {
+            int64_t w = 0, hh = 0, n = 0;
+            mpv_get_property(h, "width", MPV_FORMAT_INT64, &w);
+            mpv_get_property(h, "height", MPV_FORMAT_INT64, &hh);
+            mpv_get_property(h, "container-fps", MPV_FORMAT_DOUBLE, &pr.fps);
+            mpv_get_property(h, "duration", MPV_FORMAT_DOUBLE, &pr.duration);
+            mpv_get_property(h, "track-list/count", MPV_FORMAT_INT64, &n);
+            for (int64_t i = 0; i < n; ++i) {
+                char* t = mpv_get_property_string(h, QString("track-list/%1/type").arg(i).toUtf8().constData());
+                if (t && QByteArray(t) == "audio") pr.audio = true;
+                mpv_free(t);
+            }
+            pr.width = int(w);
+            pr.height = int(hh);
+            if (pr.width <= 0 || pr.height <= 0) { pr.ok = false; pr.error = "no picture"; }
+            if (seq) pr.audio = false;
+        } else if (pr.error.isEmpty()) {
+            pr.error = "timed out";
+        }
+        seen.insert(g.path, pr);
+        out << pr;
+    }
+    mpv_terminate_destroy(h);
+    return out;
+}
+}  // namespace
 
-    auto* pathRow = new QHBoxLayout;
-    path_ = new QLineEdit(this);
-    auto* browse = new QPushButton(tr("Browse..."), this);
-    pathRow->addWidget(path_, 1);
-    pathRow->addWidget(browse);
-    form->addRow(tr("Save to"), pathRow);
+bool Exporter::startPieces(const ExportJob& job, QString* error) {
+    const ExportPreset* p = ExportPresets::find(job.presetId);
+    if (!p || p->sequence() || p->audioOnly()) {
+        *error = tr("Choose a video format to render to");
+        return false;
+    }
+    job_ = job;
+    cancelled_ = false;
+    options_.clear();
+    lastError_.clear();
+    pieceInfo_.clear();
+    piecesDone_ = 0;
+    doneLength_ = 0;
+    span_ = 0;
+    outSize_ = {};
+    probing_ = true;
+    const Segments pieces = job.pieces;
+    std::shared_ptr<bool> alive = alive_;
+    std::thread([this, pieces, alive] {
+        const QList<PieceProbe> probes = probePieces(pieces);
+        QMetaObject::invokeMethod(qApp, [this, probes, alive] {
+            if (!*alive) return;
+            probing_ = false;
+            encodePieces(probes);
+        }, Qt::QueuedConnection);
+    }).detach();
+    return true;
+}
 
-    auto* rangeRow = new QHBoxLayout;
-    whole_ = new QRadioButton(tr("Whole clip"), this);
-    ab_ = new QRadioButton(tr("A-B marks"), this);
-    whole_->setChecked(true);
-    ab_->setEnabled(src.abA >= 0 || src.abB >= 0);
-    if (ab_->isEnabled()) ab_->setChecked(true);
-    rangeRow->addWidget(whole_);
-    rangeRow->addWidget(ab_);
-    rangeRow->addStretch(1);
-    form->addRow(tr("Range"), rangeRow);
+void Exporter::encodePieces(const QList<PieceProbe>& probes) {
+    const ExportJob& job = job_;
+    const ExportPreset* p = ExportPresets::find(job.presetId);
+    if (cancelled_) { finish(false, tr("Render cancelled")); return; }
+    for (int i = 0; i < probes.size(); ++i)
+        if (!probes[i].ok) {
+            finish(false, tr("Cannot open %1: %2").arg(QDir::toNativeSeparators(job.pieces.value(i).path), probes[i].error));
+            return;
+        }
+    const bool wantAudio = *p->oac && job.includeAudio;
+    const int sampleRate = job.sampleRate > 0 ? job.sampleRate : 48000;
+    const QString pix = p->pixfmt;
+    const bool yuvOut = p->yuv() || pix == "p010le";
 
-    startNum_ = new QSpinBox(this);
-    startNum_->setRange(0, 9999999);
-    startNum_->setValue(src.isSequence ? src.seq.first : 1001);
-    form->addRow(tr("First frame number"), startNum_);
+    // One picture size and one frame rate for all: the settings', else the first piece's.
+    const PieceProbe& first = probes.first();
+    QSize size = job.size.isValid() && !job.size.isEmpty() ? job.size : QSize(first.width, first.height);
+    if (yuvOut) size = QSize(size.width() & ~1, size.height() & ~1);
+    outSize_ = size;
+    Rational rate = job.outFps;
+    if (!rate.valid()) {
+        const Segment& g = job.pieces.first();
+        rate = SequenceScanner::isImageFile(g.path) ? rateOf(g.fps > 0 ? g.fps : 24.0) : rateOf(first.fps);
+    }
+    const QString shape = shapeFilter(size, job.fit) + QString(",fps=%1/%2").arg(rate.num).arg(rate.den);
 
-    QString colourText = tr("Apply the colour view");
-    if (src.lut.kind != LutChoice::None) colourText = tr("Apply the LUT: %1").arg(src.lut.label());
-    else if (src.isSequence) colourText = tr("Apply the colour view: %1").arg(src.view.label());
-    colour_ = new QCheckBox(colourText, this);
-    colour_->setEnabled(src.lut.kind != LutChoice::None || src.isSequence);
-    colour_->setChecked(colour_->isEnabled());
-    form->addRow(tr("Colour"), colour_);
-
-    grade_ = new QCheckBox(src.grade.isIdentity() ? tr("No grade") : tr("Bake the grade: %1").arg(src.grade.summary()), this);
-    grade_->setEnabled(!src.grade.isIdentity());
-    grade_->setChecked(grade_->isEnabled());
-    form->addRow(tr("Grade"), grade_);
-    // A sequence's grade sits on the colour view: baking it needs the view baked too.
-    auto lockColour = [this] {
-        if (!src_.isSequence) return;
-        const bool need = grade_->isChecked();
-        if (need) colour_->setChecked(true);
-        colour_->setEnabled(!need);
+    // Baked .cube files: one per LUT / grade.
+    QHash<QString, QString> cubes;
+    auto cubeFor = [&](const QString& key, const std::function<QString(QString*)>& make) -> QString {
+        if (cubes.contains(key)) return cubes.value(key);
+        QString err;
+        const QString c = make(&err);
+        if (c.isEmpty()) lastError_ = err;
+        cubes.insert(key, c);
+        return c;
     };
-    connect(grade_, &QCheckBox::toggled, this, lockColour);
-    lockColour();
 
-    audio_ = new QCheckBox(tr("Include audio"), this);
-    audio_->setEnabled(!src.isSequence && src.hasAudio);
-    audio_->setChecked(audio_->isEnabled());
-    form->addRow(tr("Audio"), audio_);
-
-    subs_ = new QCheckBox(tr("Burn in subtitles (with the current subtitle style)"), this);
-    subs_->setEnabled(!src.isSequence && (!src.subtitleFiles.isEmpty() || !src.subtitleTrack.isEmpty()));
-    subs_->setChecked(false);
-    form->addRow(tr("Subtitles"), subs_);
-
-    note_ = new QLabel(this);
-    note_->setWordWrap(true);
-    form->addRow("", note_);
-
-    auto* buttons = new QDialogButtonBox(this);
-    buttons->addButton(tr("Export"), QDialogButtonBox::AcceptRole);
-    buttons->addButton(QDialogButtonBox::Cancel);
-    connect(buttons, &QDialogButtonBox::accepted, this, [this] {
-        QSettings().setValue("export/preset", format_->currentData().toString());
-        accept();
-    });
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    connect(format_, &QComboBox::currentIndexChanged, this, &ExportDialog::presetChanged);
-    connect(browse, &QPushButton::clicked, this, [this] {
-        const ExportPreset* p = ExportPresets::find(format_->currentData().toString());
-        if (!p) return;
-        if (p->sequence()) {
-            const QString d = QFileDialog::getExistingDirectory(this, tr("Folder for the frames"), QFileInfo(path_->text()).absolutePath());
-            if (!d.isEmpty()) path_->setText(QDir::toNativeSeparators(d + "/" + QFileInfo(path_->text()).fileName()));
+    double total = 0;
+    for (int i = 0; i < job.pieces.size(); ++i) {
+        const Segment& g = job.pieces[i];
+        const PieceProbe& pr = probes[i];
+        PieceInfo info;
+        QStringList opts;
+        bool rgb = false;
+        QStringList chain;
+        if (SequenceScanner::isImageFile(g.path)) {
+            // the frames of the range, as a list; a missing frame repeats the one before it
+            const Sequence s = SequenceScanner::scan(g.path);
+            const double fps = g.fps > 0 ? g.fps : 24.0;
+            int i0 = 0, i1 = s.count() - 1;
+            if (g.in >= 0) i0 = std::clamp(int(std::llround(g.in * fps)), 0, i1);
+            if (g.out >= 0) i1 = std::clamp(int(std::llround(g.out * fps)) - 1, i0, s.count() - 1);
+            QTemporaryFile tf(QDir::tempPath() + "/coreplay_render_XXXXXX.txt");
+            tf.setAutoRemove(false);
+            if (!tf.open()) { finish(false, tr("Cannot write the frame list")); return; }
+            QString last;
+            for (int k = i0; k <= i1; ++k) {
+                if (s.present[size_t(k)]) last = s.pathFor(s.first + k);
+                if (last.isEmpty())
+                    for (int m = k; m <= i1 && last.isEmpty(); ++m)
+                        if (s.present[size_t(m)]) last = s.pathFor(s.first + m);
+                tf.write((QDir::toNativeSeparators(last) + "\n").toUtf8());
+            }
+            pieceLists_ << tf.fileName();
+            info.url = "mf://@" + QDir::fromNativeSeparators(tf.fileName());
+            info.sequence = true;
+            info.start = 0;
+            info.length = (i1 - i0 + 1) / fps;
+            opts << "mf-fps=" + QString::number(fps, 'g', 17);
+            rgb = true;
+            if (job.seqColour.kind != LutChoice::None) {
+                const QString c = cubeFor("seq", [&](QString* e) { return Lut::bakeCube(job.seqColour, e); });
+                if (!c.isEmpty()) chain << cubeFilter(c);
+            }
         } else {
-            const QString f = QFileDialog::getSaveFileName(this, tr("Export"), path_->text(), QString("*.%1").arg(p->ext));
-            if (!f.isEmpty()) path_->setText(QDir::toNativeSeparators(f));
+            info.url = QDir::toNativeSeparators(g.path);
+            const double a = std::max(0.0, g.in);
+            const double b = g.out >= 0 ? (pr.duration > 0 ? std::min(g.out, pr.duration) : g.out) : pr.duration;
+            info.start = a;
+            info.length = std::max(0.0, b - a);
+            if (g.in >= 0) opts << "start=" + QString::number(a, 'f', 6);
+            if (g.out >= 0) opts << "end=" + QString::number(b, 'f', 6);
+            if (job.movieColour.kind != LutChoice::None) {
+                const QString c = cubeFor("movie", [&](QString* e) { return Lut::bakeCube(job.movieColour, e); });
+                if (!c.isEmpty()) {
+                    chain << cubeFilter(c);
+                    rgb = true;
+                }
+            }
         }
-    });
-    auto* v = new QVBoxLayout(this);
-    v->addLayout(form);
-    v->addWidget(buttons);
-    presetChanged();
-}
-
-void ExportDialog::presetChanged() {
-    const ExportPreset* p = ExportPresets::find(format_->currentData().toString());
-    if (!p) return;
-    startNum_->setEnabled(p->sequence());
-    // Keep raw values by default when the result is OpenEXR (scene-linear stays linear).
-    if (colour_->isEnabled()) colour_->setChecked(QByteArray(p->ext) != "exr" || src_.lut.kind != LutChoice::None);
-    if (src_.isSequence && grade_->isChecked()) colour_->setChecked(true);
-    subs_->setEnabled(!src_.isSequence && !p->audioOnly() && (!src_.subtitleFiles.isEmpty() || !src_.subtitleTrack.isEmpty()));
-    audio_->setEnabled(!src_.isSequence && src_.hasAudio && *p->oac && !p->sequence());
-    note_->setText(p->sequence() ? tr("Frames are written as name.####.ext, starting at the first frame number.")
-                                 : QString());
-    updateOutput();
-}
-
-// <dir>/<base>_<preset>.<ext>, or for a sequence <dir>/<base>_<preset>/<base>.%04d.<ext>.
-// The frame-number pattern is added AFTER arg(): inside an arg() string Qt reads "%04" as
-// place marker 4, and the old "%%04d.%4" came out as "%pngd" (every frame went to one file,
-// and the export failed with "Writing packet failed").
-QString ExportDialog::suggestedOutput(const Source& src, const ExportPreset* p, const QString& dir) {
-    const QFileInfo fi(src.path);
-    const QString base = src.isSequence ? QString(src.seq.prefix).remove(QRegularExpression("[._-]+$")) : fi.completeBaseName();
-    if (p->sequence())
-        return QString("%1/%2_%3/%2.").arg(dir, base, p->id) + "%04d." + p->ext;
-    return QString("%1/%2_%3.%4").arg(dir, base, p->id, p->ext);
-}
-
-void ExportDialog::updateOutput() {
-    const ExportPreset* p = ExportPresets::find(format_->currentData().toString());
-    if (!p) return;
-    // Suggest a name next to the source; keep a name the user typed.
-    const QString suggestion = QDir::toNativeSeparators(suggestedOutput(src_, p, QFileInfo(src_.path).absolutePath()));
-    if (path_->text().isEmpty() || path_->text() == lastAuto_) path_->setText(suggestion);
-    else {  // the user's name with the new extension
-        QString t = path_->text();
-        const int dot = t.lastIndexOf('.');
-        if (dot > t.lastIndexOf(QDir::separator())) t = t.left(dot);
-        if (p->sequence() && !t.contains("%")) t += ".%04d";
-        if (!p->sequence()) t.remove(QRegularExpression("\\.%0\\dd$"));
-        path_->setText(t + "." + p->ext);
+        const Grade grade = job.grades.value(g.path);
+        if (!grade.isIdentity()) {
+            const QString c = cubeFor("grade:" + g.path, [&](QString* e) { return grade.bakeCube(e); });
+            if (!c.isEmpty()) {
+                chain << cubeFilter(c);
+                rgb = true;
+            }
+        }
+        chain << shape;
+        if (pix == "pal8") {
+            chain << "split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a";
+        } else {
+            if (rgb && yuvOut) chain << QString("scale=out_color_matrix=bt709:out_range=%1").arg(pix.startsWith("yuvj") ? "pc" : "tv");
+            chain << "format=" + pix;
+        }
+        const QString graph = chain.join(',');
+        if (wantAudio && !pr.audio) {
+            // no sound in this piece: silence of its length, so the sound stays in step
+            opts << "lavfi-complex=" + quoted(QString("[vid1]%1[vo];anullsrc=r=%2:cl=stereo,atrim=end=%3[ao]")
+                                                  .arg(graph).arg(sampleRate).arg(info.length, 0, 'f', 6));
+        } else {
+            opts << "vf=" + quoted("lavfi=[" + graph + "]");
+            // The sound exactly as long as the piece: mpv's end= stops the picture on time
+            // but lets the sound run on (a cut piece came out ~0.3 s long, and every piece
+            // after it late); a sound track shorter than its picture is padded.
+            if (wantAudio)
+                opts << "af=" + quoted(QString("lavfi=[apad=whole_dur=%1,atrim=duration=%1]").arg(info.length, 0, 'f', 6));
+        }
+        info.options = opts.join(',');
+        total += info.length;
+        pieceInfo_ << info;
     }
-    lastAuto_ = suggestion;
+    span_ = std::max(1e-6, total);
+
+    createEncoder();
+    auto opt = [this](const QByteArray& k, const QString& v) { setOption(k, v); };
+    opt("o", QDir::toNativeSeparators(job.output));
+    opt("of", job.muxer.isEmpty() ? QString(p->of) : job.muxer);
+    opt("ovc", p->ovc);
+    QStringList vo = (job.videoOpts.isEmpty() ? QString(p->ovcopts) : job.videoOpts).split(',', Qt::SkipEmptyParts);
+    if (yuvOut) vo << "color_primaries=bt709" << "color_trc=bt709" << "colorspace=bt709";
+    vo << "time_base=1/120000";
+    opt("ovcopts", vo.join(','));
+    if (wantAudio) {
+        opt("oac", p->oac);
+        const QString ao = job.audioOpts.isEmpty() ? QString(p->oacopts) : job.audioOpts;
+        if (!ao.isEmpty()) opt("oacopts", ao);
+        opt("audio-samplerate", QString::number(sampleRate));
+        opt("audio-channels", "stereo");
+        opt("gapless-audio", "yes");
+    } else {
+        opt("aid", "no");
+    }
+    opt("sid", "no");
+    opt("sub-auto", "no");
+    opt("audio-file-auto", "no");
+    opt("hwdec", "auto-copy-safe");
+    if (!runEncoder()) {
+        finish(false, tr("The encoder did not start: %1").arg(options_.join(' ')));
+        return;
+    }
+    for (const PieceInfo& info : pieceInfo_) {
+        const QByteArray u = info.url.toUtf8(), o = info.options.toUtf8();
+        const char* cmd[] = {"loadfile", u.constData(), "append-play", "-1", o.constData(), nullptr};
+        const int rc = mpv_command(mpv_, cmd);
+        options_ << QString("piece %1 [%2]%3").arg(info.url, info.options, rc < 0 ? QString(" [REJECTED: %1]").arg(mpv_error_string(rc)) : QString());
+        if (rc < 0) {
+            finish(false, tr("Render failed: %1").arg(mpv_error_string(rc)));
+            return;
+        }
+    }
 }
 
-ExportJob ExportDialog::job() const {
-    ExportJob j;
-    j.input = src_.path;
-    j.isSequence = src_.isSequence;
-    j.seq = src_.seq;
-    j.fps = src_.fps;
-    if (ab_->isChecked()) {
-        j.start = src_.abA;
-        j.end = src_.abB;
-    }
-    j.presetId = format_->currentData().toString();
-    j.output = QDir::fromNativeSeparators(path_->text());
-    j.startNumber = startNum_->value();
-    if (colour_->isChecked() && (colour_->isEnabled() || grade_->isChecked())) {
-        j.colour = src_.lut.kind != LutChoice::None ? src_.lut : src_.view;
-        j.colourTarget = j.colour.kind == LutChoice::Preset ? j.colour.target
-                         : j.colour.display.contains("Rec.709") ? "Rec.709"
-                         : j.colour.display.contains("2020") ? "Rec.2020" : "sRGB";
-    }
-    if (grade_->isEnabled() && grade_->isChecked()) j.grade = src_.grade;
-    j.includeAudio = audio_->isEnabled() && audio_->isChecked();
-    j.burnSubtitles = subs_->isEnabled() && subs_->isChecked();
-    j.subtitleFiles = src_.subtitleFiles;
-    j.subtitleTrack = src_.subtitleTrack;
-    j.subStyle = src_.subStyle;
-    return j;
-}

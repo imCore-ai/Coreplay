@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>Экспорт</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Формат</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>Обзор...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>Сохранить в</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>Весь клип</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>Метки A-B</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>Диапазон</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>Номер первого кадра</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>Применить цветовое представление</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>Применить LUT: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>Применить цветовое представление: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>Цвет</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>Без цветокоррекции</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>Запечь цветокоррекцию: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>Цветокоррекция</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>Включить звук</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>Звук</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>Вшить субтитры (с текущим стилем субтитров)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>Субтитры</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>Папка для кадров</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>Кадры записываются как name.####.ext, начиная с номера первого кадра.</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>Экспортировано, но не удалось задать длительность последнего кадра: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>Готово: %1</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>Рендер отменён</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>Выберите видеоформат для рендера</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>Не удаётся открыть %1: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>Ошибка рендера: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>Переместить файл в Корзину</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>&amp;Экспорт...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ The original goes to the Recycle Bin.</source>
         <source>Zoom &amp;Out</source>
         <translation>У&amp;меньшить</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>Монтаж и рендер</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>&amp;Рендер видео...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>Поставить точку &amp;входа</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>Поставить точку &amp;выхода</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>&amp;Сбросить вход и выход</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>Ра&amp;зрезать клип на указателе</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>&amp;Объединить выбранные клипы</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>&amp;Убрать выбранные клипы</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>Рендер от входа до в&amp;ыхода...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>Рендер в&amp;ыбранных...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>Рендер &amp;полки...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>Вписать всё изображение в окно</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>Плейлист</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Open a clip first</source>
         <translation>Сначала откройте клип</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>Экспорт уже выполняется</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Close and lose the grades?</source>
         <source>Chapter %1</source>
         <translation>Глава %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>Полка</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>&amp;Правка</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay не открыл эту ссылку</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>Рендер %1...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>Рендер</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>Вход: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>Выход: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>Вход и выход сброшены</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>Включите клип с полки, чтобы разрезать его</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>Нельзя разрезать в начале или в конце клипа</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>Разрезано на %1</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>Выберите на полке два клипа или больше (Ctrl+щелчок), затем объедините</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>Объединено клипов: %1</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>Выберите на полке клипы, которые нужно убрать</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>Убрано с полки клипов: %1</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>Нет точек входа / выхода (I / O): весь играющий фрагмент.</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1, с %2 до %3 (%4 с)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>Выбрано на полке клипов: %1 (фрагментов: %2), один за другим</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>Все клипы на полке: клипов %1, фрагментов %2, один за другим</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>Рендер уже идёт</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>Нечего рендерить</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,22 @@ Close and lose the grades?</source>
         <source>Playlist</source>
         <translation>Плейлист</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n фрагмент)</numerusform>
+            <numerusform>(%n фрагмента)</numerusform>
+            <numerusform>(%n фрагментов)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>конец</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>&amp;Объединить</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2273,245 @@ Close and lose the grades?</source>
     <message>
         <source>Select All</source>
         <translation>Выделить всё</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>Исходник</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Свой</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>качество %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>размер исходника</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>fps исходника</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>Рендер видео</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>Рендер от входа до выхода</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>Рендер выбранных</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>Рендер полки</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>Играющий клип между точками входа и выхода (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>Выбранные на полке клипы, один за другим</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>Все клипы на полке, один за другим</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>Формат и кодек</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Обзор...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>Сохранить в</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Видео</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>Постоянное качество</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>Целевой битрейт</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>Управление битрейтом</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>Наилучшее</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Высокое</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Среднее</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>Низкое (маленький файл)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>Качество</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>Битрейт</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>Самая быстрая</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>Быстрее</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>Очень быстрая</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Быстрая</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>Довольно быстрая</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>Медленная</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>Медленнее</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>Самая медленная (самый маленький файл)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>Скорость кодировщика</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>Разрешение</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>Вписать (чёрные полосы)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>Заполнить (обрезать края)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Растянуть</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Форма</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Частота кадров</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>Номер первого кадра</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Звук</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>Включить звук</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>Битрейт звука</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>Как у формата</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Частота дискретизации</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>Цвет и субтитры</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>Вшить цветокоррекцию каждого клипа</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>Применить LUT / цветовой вид (ничего не включено)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>Вшить субтитры (с текущим стилем субтитров)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>Рендер</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>Папка для кадров</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>Качество этого формата задаёт его профиль.</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>Нужна видеокарта NVIDIA.</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>Кадры записываются как name.####.ext, начиная с номера первого кадра.</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>Каждый клип приводится к одному размеру кадра и частоте кадров, чтобы результат шёл как один фильм.</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>Применить LUT: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>Применить цветовое представление: %1</translation>
     </message>
 </context>
 <context>

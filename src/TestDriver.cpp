@@ -489,6 +489,17 @@ void TestDriver::step() {
         } else if (cmd == "compare") {
             // compare start <rowB> | stop | mode <1 flip..4 difference> | wipe <0..1> | offset <frames>
             log(line + "  -> " + w_->testCompare(t.mid(1)));
+        } else if (cmd == "shelf") {
+            // shelf select <rows...> | cut | merge | remove | move <row> <to> | play <row> [piece] | save <f> | load <f>
+            log(line + "  -> " + w_->testShelf(t.mid(1)));
+        } else if (cmd == "seekhover") {
+            // seekhover <seconds>: the mouse over the seek bar at that time
+            log(line + "  -> " + w_->testHover(t.value(1).toDouble()));
+        } else if (cmd == "render") {
+            // render selection|shelf <preset> <output> [w= h= fit= fps=n/d bitrate= quality= speed= sr= noaudio]
+            const bool ok = w_->testRender(t.mid(1));
+            if (!ok) ++failures_;
+            log(QString("%1  %2").arg(ok ? "start" : "FAIL ", line));
         } else if (cmd == "action") {
             // action <id>: trigger a menu action by its hotkey id (also ones with no key)
             w_->testAction(t.value(1));

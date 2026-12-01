@@ -38,6 +38,7 @@
 #include <QRegularExpression>
 #include <QPushButton>
 #include <QScreen>
+#include <QScrollBar>
 #include <QSettings>
 #include <QSlider>
 #include <QStackedLayout>
@@ -65,7 +66,10 @@
 #include "CompareBar.h"
 #include "MpvEngine.h"
 #include "Osd.h"
+#include "Link.h"
 #include "Playlist.h"
+#include "Render.h"
+#include "Thumbnailer.h"
 #include "SeekBar.h"
 #include "seq/SequenceEngine.h"
 
@@ -299,6 +303,25 @@ void MainWindow::buildUi() {
 
     seekBar_ = new SeekBar(this);
     connect(seekBar_, &SeekBar::seekRequested, this, [this](double s) { if (cur_) cur_->seekAbsolute(s); });
+    // The picture of the frame under the mouse, over the seek bar.
+    connect(seekBar_, &SeekBar::hovered, this, [this](double s) {
+        if (!cur_ || currentPath_.isEmpty() || Link::isRemote(currentPath_)) return;
+        seekBar_->showHover(s, timeText(s));
+        QString path = currentPath_;
+        double t = s;
+        if (cur_ == seq_) {  // a sequence: the file of that frame
+            const Sequence& q = seq_->sequence();
+            const int f = std::clamp(q.first + int(std::floor(s * seq_->fps().value() + 1e-6)), q.first, q.last);
+            if (q.count() > 0 && q.present[size_t(f - q.first)]) path = q.pathFor(f);
+            t = 0;
+        }
+        Thumbnailer::instance(Thumbnailer::Hover)->request(Thumbnailer::Hover, path, t, 216, quint64(std::llround(s * 1000)));
+    });
+    connect(seekBar_, &SeekBar::hoverLeft, this, [] { Thumbnailer::instance(Thumbnailer::Hover)->clear(Thumbnailer::Hover); });
+    connect(Thumbnailer::instance(Thumbnailer::Hover), &Thumbnailer::ready, this,
+            [this](int lane, quint64 tag, const QString&, double, const QImage& img) {
+                if (lane == Thumbnailer::Hover && !img.isNull()) seekBar_->setHoverImage(tag / 1000.0, img);
+            });
 
     controls_ = new QWidget(this);
     auto* cl = new QHBoxLayout(controls_);
@@ -430,12 +453,33 @@ void MainWindow::buildUi() {
     statusBar()->addWidget(statusLeft_, 1);
 
     playlist_ = new Playlist(this);
-    playlistDock_ = new QDockWidget(tr("Playlist"), this);
-    playlistDock_->setObjectName("playlistDock");
+    // The shelf: along the bottom of the window, under the controls.
+    playlistDock_ = new QDockWidget(tr("Shelf"), this);
+    playlistDock_->setObjectName("shelfDock");
     playlistDock_->setWidget(playlist_);
-    addDockWidget(Qt::RightDockWidgetArea, playlistDock_);
-    playlistDock_->hide();
-    connect(playlist_, &Playlist::play, this, &MainWindow::playRow);
+    playlistDock_->setAllowedAreas(Qt::BottomDockWidgetArea | Qt::TopDockWidgetArea);
+    addDockWidget(Qt::BottomDockWidgetArea, playlistDock_);
+    // A click or a scrub on the shelf: the viewer goes there.
+    connect(playlist_, &Playlist::seekRequested, this, [this](int row, int seg, double t) {
+        const Segments segs = playlist_->segmentsAt(row);
+        if (seg < 0 || seg >= segs.size()) return;
+        if (cur_ && row == playlist_->currentRow() && segs[seg].path == currentPath_) {
+            seg_ = seg;
+            segIn_ = segs[seg].in;
+            segOut_ = segs[seg].out;
+            segEnding_ = false;
+            seekBar_->setClipRange(segIn_, segOut_);
+            cur_->seekAbsolute(t);
+            playlist_->setPlayhead(seg_, t);
+        } else {
+            playRow(row, seg, t);
+        }
+    });
+    connect(playlist_, &Playlist::edited, this, [this] {
+        resyncSegment();
+        QTimer::singleShot(0, this, [this] { queueNext(); });
+    });
+    connect(playlist_, &Playlist::play, this, [this](int row) { playRow(row); });
     connect(playlist_, &Playlist::compare, this, [this](int row) { startCompare(playlist_->pathAt(row)); });
     // A playlist edit can change which clip comes next.
     for (auto sig : {&QAbstractItemModel::rowsInserted, &QAbstractItemModel::rowsRemoved})
@@ -522,7 +566,16 @@ void MainWindow::buildActions() {
     });
     on("file.reopen", [this] { if (!currentPath_.isEmpty()) playRow(playlist_->currentRow()); });
     on("file.recycle", [this] { recycleCurrent(); });
-    on("file.export", [this] { exportDialog(); });
+    on("file.export", [this] { renderVideo(RenderDialog::InOut); });
+    on("edit.markin", [this] { setInOut(0); });
+    on("edit.markout", [this] { setInOut(1); });
+    on("edit.clearinout", [this] { setInOut(-1); });
+    on("edit.cut", [this] { cutAtPlayhead(); });
+    on("edit.merge", [this] { mergeSelected(); });
+    on("edit.remove", [this] { removeSelected(); });
+    on("render.inout", [this] { renderVideo(RenderDialog::InOut); });
+    on("render.selected", [this] { renderVideo(RenderDialog::Selected); });
+    on("render.shelf", [this] { renderVideo(RenderDialog::Shelf); });
     on("file.save", [this] { saveGraded(false); });
     on("file.saveas", [this] { saveGraded(true); });
     on("view.grading", [this] { toggleGradeWindow(); });
@@ -791,6 +844,10 @@ void MainWindow::buildMenus() {
     add(file, {"", "file.save", "file.saveas", "file.export", "file.loadsub", "", "file.saveimage", "file.saveimageauto", "", "file.properties", "file.openlocation",
                "file.recycle", "", "file.close", "file.exit"});
 
+    QMenu* edit = menuBar()->addMenu(tr("&Edit"));
+    add(edit, {"edit.markin", "edit.markout", "edit.clearinout", "", "edit.cut", "edit.merge", "edit.remove", "",
+               "file.export", "render.inout", "render.selected", "render.shelf"});
+
     QMenu* view = menuBar()->addMenu(tr("&View"));
     add(view, {"view.caption", "view.seeker", "view.controls", "view.information", "view.statistics",
                "view.infooverlay", "view.status", "view.playlist", ""});
@@ -978,6 +1035,14 @@ void MainWindow::connectEngine(Engine* e) {
     connect(e, &Engine::positionChanged, this, [this, e](double s) {
         if (e != cur_) return;
         seekBar_->setPosition(s);
+        playlist_->setPlayhead(seg_, s);
+        if (segOut_ >= 0 && !segEnding_ && !cur_->paused() && pendingIn_ < 0) {
+            const double fps = cur_->fps().valid() ? cur_->fps().value() : 24.0;
+            if (s >= segOut_ - 0.5 / fps) {
+                segEnding_ = true;
+                QTimer::singleShot(0, this, [this] { onSegmentEnd(); });
+            }
+        }
         const qint64 now = wall_.elapsed();
         if (switchOldEnd_ >= 0 && s > 0 && !cur_->paused()) {
             // The first frame of the new clip started at (now - s): the gap is from the old end to it.
@@ -1018,6 +1083,10 @@ void MainWindow::connectEngine(Engine* e) {
         e->setSpeed(rate_);
         e->setLoopFile(repeat_ == Repeat::One);
         e->setChannel(channel_);
+        if (pendingIn_ >= 0) {
+            e->seekAbsolute(pendingIn_);
+            pendingIn_ = -1;
+        }
         applyTransform();
         updateTitle();
         if (infoDock_->isVisible()) infoText_->setPlainText(e->info());
@@ -1084,7 +1153,11 @@ void MainWindow::openPaths(const QStringList& paths, bool append) {
         }
         if (suffix == "m3u8" || suffix == "m3u") {
             if (!append) playlist_->load(p);
-            else { Playlist tmp; tmp.load(p); for (int i = 0; i < tmp.count(); ++i) media << tmp.pathAt(i); }
+            else {
+                Playlist tmp;
+                tmp.load(p);
+                for (int i = 0; i < tmp.count(); ++i) playlist_->insertBlock(playlist_->count(), tmp.segmentsAt(i));
+            }
             if (!append) { playRow(0); return; }
             continue;
         }
@@ -1126,8 +1199,12 @@ void MainWindow::markSwitch(const char* mode) {
     lastPosWall_ = -1;
 }
 
-void MainWindow::playRow(int row) {
-    const QString path = playlist_->pathAt(row);
+void MainWindow::playRow(int row, int seg, double at) {
+    const Segments segs = playlist_->segmentsAt(row);
+    if (segs.isEmpty()) return;
+    seg = std::clamp(seg, 0, int(segs.size()) - 1);
+    const Segment piece = segs[seg];
+    const QString path = piece.path;
     if (path.isEmpty()) return;
     if (comparing_) {  // another clip as A: B stays, compare starts again once A is open
         pendingB_ = cmpPath_;
@@ -1138,7 +1215,13 @@ void MainWindow::playRow(int row) {
     if (cur_ && cur_ != next) cur_->close();
     cur_ = next;
     stack_->setCurrentWidget(cur_->view());
-    beginRow(row);
+    beginRow(row, path);
+    seg_ = seg;
+    segIn_ = piece.in;
+    segOut_ = piece.out;
+    segEnding_ = false;
+    pendingIn_ = at >= 0 ? at : piece.in > 0 ? piece.in : -1;
+    seekBar_->setClipRange(segIn_, segOut_);
     cur_->open(path);
     cur_->setAbLoop(-1, -1);
     if (cur_ == seq_) {
@@ -1461,6 +1544,16 @@ void MainWindow::queueNext() {
     // looped by its engine. Queued as its own "next", an image sequence was decoded a
     // second time into the gapless cache, and playback fell to ~9 fps.
     const bool self = repeat_ == Repeat::One || (repeat_ == Repeat::All && n == 1);
+    // Pieces (cut or merged blocks) go on by themselves (onSegmentEnd), not by the engine.
+    auto plain = [this](int r) {
+        const Segments s = playlist_->segmentsAt(r);
+        return s.size() == 1 && s[0].whole();
+    };
+    if (row >= 0 && !plain(row)) {
+        cur_->setLoopFile(false);
+        cur_->setNext({});
+        return;
+    }
     cur_->setLoopFile(self);
     // Also while comparing: without the engine's loop, a looping compare STOPPED at the end,
     // the playlist reopened A alone and compare then reopened B, so for about a second at
@@ -1468,21 +1561,28 @@ void MainWindow::queueNext() {
     if (comparing_) return;
     if (!self && row >= 0 && n > 0) {
         const int r = row + 1 < n ? row + 1 : (repeat_ == Repeat::All ? 0 : -1);
-        const QString p = r >= 0 ? playlist_->pathAt(r) : QString();
+        const QString p = r >= 0 && plain(r) ? playlist_->pathAt(r) : QString();
         if (!p.isEmpty() && SequenceScanner::isImageFile(p) == (cur_ == seq_)) next = p;
     }
     cur_->setNext(next);
 }
 
-void MainWindow::beginRow(int row) {
-    const QString path = playlist_->pathAt(row);
+void MainWindow::beginRow(int row, const QString& piecePath) {
+    const QString path = piecePath.isEmpty() ? playlist_->pathAt(row) : piecePath;
     osd_->raise();
     stats_->raise();
     currentPath_ = path;
     rate_ = 1.0;
     abA_ = abB_ = -1;
+    inPt_ = outPt_ = -1;
+    seg_ = 0;
+    segIn_ = segOut_ = -1;
+    segEnding_ = false;
     subFiles_.clear();
     seekBar_->setAb(-1, -1);
+    seekBar_->setInOut(-1, -1);
+    seekBar_->setClipRange(-1, -1);
+    seekBar_->hideHover();
     seekBar_->setCacheMask({}, {});
     seekBar_->setChapters({});
     playlist_->setCurrent(row);
@@ -1501,6 +1601,12 @@ void MainWindow::playNext(int dir, bool wrap) {
 }
 
 void MainWindow::onEnd() {
+    const Segments segs = playlist_->segmentsAt(playlist_->currentRow());
+    if (segs.size() > 1 || (segs.size() == 1 && !segs[0].whole())) {  // a block of pieces
+        segEnding_ = true;
+        onSegmentEnd();
+        return;
+    }
     if (repeat_ == Repeat::One) return;  // the engine loops the file itself
     const int n = playlist_->count();
     if (playlist_->currentRow() + 1 < n) playNext(1, false);
@@ -1700,51 +1806,15 @@ void MainWindow::testSubStyle(const QString& key, const QString& value) {
     mpv()->applySubStyle(s.mpvOptions());
 }
 
-void MainWindow::exportDialog() {
-    if (!cur_ || currentPath_.isEmpty()) {
-        osd_->showMessage(tr("Open a clip first"), 2000);
-        return;
-    }
-    if (exporter_ && exporter_->running()) {
-        osd_->showMessage(tr("An export is already running"), 2000);
-        return;
-    }
-    ExportDialog::Source s;
-    s.path = currentPath_;
-    s.isSequence = cur_ == seq_;
-    s.fps = cur_->fps();
-    s.duration = cur_->duration();
-    s.abA = abA_;
-    s.abB = abB_;
-    s.lut = lut_;
-    s.grade = currentGrade();
-    if (s.isSequence) {
-        s.seq = seq_->sequence();
-        SeqView* v = seq_->seqView();
-        s.view.kind = LutChoice::View;
-        s.view.source = v->inputSpace();
-        s.view.display = v->display();
-        s.view.view = v->viewName();
-    } else {
-        s.hasAudio = !mpv_->property("audio-codec-name").isEmpty();
-        const QString sid = mpv_->property("sid");
-        const QString ext = mpv_->property("current-tracks/sub/external-filename");
-        if (!ext.isEmpty()) s.subtitleFiles << ext;
-        else if (sid != "no" && !sid.isEmpty()) s.subtitleTrack = sid;
-    }
-    s.subStyle = SubStyle::load();
-    ExportDialog d(s, this);
-    if (d.exec() != QDialog::Accepted) return;
-    startExport(d.job(), true);
-}
-
 bool MainWindow::startExport(const ExportJob& job, bool showProgress) {
     QDir().mkpath(QFileInfo(job.output).absolutePath());  // a new folder typed in the dialog
     if (!exporter_) exporter_ = new Exporter(this);
     QProgressDialog* pd = nullptr;
     if (showProgress) {
-        pd = new QProgressDialog(tr("Exporting %1...").arg(QFileInfo(job.output).fileName()), tr("Cancel"), 0, 1000, this);
-        pd->setWindowTitle(tr("Export"));
+        const bool render = !job.pieces.isEmpty();
+        pd = new QProgressDialog((render ? tr("Rendering %1...") : tr("Exporting %1...")).arg(QFileInfo(job.output).fileName()),
+                                 tr("Cancel"), 0, 1000, this);
+        pd->setWindowTitle(render ? tr("Render") : tr("Export"));
         pd->setMinimumDuration(0);
         pd->setAttribute(Qt::WA_DeleteOnClose);
         connect(pd, &QProgressDialog::canceled, exporter_, &Exporter::cancel);
@@ -1782,12 +1852,12 @@ bool MainWindow::startExport(const ExportJob& job, bool showProgress) {
 
 bool MainWindow::testExport(const QString& presetId, const QString& output, bool colour, bool subs, double start, double end,
                             bool audio) {
-    ExportDialog::Source s;
-    s.path = currentPath_;
-    s.isSequence = cur_ == seq_;
-    s.fps = cur_ ? cur_->fps() : Rational{};
-    s.abA = abA_;
-    s.abB = abB_;
+    struct {
+        QString path;
+        bool isSequence;
+        Sequence seq;
+        Rational fps;
+    } s{currentPath_, cur_ == seq_, {}, cur_ ? cur_->fps() : Rational{}};
     ExportJob j;
     j.input = currentPath_;
     j.isSequence = s.isSequence;
@@ -1800,7 +1870,7 @@ bool MainWindow::testExport(const QString& presetId, const QString& output, bool
         if (s.isSequence) s.seq = seq_->sequence();
         const ExportPreset* p = ExportPresets::find(presetId);
         if (!p) return false;
-        j.output = ExportDialog::suggestedOutput(s, p, output.mid(8));
+        j.output = ExportPresets::suggestedOutput(s.path, s.isSequence, s.seq, p, output.mid(8));
         qApp->setProperty("exportSuggested", j.output);
     }
     if (s.isSequence) {
@@ -1826,6 +1896,485 @@ bool MainWindow::testExport(const QString& presetId, const QString& output, bool
         j.subStyle = SubStyle::load();
     }
     return startExport(j, false);
+}
+
+// ------------------------------------------------------------------ shelf pieces / render
+
+Segment MainWindow::curSegment() const {
+    const Segments segs = playlist_->segmentsAt(playlist_->currentRow());
+    if (seg_ >= 0 && seg_ < segs.size()) return segs[seg_];
+    return Segment{currentPath_};
+}
+
+// The playing piece reached its out point (or its file ended): the block's next piece, then
+// the next block, as the loop setting says.
+void MainWindow::onSegmentEnd() {
+    if (!segEnding_ || !cur_) return;
+    const int row = playlist_->currentRow();
+    const Segments segs = playlist_->segmentsAt(row);
+    auto goTo = [this, row](const Segments& s, int k) {
+        const Segment& g = s[k];
+        if (g.path == currentPath_) {  // the same file: a seek, no reopen
+            seg_ = k;
+            segIn_ = g.in;
+            segOut_ = g.out;
+            seekBar_->setClipRange(segIn_, segOut_);
+            cur_->seekAbsolute(std::max(0.0, g.in));
+            segEnding_ = false;
+            if (cur_->paused()) cur_->setPaused(false);
+        } else {
+            markSwitch("piece");
+            playRow(row, k);
+        }
+    };
+    if (row < 0 || segs.isEmpty()) return;
+    if (seg_ + 1 < segs.size()) {
+        goTo(segs, seg_ + 1);
+        return;
+    }
+    if (repeat_ == Repeat::One) {
+        goTo(segs, 0);
+        return;
+    }
+    const int n = playlist_->count();
+    if (row + 1 < n) playRow(row + 1);
+    else if (repeat_ == Repeat::All && n > 0) {
+        if (n == 1) goTo(segs, 0);
+        else playRow(0);
+    } else {
+        cur_->setPaused(true);  // the end of the shelf: stop on the piece's last frame
+    }
+}
+
+// After a cut, merge, move or removal: which piece of the playing block plays now.
+void MainWindow::resyncSegment() {
+    const int row = playlist_->currentRow();
+    const Segments segs = playlist_->segmentsAt(row);
+    if (row < 0 || segs.isEmpty() || !cur_) return;
+    const double pos = cur_->position();
+    int found = -1;
+    for (int k = 0; k < segs.size(); ++k) {
+        const Segment& g = segs[k];
+        if (g.path != currentPath_) continue;
+        const double a = std::max(0.0, g.in), b = g.out >= 0 ? g.out : 1e300;
+        if (pos >= a - 1e-3 && pos < b - 1e-3) {
+            found = k;
+            if (k == seg_) break;
+        }
+    }
+    if (found < 0) {
+        for (int k = 0; k < segs.size() && found < 0; ++k)
+            if (segs[k].path == currentPath_) found = k;
+    }
+    if (found < 0) {
+        segIn_ = segOut_ = -1;
+        seg_ = 0;
+    } else {
+        seg_ = found;
+        segIn_ = segs[found].in;
+        segOut_ = segs[found].out;
+    }
+    segEnding_ = false;
+    seekBar_->setClipRange(segIn_, segOut_);
+}
+
+void MainWindow::setInOut(int which) {
+    if (!cur_ || currentPath_.isEmpty()) {
+        osd_->showMessage(tr("Open a clip first"), 2000);
+        return;
+    }
+    const double pos = cur_->position();
+    if (which == 0) {
+        inPt_ = pos;
+        if (outPt_ >= 0 && outPt_ < inPt_) outPt_ = -1;
+        osd_->showMessage(tr("In: %1").arg(timeText(pos)));
+    } else if (which == 1) {
+        outPt_ = pos;
+        if (inPt_ >= 0 && inPt_ > outPt_) inPt_ = -1;
+        osd_->showMessage(tr("Out: %1").arg(timeText(pos)));
+    } else {
+        inPt_ = outPt_ = -1;
+        osd_->showMessage(tr("In and out cleared"));
+    }
+    seekBar_->setInOut(inPt_, outPt_);
+}
+
+void MainWindow::cutAtPlayhead() {
+    const int row = playlist_->currentRow();
+    if (!cur_ || row < 0 || currentPath_.isEmpty()) {
+        osd_->showMessage(tr("Play a clip from the shelf to cut it"), 2500);
+        return;
+    }
+    Segments segs = playlist_->segmentsAt(row);
+    if (seg_ >= segs.size()) return;
+    if (cur_ == seq_ && segs[seg_].fps <= 0) {  // a sequence piece keeps the rate its times are in
+        segs[seg_].fps = seq_->fps().value();
+        playlist_->setSegments(row, segs);
+    }
+    const double t = cur_->position();
+    const double frame = 1.0 / (cur_->fps().valid() ? cur_->fps().value() : 24.0);
+    if (!playlist_->cut(row, seg_, t, frame * 0.99)) {
+        osd_->showMessage(tr("Cannot cut at the start or end of a clip"), 2500);
+        return;
+    }
+    // The playhead is at the start of the second piece: it plays on from there.
+    playlist_->setCurrent(row + 1);
+    resyncSegment();
+    queueNext();
+    osd_->showMessage(tr("Cut at %1").arg(timeText(t)));
+}
+
+void MainWindow::mergeSelected() {
+    const QList<int> rows = playlist_->selectedRows();
+    if (rows.size() < 2) {
+        osd_->showMessage(tr("Select two or more clips on the shelf (Ctrl+click), then merge"), 3000);
+        return;
+    }
+    const int r = playlist_->merge(rows);
+    if (r >= 0) osd_->showMessage(tr("Merged %1 clips").arg(rows.size()));
+}
+
+void MainWindow::removeSelected() {
+    const QList<int> rows = playlist_->selectedRows();
+    if (rows.isEmpty()) {
+        osd_->showMessage(tr("Select clips on the shelf to remove"), 2500);
+        return;
+    }
+    playlist_->removeRows(rows);
+    osd_->showMessage(tr("Removed %1 clip(s) from the shelf").arg(rows.size()));
+}
+
+double MainWindow::pieceFps(const Segment& g) const {
+    if (!SequenceScanner::isImageFile(g.path)) return 0;
+    if (g.fps > 0) return g.fps;
+    if (cur_ == seq_ && seq_ && SequenceScanner::scan(g.path).pattern() == seq_->sequence().pattern()) return seq_->fps().value();
+    QSettings st;
+    const Rational def{st.value("seq/defaultFpsNum", 24).toInt(), st.value("seq/defaultFpsDen", 1).toInt()};
+    return def.valid() ? def.value() : 24.0;
+}
+
+QString MainWindow::renderDir(const QString& nearPath) const {
+    const QString d = QSettings().value("render/dir").toString();
+    if (!d.isEmpty() && QDir(d).exists()) return d;
+    if (!nearPath.isEmpty() && !Link::isRemote(nearPath)) return QFileInfo(nearPath).absolutePath();
+    return QStandardPaths::writableLocation(QStandardPaths::MoviesLocation);
+}
+
+namespace {
+// <dir>/<clip name>_<tag>.<ext>; _2, _3... when that file is there already.
+QString freeName(const QString& dir, const QString& clip, const QString& tag, const QString& ext) {
+    QString base = SequenceScanner::isImageFile(clip) ? SequenceScanner::scan(clip).prefix : QFileInfo(clip).completeBaseName();
+    base.remove(QRegularExpression("[._-]+$"));
+    if (base.isEmpty()) base = "render";
+    QString f = QString("%1/%2_%3.%4").arg(dir, base, tag, ext);
+    for (int i = 2; QFileInfo::exists(f); ++i) f = QString("%1/%2_%3_%4.%5").arg(dir, base, tag).arg(i).arg(ext);
+    return f;
+}
+}  // namespace
+
+bool MainWindow::selectionPiece(Segment* g, QString* summary) const {
+    if (!cur_ || currentPath_.isEmpty()) return false;
+    *g = Segment{currentPath_};
+    g->fps = pieceFps(*g);
+    const double fps = cur_->fps().valid() ? cur_->fps().value() : 24.0;
+    const double dur = cur_->duration();
+    // In / out set: that range (out is the last frame shown, so its frame is in). Else the
+    // piece that plays (a cut clip), else the whole clip.
+    g->in = inPt_ >= 0 ? inPt_ : segIn_;
+    g->out = outPt_ >= 0 ? outPt_ + 1.0 / fps : segOut_;
+    if (dur > 0 && g->out > dur) g->out = -1;
+    if (g->in <= 0) g->in = -1;
+    const double a = std::max(0.0, g->in), b = g->out >= 0 ? g->out : dur;
+    if (summary) {
+        const QString name = cur_ == seq_ ? seq_->sequence().displayName() : QFileInfo(currentPath_).fileName();
+        *summary = (inPt_ < 0 && outPt_ < 0 ? tr("No in / out points (I / O): the whole piece that plays.") + "\n" : QString()) +
+                   tr("%1, from %2 to %3 (%4 s)").arg(name, timeText(a), timeText(b)).arg(b - a, 0, 'f', 2);
+    }
+    return true;
+}
+
+Segments MainWindow::shelfPieces() const {
+    Segments all;
+    for (int r = 0; r < playlist_->count(); ++r)
+        for (Segment g : playlist_->segmentsAt(r)) {
+            if (Link::isRemote(g.path)) continue;
+            g.fps = pieceFps(g);
+            all << g;
+        }
+    return all;
+}
+
+ExportJob MainWindow::renderJob(const Segments& pieces, const RenderSettings& rs, const QString& output) const {
+    ExportJob j;
+    j.pieces = pieces;
+    j.presetId = rs.presetId;
+    j.output = output;
+    j.includeAudio = rs.audio;
+    if (rs.width > 0 && rs.height > 0) j.size = QSize(rs.width, rs.height);
+    j.fit = rs.fit;
+    j.outFps = rs.fps;
+    j.videoOpts = rs.videoOptions();
+    j.audioOpts = rs.audioOptions();
+    j.sampleRate = rs.sampleRate;
+    if (rs.bakeGrade)
+        for (const Segment& g : pieces)
+            if (grades_.contains(g.path) && !grades_.value(g.path).isIdentity()) j.grades.insert(g.path, grades_.value(g.path));
+    if (rs.applyLut) {
+        j.movieColour = lut_;
+        if (lut_.kind != LutChoice::None) j.seqColour = lut_;
+        else if (seq_) {
+            SeqView* v = seq_->seqView();
+            j.seqColour.kind = LutChoice::View;
+            j.seqColour.source = v->inputSpace();
+            j.seqColour.display = v->display();
+            j.seqColour.view = v->viewName();
+        }
+    }
+    return j;
+}
+
+// What Render Video can render now: the in / out of the playing clip, the selected blocks,
+// the whole shelf; with names for the files.
+RenderSource MainWindow::renderSource(int initial) const {
+    RenderSource src;
+    src.initial = initial;
+    auto nameOf = [](const QString& path) {
+        QString base = SequenceScanner::isImageFile(path) ? SequenceScanner::scan(path).prefix : QFileInfo(path).completeBaseName();
+        base.remove(QRegularExpression("[._-]+$"));
+        return base.isEmpty() ? QString("render") : base;
+    };
+    Segment g;
+    QString summary;
+    if (selectionPiece(&g, &summary) && !Link::isRemote(g.path)) {
+        RenderSource::Choice& c = src.choice[RenderDialog::InOut];
+        c.enabled = true;
+        c.summary = summary;
+        c.name = nameOf(g.path);
+        c.dir = renderDir(g.path);
+    }
+    const QList<int> rows = playlist_->selectedRows();
+    if (!rows.isEmpty()) {
+        RenderSource::Choice& c = src.choice[RenderDialog::Selected];
+        int pieces = 0;
+        for (int r : rows) pieces += int(playlist_->segmentsAt(r).size());
+        c.enabled = true;
+        c.summary = tr("%1 clip(s) selected on the shelf (%2 piece(s)), one after the other").arg(rows.size()).arg(pieces);
+        c.name = nameOf(playlist_->pathAt(rows.first())) + "_selected";
+        c.dir = renderDir(playlist_->pathAt(rows.first()));
+    }
+    const Segments all = shelfPieces();
+    if (!all.isEmpty()) {
+        RenderSource::Choice& c = src.choice[RenderDialog::Shelf];
+        double known = 0;
+        bool allKnown = true;
+        for (int r = 0; r < playlist_->count(); ++r) {
+            const double l = playlist_->knownLength(r);
+            if (l < 0) allKnown = false;
+            else known += l;
+        }
+        c.enabled = true;
+        c.summary = tr("Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other").arg(playlist_->count()).arg(all.size());
+        if (allKnown) c.summary += QString(" (%1)").arg(timeText(known));
+        c.name = nameOf(all.first().path) + "_shelf";
+        c.dir = renderDir(all.first().path);
+    }
+    if (cur_) {
+        src.size = cur_->mediaSize();
+        src.clipIsSequence = cur_ == seq_;
+        if (cur_ == seq_) src.firstFrame = seq_->sequence().first;
+        if (cur_ == mpv_ && mpv_) {
+            src.clipHasAudio = !mpv_->property("audio-codec-name").isEmpty();
+            const QString sid = mpv_->property("sid");
+            src.canBurnSubtitles = !mpv_->property("current-tracks/sub/external-filename").isEmpty() || (sid != "no" && !sid.isEmpty());
+        }
+    }
+    if (lut_.kind != LutChoice::None) {
+        src.colourKind = 1;
+        src.colourName = lut_.label();
+    } else if (seq_) {
+        LutChoice view;
+        view.kind = LutChoice::View;
+        view.source = seq_->seqView()->inputSpace();
+        view.display = seq_->seqView()->display();
+        view.view = seq_->seqView()->viewName();
+        src.colourKind = 2;
+        src.colourName = view.label();
+    }
+    return src;
+}
+
+// The job for a render: In and Out is one clip through the single-clip encode (image
+// sequences, sound only and burned-in subtitles too); Selected and Shelf are pieces.
+bool MainWindow::buildRenderJob(int what, const RenderSettings& rs, const QString& output, bool burnSubs, int startNumber,
+                                ExportJob* out) const {
+    if (what != RenderDialog::InOut) {
+        Segments pieces;
+        if (what == RenderDialog::Shelf) pieces = shelfPieces();
+        else
+            for (int r : playlist_->selectedRows())
+                for (Segment g : playlist_->segmentsAt(r)) {
+                    if (Link::isRemote(g.path)) continue;
+                    g.fps = pieceFps(g);
+                    pieces << g;
+                }
+        if (pieces.isEmpty()) return false;
+        *out = renderJob(pieces, rs, output);
+        return true;
+    }
+    Segment g;
+    if (!cur_ || !selectionPiece(&g, nullptr)) return false;
+    ExportJob j;
+    j.input = currentPath_;
+    j.isSequence = cur_ == seq_;
+    j.fps = cur_->fps();
+    if (j.isSequence) j.seq = seq_->sequence();
+    j.start = g.in;
+    j.end = g.out;
+    j.presetId = rs.presetId;
+    j.output = output;
+    j.startNumber = startNumber;
+    const Grade grade = currentGrade();
+    const bool bakeGrade = rs.bakeGrade && !grade.isIdentity();
+    // A sequence's grade sits on its colour view: baking the grade bakes the view too.
+    if (rs.applyLut || (j.isSequence && bakeGrade)) {
+        if (lut_.kind != LutChoice::None) j.colour = lut_;
+        else if (j.isSequence) {
+            SeqView* v = seq_->seqView();
+            j.colour.kind = LutChoice::View;
+            j.colour.source = v->inputSpace();
+            j.colour.display = v->display();
+            j.colour.view = v->viewName();
+        }
+        if (j.colour.kind != LutChoice::None)
+            j.colourTarget = j.colour.kind == LutChoice::Preset ? j.colour.target
+                             : j.colour.display.contains("Rec.709") ? "Rec.709"
+                             : j.colour.display.contains("2020") ? "Rec.2020" : "sRGB";
+    }
+    if (bakeGrade) j.grade = grade;
+    j.includeAudio = rs.audio && !j.isSequence;
+    if (burnSubs && mpv_ && cur_ == mpv_) {
+        j.burnSubtitles = true;
+        const QString ext = mpv_->property("current-tracks/sub/external-filename");
+        if (!ext.isEmpty()) j.subtitleFiles << ext;
+        else j.subtitleTrack = mpv_->property("sid");
+        j.subStyle = SubStyle::load();
+    }
+    if (rs.width > 0 && rs.height > 0) j.size = QSize(rs.width, rs.height);
+    j.fit = rs.fit;
+    j.outFps = rs.fps;
+    j.videoOpts = rs.videoOptions();
+    j.audioOpts = rs.audioOptions();
+    j.sampleRate = rs.sampleRate;
+    *out = j;
+    return true;
+}
+
+// Render Video (Ctrl+Shift+E): one window for In and Out, Selected and Shelf.
+void MainWindow::renderVideo(int what) {
+    if (exporter_ && exporter_->running()) {
+        osd_->showMessage(tr("A render is already running"), 2000);
+        return;
+    }
+    const RenderSource src = renderSource(what);
+    if (!src.choice[0].enabled && !src.choice[1].enabled && !src.choice[2].enabled) {
+        osd_->showMessage(tr("Open a clip first"), 2000);
+        return;
+    }
+    RenderDialog d(src, this);
+    if (d.exec() != QDialog::Accepted) return;
+    ExportJob job;
+    if (!buildRenderJob(d.what(), d.settings(), d.output(), d.burnSubtitles(), d.startNumber(), &job)) {
+        osd_->showMessage(tr("Nothing to render"), 2000);
+        return;
+    }
+    QSettings().setValue("render/dir", QFileInfo(d.output()).absolutePath());
+    startExport(job, true);
+}
+
+// ------------------------------------------------------------------ shelf / render (tests)
+
+QString MainWindow::testShelf(const QStringList& a) {
+    const QString c = a.value(0);
+    if (c == "select") {
+        playlist_->clearSelection();
+        for (int i = 1; i < a.size(); ++i)
+            if (QListWidgetItem* it = playlist_->item(a[i].toInt())) it->setSelected(true);
+        return QString::number(playlist_->selectedRows().size());
+    }
+    if (c == "cut") { cutAtPlayhead(); return QString::number(playlist_->count()); }
+    if (c == "merge") { mergeSelected(); return QString::number(playlist_->count()); }
+    if (c == "remove") { removeSelected(); return QString::number(playlist_->count()); }
+    if (c == "move") {  // move <row> <to>: as a drag along the shelf
+        playlist_->moveRows({a.value(1).toInt()}, a.value(2).toInt());
+        return QString::number(playlist_->currentRow());
+    }
+    if (c == "play") { playRow(a.value(1).toInt(), a.value(2).toInt()); return "playing"; }
+    if (c == "focus") { playlist_->setFocus(); return playlist_->hasFocus() ? "focused" : "not focused"; }
+    if (c == "click") {  // click <row> <0..1>: a mouse click at that place along the block
+        QListWidgetItem* it = playlist_->item(a.value(1).toInt());
+        if (!it) return "no block";
+        const QRect r = playlist_->visualItemRect(it);
+        playlist_->scrollToItem(it);
+        const QRect rr = playlist_->visualItemRect(it);
+        const QPointF at(rr.left() + rr.width() * a.value(2).toDouble(), rr.center().y());
+        QMouseEvent press(QEvent::MouseButtonPress, at, playlist_->viewport()->mapToGlobal(at), Qt::LeftButton, Qt::LeftButton, Qt::NoModifier);
+        QMouseEvent release(QEvent::MouseButtonRelease, at, playlist_->viewport()->mapToGlobal(at), Qt::LeftButton, Qt::NoButton, Qt::NoModifier);
+        QApplication::sendEvent(playlist_->viewport(), &press);
+        QApplication::sendEvent(playlist_->viewport(), &release);
+        (void)r;
+        return QString("clicked at x %1").arg(at.x());
+    }
+    if (c == "wheel") {  // wheel <delta> [alt]: the mouse wheel over the middle of the shelf
+        QScrollBar* sb = playlist_->horizontalScrollBar();
+        const int before = sb->value();
+        const QPointF at = QRectF(playlist_->viewport()->rect()).center();
+        const int d = a.value(1).toInt();
+        QWheelEvent ev(at, playlist_->viewport()->mapToGlobal(at), QPoint(), QPoint(0, d), Qt::NoButton,
+                       a.contains("alt") ? Qt::AltModifier : Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(playlist_->viewport(), &ev);
+        qApp->setProperty("shelfScrollMoved", sb->value() - before);
+        return QString("zoom %1, scroll %2 -> %3").arg(playlist_->zoom()).arg(before).arg(sb->value());
+    }
+    if (c == "save") return playlist_->save(a.value(1)) ? "saved" : "failed";
+    if (c == "load") {
+        const bool ok = playlist_->load(a.value(1));
+        return ok ? QString::number(playlist_->count()) : "failed";
+    }
+    return "unknown";
+}
+
+QString MainWindow::testHover(double seconds) {
+    emit seekBar_->hovered(seconds);
+    return seekBar_->hoverVisible() ? "shown" : "hidden";
+}
+
+bool MainWindow::testRender(const QStringList& a) {
+    RenderSettings rs;  // the defaults, then the line's own
+    rs.presetId = a.value(1);
+    const QString output = a.value(2);
+    bool subs = false;
+    int startNumber = cur_ == seq_ && seq_ ? seq_->sequence().first : 1001;
+    for (const QString& kv : a.mid(3)) {
+        const QString k = kv.section('=', 0, 0), v = kv.section('=', 1);
+        if (k == "w") rs.width = v.toInt();
+        else if (k == "h") rs.height = v.toInt();
+        else if (k == "fit") rs.fit = v.toInt();
+        else if (k == "fps") rs.fps = {v.section('/', 0, 0).toInt(), std::max(1, v.section('/', 1).toInt())};
+        else if (k == "bitrate") { rs.bitrateMode = true; rs.bitrateKbps = v.toInt(); }
+        else if (k == "quality") rs.quality = v.toInt();
+        else if (k == "speed") rs.speed = v.toInt();
+        else if (k == "abitrate") rs.audioKbps = v.toInt();
+        else if (k == "sr") rs.sampleRate = v.toInt();
+        else if (k == "start") startNumber = v.toInt();
+        else if (k == "noaudio") rs.audio = false;
+        else if (k == "subs") subs = true;
+    }
+    const QString w = a.value(0);
+    const int what = w == "inout" ? RenderDialog::InOut : w == "selected" ? RenderDialog::Selected : RenderDialog::Shelf;
+    ExportJob job;
+    if (!buildRenderJob(what, rs, output, subs, startNumber, &job)) return false;
+    qApp->setProperty("renderOptions", rs.videoOptions());
+    return startExport(job, false);
 }
 
 // ------------------------------------------------------------------ updates
@@ -2554,6 +3103,44 @@ QVariantMap MainWindow::testState() const {
     m["playlist.count"] = playlist_->count();
     m["playlist.current"] = playlist_->currentRow();
     m["playlist.visible"] = playlistDock_->isVisible();
+    {
+        QStringList blocks;
+        for (int r = 0; r < playlist_->count(); ++r) {
+            QStringList parts;
+            for (const Segment& g : playlist_->segmentsAt(r))
+                parts << QFileInfo(g.path).fileName() + (g.whole() ? QString() : QString("@%1-%2").arg(g.in, 0, 'f', 2).arg(g.out, 0, 'f', 2));
+            blocks << parts.join('+');
+        }
+        m["shelf.blocks"] = blocks.join(" | ");
+        m["shelf.thumbs"] = playlist_->thumbCount();
+        int have = 0;
+        for (int r = 0; r < playlist_->count(); ++r) have += playlist_->hasThumb(r) ? 1 : 0;
+        m["shelf.withThumb"] = have;
+        m["shelf.selected"] = playlist_->selectedRows().size();
+        m["shelf.area"] = dockWidgetArea(playlistDock_) == Qt::BottomDockWidgetArea ? "bottom" : "other";
+        QStringList widths;
+        for (int r = 0; r < playlist_->count(); ++r) widths << QString::number(playlist_->blockWidth(r));
+        m["shelf.widths"] = widths.join(',');
+        m["shelf.zoom"] = playlist_->zoom();
+        m["shelf.height"] = playlist_->height();
+        m["shelf.scrollMoved"] = qApp->property("shelfScrollMoved").toInt();
+        // The shelf's playhead, read back as a time: it sits where the viewer is.
+        int prow = -1, pseg = -1;
+        double pt = -1;
+        const int px = playlist_->playheadX();
+        m["shelf.playheadVisible"] = px >= 0 && px <= playlist_->viewport()->width();
+        m["shelf.playheadAt"] = px > -10 && playlist_->locate(px, &prow, &pseg, &pt) ? pt : -1.0;
+    }
+    m["seg.index"] = seg_;
+    m["seg.in"] = segIn_;
+    m["seg.out"] = segOut_;
+    m["inPoint"] = inPt_;
+    m["outPoint"] = outPt_;
+    m["seekbar.hover"] = seekBar_->hoverVisible();
+    m["seekbar.hoverImage"] = seekBar_->hoverHasImage();
+    m["render.size"] = exporter_ ? QString("%1x%2").arg(exporter_->renderSize().width()).arg(exporter_->renderSize().height()) : QString();
+    m["render.span"] = exporter_ ? exporter_->renderSpan() : 0.0;
+    m["render.options"] = qApp->property("renderOptions").toString();
     m["menu.visible"] = menuBar()->isVisible();
     m["seekbar.visible"] = seekBar_->isVisible();
     m["seekbar.chapterMarks"] = seekBar_->chapterMarks();
@@ -2799,7 +3386,7 @@ void MainWindow::toggleGradeWindow() {
         connect(gradeWin_, &GradeWindow::gradeChanged, this, [this](const Grade& g) { setCurrentGrade(g); });
         connect(gradeWin_, &GradeWindow::saveRequested, this, [this] { saveGraded(false); });
         connect(gradeWin_, &GradeWindow::saveAsRequested, this, [this] { saveGraded(true); });
-        connect(gradeWin_, &GradeWindow::exportRequested, this, [this] { exportDialog(); });
+        connect(gradeWin_, &GradeWindow::exportRequested, this, [this] { renderVideo(RenderDialog::InOut); });
         connect(gradeWin_, &GradeWindow::keyForPlayer, this, [this](QKeyEvent* e) { forwardKey(e); });
     }
     if (gradeWin_->isVisible()) {

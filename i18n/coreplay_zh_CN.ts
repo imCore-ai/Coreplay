@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>导出</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>格式</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>浏览...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>保存到</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>整个片段</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>A-B 标记</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>范围</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>起始帧编号</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>应用色彩视图</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>应用 LUT：%1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>应用色彩视图：%1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>色彩</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>无调色</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>烘焙调色：%1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>调色</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>包含音频</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>音频</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>烧录字幕（使用当前字幕样式）</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>字幕</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>帧输出文件夹</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>帧以 name.####.ext 命名，从起始帧编号开始。</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>已导出，但无法设置最后一帧的时长：%1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>已渲染 %1</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>已取消渲染</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>请选择要渲染的视频格式</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>无法打开 %1：%2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>渲染失败：%1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>将文件移到回收站</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>导出(&amp;E)...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ The original goes to the Recycle Bin.</source>
         <source>Zoom &amp;Out</source>
         <translation>缩小(&amp;O)</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>剪辑与渲染</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>渲染视频(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>设置入点(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>设置出点(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>清除入点和出点(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>在播放头处切割片段(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>合并所选片段(&amp;M)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>移除所选片段(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>渲染入点到出点(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>渲染所选(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>渲染片段架(&amp;H)...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>将整个画面缩放到窗口内</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>播放列表</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Open a clip first</source>
         <translation>请先打开片段</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>已有导出正在进行</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Close and lose the grades?</source>
         <source>Chapter %1</source>
         <translation>章节 %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>片段架</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>编辑(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay 没有打开此链接</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>正在渲染 %1...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>渲染</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>入点：%1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>出点：%1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>已清除入点和出点</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>请播放片段架上的片段再切割</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>不能在片段的开头或结尾切割</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>已在 %1 处切割</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>请在片段架上选择两个或更多片段（Ctrl+单击），再合并</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>已合并 %1 个片段</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>请在片段架上选择要移除的片段</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>已从片段架移除 %1 个片段</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>没有入点/出点 (I / O)：正在播放的整段。</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1，从 %2 到 %3（%4 秒）</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>片段架上选中的 %1 个片段（%2 段），依次相接</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>片段架上的全部片段：%1 个片段，%2 段，依次相接</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>已有渲染正在进行</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>没有可渲染的内容</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,20 @@ Close and lose the grades?</source>
         <source>Playlist</source>
         <translation>播放列表</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>（%n 段）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>结尾</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>合并(&amp;M)</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2271,245 @@ Close and lose the grades?</source>
     <message>
         <source>Select All</source>
         <translation>全选</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>源</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>质量 %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>源尺寸</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>源帧率</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>渲染视频</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>渲染入点到出点</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>渲染所选</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>渲染片段架</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>正在播放的片段，从入点到出点 (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>片段架上选中的片段，依次相接</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>片段架上的全部片段，依次相接</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>格式与编码</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>浏览...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>保存到</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>恒定质量</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>目标码率</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>码率控制</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>最佳</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>低（文件小）</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>质量</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>码率</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>最快</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>更快</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>很快</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>快</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>较快</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>慢</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>更慢</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>最慢（文件最小）</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>编码速度</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>分辨率</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>适应（黑边）</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>填充（裁去边缘）</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>拉伸</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>画面形状</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>帧率</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>起始帧编号</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>音频</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>包含声音</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>音频码率</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>格式默认</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>采样率</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>色彩与字幕</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>烘焙每个片段的调色</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>应用 LUT / 色彩视图（未开启）</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>烧录字幕（使用当前字幕样式）</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>渲染</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>帧输出文件夹</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>此格式的质量由其配置文件决定。</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>需要 NVIDIA 显卡。</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>帧以 name.####.ext 命名，从起始帧编号开始。</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>每个片段都会缩放到同一画面尺寸和帧率，因此结果会作为一部影片播放。</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>应用 LUT：%1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>应用色彩视图：%1</translation>
     </message>
 </context>
 <context>

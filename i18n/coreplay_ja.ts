@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>書き出し</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>フォーマット</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>参照...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>保存先</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>クリップ全体</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>A-B マーク</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>範囲</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>開始フレーム番号</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>カラービューを適用</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>LUT を適用：%1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>カラービューを適用：%1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>カラー</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>グレードなし</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>グレードを焼き込む：%1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>グレード</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>オーディオを含める</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>オーディオ</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>字幕を焼き込む（現在の字幕スタイルで）</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>字幕</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>フレームの保存先フォルダー</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>フレームは開始フレーム番号から name.####.ext の形式で書き出されます。</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>書き出しましたが、最終フレームのデュレーションを設定できませんでした：%1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>%1 をレンダリングしました</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>レンダリングを中止しました</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>レンダリングするビデオ形式を選んでください</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>%1 を開けません: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>レンダリングに失敗しました: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>ファイルをごみ箱に移動</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>書き出し(&amp;E)...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ The original goes to the Recycle Bin.</source>
         <source>Zoom &amp;Out</source>
         <translation>縮小(&amp;O)</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>編集とレンダリング</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>ビデオをレンダリング(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>インポイントを設定(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>アウトポイントを設定(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>インとアウトを消去(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>再生位置でクリップを分割(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>選択したクリップを結合(&amp;M)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>選択したクリップを削除(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>インからアウトをレンダリング(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>選択項目をレンダリング(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>シェルフをレンダリング(&amp;H)...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>画像全体をウィンドウに収める</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>プレイリスト</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Open a clip first</source>
         <translation>先にクリップを開いてください</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>書き出しはすでに実行中です</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Close and lose the grades?</source>
         <source>Chapter %1</source>
         <translation>チャプター %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>シェルフ</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>編集(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay はこのリンクを開きませんでした</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>%1 をレンダリング中...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>レンダリング</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>イン: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>アウト: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>インとアウトを消去しました</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>分割するには、シェルフのクリップを再生してください</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>クリップの先頭や末尾では分割できません</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>%1 で分割しました</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>シェルフで 2 つ以上のクリップを選んで (Ctrl+クリック) から結合してください</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>%1 個のクリップを結合しました</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>削除するクリップをシェルフで選んでください</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>シェルフから %1 個のクリップを削除しました</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>イン / アウトポイントがありません (I / O): 再生中の部分全体です。</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1、%2 から %3 まで (%4 秒)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>シェルフで選択したクリップ %1 個 (%2 部分)、順番に</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>シェルフのすべてのクリップ: %1 個、%2 部分、順番に</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>すでにレンダリング中です</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>レンダリングするものがありません</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,20 @@ Close and lose the grades?</source>
         <source>Playlist</source>
         <translation>プレイリスト</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n 部分)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>終わり</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>結合(&amp;M)</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2271,245 @@ Close and lose the grades?</source>
     <message>
         <source>Select All</source>
         <translation>すべて選択</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>ソース</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>画質 %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>ソースのサイズ</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>ソースの fps</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>ビデオをレンダリング</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>インからアウトをレンダリング</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>選択項目をレンダリング</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>シェルフをレンダリング</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>再生中のクリップのインからアウトまで (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>シェルフで選択したクリップを順番に</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>シェルフのすべてのクリップを順番に</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>形式とコーデック</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>参照...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>保存先</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>ビデオ</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>画質固定</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>目標ビットレート</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>レート制御</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>最高</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>低 (小さいファイル)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>画質</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>ビットレート</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>最速</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>より速い</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>とても速い</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>速い</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>やや速い</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>遅い</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>より遅い</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>最も遅い (最小ファイル)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>エンコード速度</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>解像度</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>フィット (黒帯)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>フィル (端を切り取る)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>引き伸ばす</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>形状</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>フレームレート</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>開始フレーム番号</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>オーディオ</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>音声を含める</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>音声ビットレート</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>形式の既定</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>サンプルレート</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>カラーと字幕</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>各クリップのカラーグレードを焼き込む</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>LUT / カラービューを適用 (オフ)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>字幕を焼き込む（現在の字幕スタイルで）</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>レンダリング</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>フレームの保存先フォルダー</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>この形式の画質はプロファイルで決まります。</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>NVIDIA のグラフィックカードが必要です。</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>フレームは開始フレーム番号から name.####.ext の形式で書き出されます。</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>すべてのクリップを同じ画面サイズとフレームレートにそろえるので、1 本のムービーとして再生されます。</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>LUT を適用：%1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>カラービューを適用：%1</translation>
     </message>
 </context>
 <context>

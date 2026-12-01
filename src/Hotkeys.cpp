@@ -29,8 +29,8 @@ const std::vector<HotkeyDef>& defaults() {
         {"file.open", QT_TRANSLATE_NOOP("Hotkeys", "&Open File..."), {k(C | Qt::Key_O)}},
         {"file.openfolder", QT_TRANSLATE_NOOP("Hotkeys", "Open &Folder..."), {}},
         {"file.reopen", QT_TRANSLATE_NOOP("Hotkeys", "&Reopen File"), {k(C | Qt::Key_E)}},
-        {"file.recycle", QT_TRANSLATE_NOOP("Hotkeys", "Move File to Recycle Bin"), {k(Qt::Key_Delete)}},
-        {"file.export", QT_TRANSLATE_NOOP("Hotkeys", "&Export..."), {k(C | S | Qt::Key_E)}},
+        {"file.recycle", QT_TRANSLATE_NOOP("Hotkeys", "Move File to Recycle Bin"), {k(S | Qt::Key_Delete)}},  // Delete: off the shelf
+        {"file.export", QT_TRANSLATE_NOOP("Hotkeys", "&Render Video..."), {k(C | S | Qt::Key_E)}},  // was Export
         {"file.save", QT_TRANSLATE_NOOP("Hotkeys", "&Save"), {k(C | Qt::Key_S)}},                 // bakes the grade into the file
         {"file.saveas", QT_TRANSLATE_NOOP("Hotkeys", "Save &As..."), {k(C | S | Qt::Key_S)}},
         {"file.loadsub", QT_TRANSLATE_NOOP("Hotkeys", "&Load Subtitle..."), {k(C | Qt::Key_L)}},  // MPC-HC: Load Subtitles
@@ -64,6 +64,16 @@ const std::vector<HotkeyDef>& defaults() {
         {"play.abmarka", QT_TRANSLATE_NOOP("Hotkeys", "Set A-B Mark A"), {k(Qt::Key_BracketLeft)}},
         {"play.abmarkb", QT_TRANSLATE_NOOP("Hotkeys", "Set A-B Mark B"), {k(Qt::Key_BracketRight)}},
         {"play.abclear", QT_TRANSLATE_NOOP("Hotkeys", "Clear A-B Loop"), {}},
+        // Edit and render (not in MPC-HC): in / out of the render selection, the shelf's blocks
+        {"edit.markin", QT_TRANSLATE_NOOP("Hotkeys", "Set &In Point"), {k(Qt::Key_I)}},
+        {"edit.markout", QT_TRANSLATE_NOOP("Hotkeys", "Set &Out Point"), {k(Qt::Key_O)}},
+        {"edit.clearinout", QT_TRANSLATE_NOOP("Hotkeys", "&Clear In and Out"), {k(Qt::Key_C)}},
+        {"edit.cut", QT_TRANSLATE_NOOP("Hotkeys", "Cu&t Clip at Playhead"), {k(C | Qt::Key_B)}},
+        {"edit.merge", QT_TRANSLATE_NOOP("Hotkeys", "&Merge Selected Clips"), {k(C | Qt::Key_M)}},
+        {"edit.remove", QT_TRANSLATE_NOOP("Hotkeys", "&Remove Selected Clips"), {k(Qt::Key_Delete)}},
+        {"render.inout", QT_TRANSLATE_NOOP("Hotkeys", "Render &In and Out..."), {k(C | S | Qt::Key_R)}},
+        {"render.selected", QT_TRANSLATE_NOOP("Hotkeys", "Render Selecte&d..."), {}},
+        {"render.shelf", QT_TRANSLATE_NOOP("Hotkeys", "Render S&helf..."), {k(C | S | Qt::Key_L)}},
         {"nav.next", QT_TRANSLATE_NOOP("Hotkeys", "Next in &Playlist"), {k(C | Qt::Key_PageDown), k(Qt::Key_MediaNext), m(Hotkeys::MouseForward)}},
         {"nav.prev", QT_TRANSLATE_NOOP("Hotkeys", "Previous in Pla&ylist"), {k(C | Qt::Key_PageUp), k(Qt::Key_MediaPrevious), m(Hotkeys::MouseBack)}},
         {"nav.nextfile", QT_TRANSLATE_NOOP("Hotkeys", "&Next Clip in Folder"), {k(Qt::Key_PageDown)}},
@@ -123,7 +133,7 @@ const std::vector<HotkeyDef>& defaults() {
         // Audio / subtitles
         {"vol.up", QT_TRANSLATE_NOOP("Hotkeys", "Volume &Up"), {k(Qt::Key_Up), k(Qt::Key_VolumeUp)}},
         {"vol.down", QT_TRANSLATE_NOOP("Hotkeys", "Volume &Down"), {k(Qt::Key_Down), k(Qt::Key_VolumeDown)}},
-        {"vol.mute", QT_TRANSLATE_NOOP("Hotkeys", "&Mute"), {k(C | Qt::Key_M), k(Qt::Key_VolumeMute)}},
+        {"vol.mute", QT_TRANSLATE_NOOP("Hotkeys", "&Mute"), {k(Qt::Key_M), k(Qt::Key_VolumeMute)}},  // MPC-HC: Ctrl+M (Coreplay: merge clips)
         {"stream.audionext", QT_TRANSLATE_NOOP("Hotkeys", "Next Audio Track"), {k(Qt::Key_A)}},
         {"stream.audioprev", QT_TRANSLATE_NOOP("Hotkeys", "Previous Audio Track"), {k(S | Qt::Key_A)}},
         {"stream.subnext", QT_TRANSLATE_NOOP("Hotkeys", "Next Subtitle"), {k(Qt::Key_S)}},
@@ -144,7 +154,7 @@ const std::vector<HotkeyDef>& defaults() {
         {"view.stats", QT_TRANSLATE_NOOP("Hotkeys", "Renderer Statistics"), {k(C | Qt::Key_J)}},
         {"boss", QT_TRANSLATE_NOOP("Hotkeys", "Boss Key"), {}},  // MPC-HC uses B; Coreplay gives B to the blue channel
         {"menu", QT_TRANSLATE_NOOP("Hotkeys", "Show Menu"), {k(Qt::Key_Menu)}},
-        {"options", QT_TRANSLATE_NOOP("Hotkeys", "&Settings..."), {k(Qt::Key_O)}},
+        {"options", QT_TRANSLATE_NOOP("Hotkeys", "&Settings..."), {k(C | Qt::Key_Comma)}},  // MPC-HC: O (Coreplay: out point)
         {"help.hotkeys", QT_TRANSLATE_NOOP("Hotkeys", "&Hotkey List"), {k(Qt::Key_F1)}},
         //: "Coreplay" is the product name; keep it in English.
         {"help.about", QT_TRANSLATE_NOOP("Hotkeys", "&About Coreplay"), {}},

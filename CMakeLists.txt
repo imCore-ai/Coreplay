@@ -56,6 +56,9 @@ add_executable(coreplay WIN32
     src/Compare.h
     src/CompareBar.h        src/CompareBar.cpp
     src/Playlist.h          src/Playlist.cpp
+    src/Clip.h
+    src/Render.h            src/Render.cpp
+    src/Thumbnailer.h       src/Thumbnailer.cpp
     src/Link.h              src/Link.cpp
     src/SeekBar.h           src/SeekBar.cpp
     src/Osd.h               src/Osd.cpp

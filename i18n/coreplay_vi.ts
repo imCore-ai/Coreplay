@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>Xuất</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Định dạng</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>Duyệt...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>Lưu vào</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>Toàn bộ clip</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>Điểm A-B</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>Phạm vi</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>Số khung hình đầu tiên</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>Áp dụng chế độ xem màu</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>Áp dụng LUT: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>Áp dụng chế độ xem màu: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>Màu</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>Không chỉnh màu</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>Ghi cố định chỉnh màu: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>Chỉnh màu</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>Kèm âm thanh</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>Âm thanh</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>Ghi cứng phụ đề (theo kiểu phụ đề hiện tại)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>Phụ đề</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>Thư mục chứa khung hình</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>Khung hình được ghi dưới dạng name.####.ext, bắt đầu từ số khung hình đầu tiên.</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>Đã xuất, nhưng không thể đặt thời lượng của khung hình cuối: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>Đã kết xuất %1</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>Đã hủy kết xuất</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>Chọn định dạng video để kết xuất</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>Không mở được %1: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>Kết xuất thất bại: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ Bản gốc được chuyển vào Thùng rác.</translation>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>Chuyển tệp vào Thùng rác</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>&amp;Xuất...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ Bản gốc được chuyển vào Thùng rác.</translation>
         <source>Zoom &amp;Out</source>
         <translation>Thu &amp;nhỏ</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>Chỉnh sửa và kết xuất</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>&amp;Kết xuất video...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>Đặt điểm &amp;vào</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>Đặt điểm &amp;ra</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>&amp;Xóa điểm vào và ra</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>&amp;Cắt clip tại đầu phát</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>&amp;Gộp các clip đã chọn</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>&amp;Bỏ các clip đã chọn</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>Kết xuất từ &amp;vào đến ra...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>Kết xuất mục đã &amp;chọn...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>Kết xuất &amp;kệ...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ Bản gốc được chuyển vào Thùng rác.</translation>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>Hiển thị toàn bộ hình trong cửa sổ</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>Danh sách phát</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ Bản gốc được chuyển vào Thùng rác.</translation>
     <message>
         <source>Open a clip first</source>
         <translation>Hãy mở một clip trước</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>Đang có một tác vụ xuất chạy</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Close and lose the grades?</source>
         <source>Chapter %1</source>
         <translation>Chương %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>Kệ clip</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>&amp;Chỉnh sửa</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay đã không mở liên kết này</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>Đang kết xuất %1...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>Kết xuất</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>Vào: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>Ra: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>Đã xóa điểm vào và ra</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>Phát một clip trên kệ để cắt nó</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>Không thể cắt ở đầu hoặc cuối clip</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>Đã cắt tại %1</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>Chọn hai clip trở lên trên kệ (Ctrl+nhấp), rồi gộp</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>Đã gộp %1 clip</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>Chọn các clip trên kệ để bỏ</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>Đã bỏ %1 clip khỏi kệ</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>Không có điểm vào / ra (I / O): toàn bộ đoạn đang phát.</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1, từ %2 đến %3 (%4 giây)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>Đã chọn %1 clip trên kệ (%2 đoạn), nối tiếp nhau</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>Mọi clip trên kệ: %1 clip, %2 đoạn, nối tiếp nhau</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>Đang có một lượt kết xuất</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>Không có gì để kết xuất</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,20 @@ Close and lose the grades?</source>
         <source>Playlist</source>
         <translation>Danh sách phát</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n đoạn)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>cuối</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>&amp;Gộp</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2271,245 @@ Close and lose the grades?</source>
     <message>
         <source>Select All</source>
         <translation>Chọn tất cả</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>Nguồn</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>chất lượng %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>kích thước nguồn</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>fps nguồn</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>Kết xuất video</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>Kết xuất từ vào đến ra</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>Kết xuất mục đã chọn</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>Kết xuất kệ</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>Clip đang phát, giữa điểm vào và điểm ra (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>Các clip đã chọn trên kệ, nối tiếp nhau</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>Mọi clip trên kệ, nối tiếp nhau</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>Định dạng và codec</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Duyệt...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>Lưu vào</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>Chất lượng cố định</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>Bitrate mục tiêu</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>Kiểm soát bitrate</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>Tốt nhất</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Cao</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Trung bình</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>Thấp (tệp nhỏ)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>Chất lượng</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>Bitrate</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>Nhanh nhất</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>Nhanh hơn</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>Rất nhanh</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Nhanh</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>Khá nhanh</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>Chậm</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>Chậm hơn</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>Chậm nhất (tệp nhỏ nhất)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>Tốc độ bộ mã hóa</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>Độ phân giải</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>Vừa khung (viền đen)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>Lấp đầy (cắt mép)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Kéo giãn</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Hình dạng</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Tốc độ khung hình</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>Số khung hình đầu tiên</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Âm thanh</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>Kèm âm thanh</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>Bitrate âm thanh</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>Theo định dạng</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Tần số lấy mẫu</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>Màu và phụ đề</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>Ghép phần chỉnh màu của từng clip</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>Áp dụng LUT / chế độ xem màu (chưa bật)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>Ghi cứng phụ đề (theo kiểu phụ đề hiện tại)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>Kết xuất</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>Thư mục chứa khung hình</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>Chất lượng của định dạng này do profile của nó quyết định.</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>Cần card đồ họa NVIDIA.</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>Khung hình được ghi dưới dạng name.####.ext, bắt đầu từ số khung hình đầu tiên.</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>Mỗi clip được đưa về cùng một kích thước hình và tốc độ khung hình, để kết quả phát như một bộ phim.</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>Áp dụng LUT: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>Áp dụng chế độ xem màu: %1</translation>
     </message>
 </context>
 <context>

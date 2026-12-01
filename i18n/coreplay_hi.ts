@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>एक्सपोर्ट</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>फ़ॉर्मैट</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>ब्राउज़ करें...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>यहाँ सहेजें</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>पूरी क्लिप</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>A-B मार्क</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>रेंज</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>पहला फ़्रेम नंबर</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>कलर व्यू लागू करें</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>LUT लागू करें: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>कलर व्यू लागू करें: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>कलर</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>कोई ग्रेड नहीं</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>ग्रेड बेक करें: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>ग्रेड</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>ऑडियो शामिल करें</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>ऑडियो</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>सबटाइटल बर्न इन करें (मौजूदा सबटाइटल स्टाइल के साथ)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>सबटाइटल</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>फ़्रेम के लिए फ़ोल्डर</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>फ़्रेम name.####.ext के रूप में लिखे जाते हैं, पहले फ़्रेम नंबर से शुरू करके।</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>एक्सपोर्ट हो गया, लेकिन आख़िरी फ़्रेम की अवधि सेट नहीं हो सकी: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>%1 रेंडर हो गया</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>रेंडर रद्द किया गया</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>रेंडर के लिए कोई वीडियो फ़ॉर्मैट चुनें</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>%1 नहीं खुल सका: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>रेंडर विफल: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>फ़ाइल को रीसायकल बिन में भेजें</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>एक्सपोर्ट(&amp;E)...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ The original goes to the Recycle Bin.</source>
         <source>Zoom &amp;Out</source>
         <translation>ज़ूम आउट(&amp;O)</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>एडिट और रेंडर</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>वीडियो रेंडर करें(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>इन पॉइंट सेट करें(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>आउट पॉइंट सेट करें(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>इन और आउट साफ़ करें(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>प्लेहेड पर क्लिप काटें(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>चुनी गई क्लिप जोड़ें(&amp;M)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>चुनी गई क्लिप हटाएँ(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>इन से आउट तक रेंडर करें(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>चुनी गई रेंडर करें(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>शेल्फ़ रेंडर करें(&amp;H)...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>पूरी तस्वीर को विंडो में फ़िट करें</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>प्लेलिस्ट</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Open a clip first</source>
         <translation>पहले कोई क्लिप खोलें</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>एक एक्सपोर्ट पहले से चल रहा है</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Close and lose the grades?</source>
         <source>Chapter %1</source>
         <translation>अध्याय %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>शेल्फ़</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>एडिट(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay ने यह लिंक नहीं खोला</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>%1 रेंडर हो रहा है...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>रेंडर</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>इन: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>आउट: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>इन और आउट साफ़ किए गए</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>काटने के लिए शेल्फ़ से कोई क्लिप चलाएँ</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>क्लिप की शुरुआत या अंत पर नहीं काटा जा सकता</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>%1 पर काटा गया</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>शेल्फ़ पर दो या अधिक क्लिप चुनें (Ctrl+क्लिक), फिर जोड़ें</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>%1 क्लिप जोड़ी गईं</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>हटाने के लिए शेल्फ़ पर क्लिप चुनें</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>शेल्फ़ से %1 क्लिप हटाई गईं</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>कोई इन / आउट पॉइंट नहीं (I / O): चल रहा पूरा हिस्सा।</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1, %2 से %3 तक (%4 से.)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>शेल्फ़ पर चुनी गई %1 क्लिप (%2 हिस्से), एक के बाद एक</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>शेल्फ़ की सभी क्लिप: %1 क्लिप, %2 हिस्से, एक के बाद एक</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>एक रेंडर पहले से चल रहा है</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>रेंडर करने को कुछ नहीं</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,21 @@ Close and lose the grades?</source>
         <source>Playlist</source>
         <translation>प्लेलिस्ट</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n हिस्सा)</numerusform>
+            <numerusform>(%n हिस्से)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>अंत</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>जोड़ें(&amp;M)</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2272,245 @@ Close and lose the grades?</source>
     <message>
         <source>Select All</source>
         <translation>सभी चुनें</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>सोर्स</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>कस्टम</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>क्वालिटी %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>सोर्स साइज़</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>सोर्स fps</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>वीडियो रेंडर करें</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>इन से आउट तक रेंडर करें</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>चुनी गई रेंडर करें</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>शेल्फ़ रेंडर करें</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>चल रही क्लिप, उसके इन और आउट पॉइंट के बीच (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>शेल्फ़ पर चुनी गई क्लिप, एक के बाद एक</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>शेल्फ़ की सभी क्लिप, एक के बाद एक</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>फ़ॉर्मैट और कोडेक</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>ब्राउज़ करें...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>यहाँ सहेजें</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>वीडियो</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>स्थिर क्वालिटी</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>लक्ष्य बिटरेट</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>रेट नियंत्रण</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>सर्वोत्तम</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>उच्च</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>मध्यम</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>कम (छोटी फ़ाइल)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>क्वालिटी</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>बिटरेट</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>सबसे तेज़</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>और तेज़</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>बहुत तेज़</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>तेज़</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>कुछ तेज़</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>धीमा</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>और धीमा</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>सबसे धीमा (सबसे छोटी फ़ाइल)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>एनकोडर स्पीड</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>रिज़ॉल्यूशन</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>फ़िट (काली पट्टियाँ)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>भरें (किनारे काटें)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>खींचें</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>आकार</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>फ़्रेम रेट</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>पहला फ़्रेम नंबर</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>ऑडियो</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>आवाज़ शामिल करें</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>ऑडियो बिटरेट</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>फ़ॉर्मैट का अपना</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>सैंपल रेट</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>कलर और सबटाइटल</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>हर क्लिप का कलर ग्रेड लागू करें</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>LUT / कलर व्यू लागू करें (कोई चालू नहीं)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>सबटाइटल बर्न इन करें (मौजूदा सबटाइटल स्टाइल के साथ)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>रेंडर</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>फ़्रेम के लिए फ़ोल्डर</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>इस फ़ॉर्मैट की क्वालिटी उसकी प्रोफ़ाइल तय करती है।</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>NVIDIA ग्राफ़िक्स कार्ड चाहिए।</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>फ़्रेम name.####.ext के रूप में लिखे जाते हैं, पहले फ़्रेम नंबर से शुरू करके।</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>हर क्लिप को एक ही पिक्चर साइज़ और फ़्रेम रेट पर लाया जाता है, ताकि नतीजा एक मूवी की तरह चले।</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>LUT लागू करें: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>कलर व्यू लागू करें: %1</translation>
     </message>
 </context>
 <context>

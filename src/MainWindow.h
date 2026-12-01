@@ -10,6 +10,7 @@
 #include <QTimer>
 #include <QVariantMap>
 
+#include "Clip.h"
 #include "Grade.h"
 #include "Compare.h"
 #include "Engine.h"
@@ -68,6 +69,10 @@ public:
     void testPerfReset();
     QString testGrade(const QStringList& args);
     QString testSettings(const QStringList& args);   // drives the Settings dialog
+    QString testShelf(const QStringList& args);      // select / cut / merge / remove / save blocks
+    QString testHover(double seconds);               // the seek bar's picture at that time
+    // render inout|selected|shelf <preset> <output> [key=value...]: as Render Video would
+    bool testRender(const QStringList& args);
 
 protected:
     void closeEvent(QCloseEvent*) override;
@@ -97,7 +102,24 @@ private:
     MpvEngine* mpv();
     SequenceEngine* seq();
     void connectEngine(Engine* e);
-    void playRow(int row);
+    void playRow(int row, int seg = 0, double at = -1);   // at: start there (seconds)
+    // Pieces (Segment) of the playing block: the one that plays, and its range.
+    Segment curSegment() const;
+    void onSegmentEnd();              // the playing piece reached its out point
+    void resyncSegment();             // after the shelf changed: which piece plays now
+    void setInOut(int which);         // 0 in, 1 out, -1 clear (Render In and Out)
+    void cutAtPlayhead();
+    void mergeSelected();
+    void removeSelected();
+    void renderVideo(int what);       // Render Video window, opened on In and Out / Selected / Shelf
+    struct RenderSource renderSource(int initial) const;
+    bool buildRenderJob(int what, const class RenderSettings& rs, const QString& output, bool burnSubs, int startNumber,
+                        struct ExportJob* out) const;
+    struct ExportJob renderJob(const Segments& pieces, const class RenderSettings& rs, const QString& output) const;
+    double pieceFps(const Segment& g) const;
+    bool selectionPiece(Segment* g, QString* summary) const;   // Render In and Out's piece
+    Segments shelfPieces() const;                                 // every block's pieces, in order
+    QString renderDir(const QString& nearPath) const;
     // A/B compare: A = the playing clip, B = a playlist item (same kind: movie or sequence).
     void startCompare(const QString& pathB);
     void stopCompare(bool closeBar = true);   // false: keep the bar and B (A is changing)
@@ -112,7 +134,7 @@ private:
     void setCompareOffset(int frames);
     void applyCompareView();
     void compareMessage();
-    void beginRow(int row);           // the per-clip resets, without opening it
+    void beginRow(int row, const QString& piecePath = {});   // the per-clip resets, without opening it
     void queueNext();                 // tell the engine the clip after this one (gapless)
     void onAdvanced(const QString& path);
     void markSwitch(const char* mode);
@@ -139,7 +161,6 @@ private:
     void styleChannelButtons();
     void addLutActions(QMenu* m);
     void fillContextMenu(QMenu* m);
-    void exportDialog();
     void updatesDialog();
     void showAbout();
     void autoCheckUpdates();
@@ -256,6 +277,11 @@ private:
     bool muted_ = false;
     double rate_ = 1.0;
     double abA_ = -1, abB_ = -1;
+    int seg_ = 0;                  // the piece of the playing block that plays
+    double segIn_ = -1, segOut_ = -1;
+    double pendingIn_ = -1;        // seek here once the piece's file is open
+    bool segEnding_ = false;       // its out point was reached (once per piece)
+    double inPt_ = -1, outPt_ = -1;   // Render In and Out (I / O), seconds of the playing clip
     Repeat repeat_ = Repeat::None;
     bool comparing_ = false;
     CompareView cmpView_{CompareMode::Wipe, false, 0.5f};

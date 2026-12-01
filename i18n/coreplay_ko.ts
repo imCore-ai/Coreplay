@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>내보내기</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>형식</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>찾아보기...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>저장 위치</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>클립 전체</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>A-B 마크</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>범위</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>시작 프레임 번호</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>컬러 뷰 적용</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>LUT 적용: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>컬러 뷰 적용: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>컬러</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>그레이드 없음</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>그레이드 굽기: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>그레이드</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>오디오 포함</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>오디오</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>자막 입히기(현재 자막 스타일 사용)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>자막</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>프레임 저장 폴더</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>프레임은 시작 프레임 번호부터 name.####.ext 형식으로 저장됩니다.</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>내보냈지만 마지막 프레임의 길이를 설정할 수 없습니다: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>%1 렌더링 완료</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>렌더링 취소됨</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>렌더링할 비디오 형식을 선택하세요</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>%1을(를) 열 수 없습니다: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>렌더링 실패: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>파일을 휴지통으로 이동</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>내보내기(&amp;E)...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ The original goes to the Recycle Bin.</source>
         <source>Zoom &amp;Out</source>
         <translation>축소(&amp;O)</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>편집 및 렌더링</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>비디오 렌더링(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>인 포인트 설정(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>아웃 포인트 설정(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>인/아웃 지우기(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>재생 위치에서 클립 자르기(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>선택한 클립 합치기(&amp;M)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>선택한 클립 제거(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>인~아웃 렌더링(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>선택 항목 렌더링(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>셸프 렌더링(&amp;H)...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>전체 화면을 창에 맞춤</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>재생 목록</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Open a clip first</source>
         <translation>먼저 클립을 여세요</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>이미 내보내기가 진행 중입니다</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Close and lose the grades?</source>
         <source>Chapter %1</source>
         <translation>챕터 %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>셸프</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>편집(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay가 이 링크를 열지 않았습니다</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>%1 렌더링 중...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>렌더링</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>인: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>아웃: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>인/아웃을 지웠습니다</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>자르려면 셸프의 클립을 재생하세요</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>클립의 시작이나 끝에서는 자를 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>%1에서 잘랐습니다</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>셸프에서 클립을 두 개 이상 선택(Ctrl+클릭)한 뒤 합치세요</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>클립 %1개를 합쳤습니다</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>제거할 클립을 셸프에서 선택하세요</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>셸프에서 클립 %1개를 제거했습니다</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>인/아웃 포인트 없음 (I / O): 재생 중인 부분 전체.</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1, %2부터 %3까지 (%4초)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>셸프에서 선택한 클립 %1개 (%2개 부분), 차례로</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>셸프의 모든 클립: 클립 %1개, %2개 부분, 차례로</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>이미 렌더링 중입니다</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>렌더링할 항목이 없습니다</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,20 @@ Close and lose the grades?</source>
         <source>Playlist</source>
         <translation>재생 목록</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n개 부분)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>끝</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>합치기(&amp;M)</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2271,245 @@ Close and lose the grades?</source>
     <message>
         <source>Select All</source>
         <translation>모두 선택</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>원본</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>품질 %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>원본 크기</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>원본 fps</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>비디오 렌더링</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>인~아웃 렌더링</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>선택 항목 렌더링</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>셸프 렌더링</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>재생 중인 클립의 인 포인트부터 아웃 포인트까지 (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>셸프에서 선택한 클립을 차례로</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>셸프의 모든 클립을 차례로</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>형식 및 코덱</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>찾아보기...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>저장 위치</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>비디오</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>고정 품질</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>목표 비트레이트</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>비트레이트 제어</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>최상</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>높음</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>보통</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>낮음 (작은 파일)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>품질</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>비트레이트</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>가장 빠름</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>더 빠름</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>매우 빠름</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>빠름</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>약간 빠름</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>느림</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>더 느림</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>가장 느림 (가장 작은 파일)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>인코더 속도</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>해상도</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>맞춤 (검은 여백)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>채우기 (가장자리 자르기)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>늘이기</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>모양</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>프레임 레이트</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>시작 프레임 번호</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>오디오</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>소리 포함</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>오디오 비트레이트</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>형식 기본값</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>샘플 레이트</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>컬러 및 자막</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>각 클립의 컬러 그레이드 적용</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>LUT / 컬러 뷰 적용 (켜진 것 없음)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>자막 입히기(현재 자막 스타일 사용)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>렌더링</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>프레임 저장 폴더</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>이 형식의 품질은 프로필이 정합니다.</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>NVIDIA 그래픽 카드가 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>프레임은 시작 프레임 번호부터 name.####.ext 형식으로 저장됩니다.</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>모든 클립을 하나의 화면 크기와 프레임 레이트로 맞추므로 결과가 한 편의 영상으로 재생됩니다.</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>LUT 적용: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>컬러 뷰 적용: %1</translation>
     </message>
 </context>
 <context>

@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>ส่งออก</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>ฟอร์แมต</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>เรียกดู...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>บันทึกไปที่</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>ทั้งคลิป</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>จุด A-B</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>ช่วง</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>หมายเลขเฟรมแรก</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>ใช้มุมมองสี</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>ใช้ LUT: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>ใช้มุมมองสี: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>สี</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>ไม่มีเกรดสี</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>ฝังเกรดสี: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>เกรดสี</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>รวมเสียง</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>เสียง</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>ฝังซับไตเติลลงในภาพ (ใช้สไตล์ซับไตเติลปัจจุบัน)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>ซับไตเติล</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>โฟลเดอร์สำหรับเฟรม</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>เฟรมจะถูกเขียนเป็น name.####.ext โดยเริ่มที่หมายเลขเฟรมแรก</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>ส่งออกแล้ว แต่ตั้งระยะเวลาของเฟรมสุดท้ายไม่ได้: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>เรนเดอร์ %1 แล้ว</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>ยกเลิกการเรนเดอร์</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>เลือกรูปแบบวิดีโอที่จะเรนเดอร์</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>เปิด %1 ไม่ได้: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>เรนเดอร์ล้มเหลว: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>ย้ายไฟล์ไปที่ถังรีไซเคิล</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>ส่งออก(&amp;E)...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ The original goes to the Recycle Bin.</source>
         <source>Zoom &amp;Out</source>
         <translation>ซูมออก(&amp;O)</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>ตัดต่อและเรนเดอร์</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>เรนเดอร์วิดีโอ(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>ตั้งจุดเข้า(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>ตั้งจุดออก(&amp;O)</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>ล้างจุดเข้าและออก(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>ตัดคลิปที่หัวเล่น(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>รวมคลิปที่เลือก(&amp;M)</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>นำคลิปที่เลือกออก(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>เรนเดอร์จากจุดเข้าถึงจุดออก(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>เรนเดอร์ที่เลือก(&amp;D)...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>เรนเดอร์ชั้นคลิป(&amp;H)...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>แสดงภาพทั้งหมดให้พอดีหน้าต่าง</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>เพลย์ลิสต์</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ The original goes to the Recycle Bin.</source>
     <message>
         <source>Open a clip first</source>
         <translation>เปิดคลิปก่อน</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>มีการส่งออกที่กำลังทำงานอยู่แล้ว</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Close and lose the grades?</source>
         <source>Chapter %1</source>
         <translation>บทที่ %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>ชั้นคลิป</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>แก้ไข(&amp;E)</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay ไม่ได้เปิดลิงก์นี้</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>กำลังเรนเดอร์ %1...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>เรนเดอร์</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>จุดเข้า: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>จุดออก: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>ล้างจุดเข้าและออกแล้ว</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>เล่นคลิปจากชั้นคลิปก่อนจึงจะตัดได้</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>ตัดที่ต้นหรือท้ายคลิปไม่ได้</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>ตัดที่ %1 แล้ว</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>เลือกคลิปสองคลิปขึ้นไปบนชั้นคลิป (Ctrl+คลิก) แล้วจึงรวม</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>รวม %1 คลิปแล้ว</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>เลือกคลิปบนชั้นคลิปที่จะนำออก</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>นำ %1 คลิปออกจากชั้นคลิปแล้ว</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>ไม่มีจุดเข้า / ออก (I / O): ทั้งช่วงที่กำลังเล่น</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1 จาก %2 ถึง %3 (%4 วิ)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>เลือก %1 คลิปบนชั้นคลิป (%2 ช่วง) ต่อกันตามลำดับ</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>ทุกคลิปบนชั้นคลิป: %1 คลิป %2 ช่วง ต่อกันตามลำดับ</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>กำลังเรนเดอร์อยู่แล้ว</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>ไม่มีอะไรให้เรนเดอร์</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,20 @@ Close and lose the grades?</source>
         <source>Playlist</source>
         <translation>เพลย์ลิสต์</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n ช่วง)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>จบ</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>รวม(&amp;M)</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2271,245 @@ Close and lose the grades?</source>
     <message>
         <source>Select All</source>
         <translation>เลือกทั้งหมด</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>ต้นฉบับ</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>กำหนดเอง</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>คุณภาพ %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>ขนาดต้นฉบับ</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>fps ต้นฉบับ</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>เรนเดอร์วิดีโอ</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>เรนเดอร์จากจุดเข้าถึงจุดออก</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>เรนเดอร์ที่เลือก</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>เรนเดอร์ชั้นคลิป</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>คลิปที่กำลังเล่น ระหว่างจุดเข้าและจุดออก (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>คลิปที่เลือกบนชั้นคลิป ต่อกันตามลำดับ</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>ทุกคลิปบนชั้นคลิป ต่อกันตามลำดับ</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>รูปแบบและโคเดก</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>เรียกดู...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>บันทึกไปที่</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>วิดีโอ</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>คุณภาพคงที่</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>บิตเรตเป้าหมาย</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>การควบคุมอัตรา</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>ดีที่สุด</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>สูง</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>ปานกลาง</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>ต่ำ (ไฟล์เล็ก)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>คุณภาพ</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>บิตเรต</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>เร็วที่สุด</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>เร็วขึ้น</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>เร็วมาก</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>เร็ว</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>ค่อนข้างเร็ว</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>ช้า</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>ช้าลง</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>ช้าที่สุด (ไฟล์เล็กที่สุด)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>ความเร็วตัวเข้ารหัส</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>ความละเอียด</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>พอดี (แถบดำ)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>เต็ม (ตัดขอบ)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>ยืด</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>รูปทรง</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>อัตราเฟรม</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>หมายเลขเฟรมแรก</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>เสียง</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>รวมเสียง</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>บิตเรตเสียง</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>ตามรูปแบบ</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>อัตราสุ่มตัวอย่าง</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>สีและคำบรรยาย</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>ฝังการเกรดสีของแต่ละคลิป</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>ใช้ LUT / มุมมองสี (ไม่ได้เปิด)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>ฝังซับไตเติลลงในภาพ (ใช้สไตล์ซับไตเติลปัจจุบัน)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>เรนเดอร์</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>โฟลเดอร์สำหรับเฟรม</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>คุณภาพของรูปแบบนี้กำหนดโดยโปรไฟล์ของมัน</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>ต้องใช้การ์ดจอ NVIDIA</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>เฟรมจะถูกเขียนเป็น name.####.ext โดยเริ่มที่หมายเลขเฟรมแรก</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>ทุกคลิปจะถูกปรับเป็นขนาดภาพและอัตราเฟรมเดียวกัน ผลลัพธ์จึงเล่นเป็นภาพยนตร์เรื่องเดียว</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>ใช้ LUT: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>ใช้มุมมองสี: %1</translation>
     </message>
 </context>
 <context>

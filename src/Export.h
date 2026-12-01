@@ -1,10 +1,14 @@
 #pragma once
 // Export / transcode the current clip with a second, windowless libmpv in encoding
 // mode: decode -> (LUT or colour view) -> (burned-in subtitles) -> encoder.
-#include <QDialog>
 #include <QObject>
 #include <QStringList>
+#include <memory>
 
+#include <QHash>
+#include <QSize>
+
+#include "Clip.h"
 #include "Engine.h"
 #include "Grade.h"
 #include "Lut.h"
@@ -36,6 +40,8 @@ const ExportPreset* find(const QString& id);
 // Nuke and RV) becomes %04d; a name with no frame field gets ".%04d" before its extension;
 // any other "%" is written as "%%" so it stays a plain character.
 QString framePattern(const QString& output);
+// <dir>/<base>_<preset>.<ext>, or for a sequence <dir>/<base>_<preset>/<base>.%04d.<ext>.
+QString suggestedOutput(const QString& path, bool isSequence, const Sequence& seq, const ExportPreset* p, const QString& dir);
 }
 
 struct ExportJob {
@@ -56,6 +62,30 @@ struct ExportJob {
     QStringList subtitleFiles;  // the external subtitle file to burn (empty: the movie's own track)
     QString subtitleTrack;      // mpv sid of the movie's own subtitle track
     SubStyle subStyle;
+
+    // Render settings, also for one clip: picture size (empty = the source's) with its
+    // shape, frame rate, the encoder's options. With pieces (Render Selected / Render
+    // Shelf), these pieces one after the other into one file: input, start, end, colour
+    // and grade above are then unused; every piece is scaled to one size and rate, and a
+    // piece with no sound gets silence.
+    Segments pieces;
+    QHash<QString, Grade> grades;   // a piece's grade, by its path
+    LutChoice movieColour;          // the LUT on movies (None = untouched)
+    LutChoice seqColour;            // the colour view on sequences (None = untouched)
+    QSize size;                     // empty = the first piece's
+    int fit = 0;                    // 0 fit (bars), 1 fill (crop), 2 stretch
+    Rational outFps;                // invalid = the first piece's
+    QString videoOpts, audioOpts;   // the encoder's options (empty = the preset's)
+    int sampleRate = 0;             // 0 = the format's own (48 kHz for editorial MOV)
+};
+
+// What a piece's file is: found by a quick, windowless open before a render.
+struct PieceProbe {
+    bool ok = false;
+    QString error;
+    int width = 0, height = 0;
+    double fps = 0, duration = 0;
+    bool audio = false;
 };
 
 class Exporter : public QObject {
@@ -65,16 +95,29 @@ public:
     ~Exporter() override;
     bool start(const ExportJob& job, QString* error);
     void cancel();
-    bool running() const { return mpv_ != nullptr; }
+    bool running() const { return mpv_ != nullptr || probing_; }
     bool wasCancelled() const { return cancelled_; }  // the last job ended by cancel()
     QString lastOptions() const { return options_.join(' '); }  // for the log / tests
     QString burnedSubtitleId() const { return subtitleId_; }
+    // Render jobs: what the pieces were found to be (the tests).
+    QSize renderSize() const { return outSize_; }
+    double renderSpan() const { return span_; }
 
 signals:
     void progress(double fraction);
     void finished(bool ok, const QString& message);
 
 private:
+    struct PieceInfo {
+        QString url, options;
+        double start = 0, length = 0;
+        bool sequence = false;
+    };
+    void createEncoder();
+    void setOption(const QByteArray& k, const QString& v);
+    bool runEncoder();
+    bool startPieces(const ExportJob& job, QString* error);
+    void encodePieces(const QList<PieceProbe>& probes);
     void drain();
     void finish(bool ok, const QString& msg);
     void discard();
@@ -87,45 +130,11 @@ private:
     QString lastError_;
     bool pickSubtitle_ = false;
     QString subtitleId_;
-};
-
-// The Export window: format, file, range, colour and subtitles.
-class ExportDialog : public QDialog {
-    Q_OBJECT
-public:
-    struct Source {
-        QString path;
-        bool isSequence = false;
-        Sequence seq;
-        Rational fps;
-        double duration = 0;
-        double abA = -1, abB = -1;
-        LutChoice lut;              // active LUT
-        LutChoice view;             // sequences: the current colour view
-        Grade grade;                // the clip's grade (identity = none)
-        bool hasAudio = false;
-        QStringList subtitleFiles;
-        QString subtitleTrack;      // currently shown subtitle track id ("" = none)
-        SubStyle subStyle;
-    };
-    ExportDialog(const Source& src, QWidget* parent = nullptr);
-    ExportJob job() const;
-    // The output name the dialog suggests, in <dir>.
-    static QString suggestedOutput(const Source& src, const ExportPreset* p, const QString& dir);
-
-private:
-    void presetChanged();
-    void updateOutput();
-    Source src_;
-    class QComboBox* format_ = nullptr;
-    class QLineEdit* path_ = nullptr;
-    class QCheckBox* colour_ = nullptr;
-    class QCheckBox* grade_ = nullptr;
-    class QCheckBox* audio_ = nullptr;
-    class QCheckBox* subs_ = nullptr;
-    class QRadioButton* whole_ = nullptr;
-    class QRadioButton* ab_ = nullptr;
-    class QSpinBox* startNum_ = nullptr;
-    class QLabel* note_ = nullptr;
-    QString lastAuto_;
+    QList<PieceInfo> pieceInfo_;
+    QStringList pieceLists_;     // frame lists of sequence pieces (removed at the end)
+    int piecesDone_ = 0;
+    double doneLength_ = 0;
+    QSize outSize_;
+    bool probing_ = false;
+    std::shared_ptr<bool> alive_ = std::make_shared<bool>(true);
 };

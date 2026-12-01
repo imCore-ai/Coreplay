@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>Exportieren</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Format</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>Durchsuchen...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>Speichern unter</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>Ganzer Clip</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>A-B-Marken</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>Bereich</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>Nummer des ersten Frames</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>Farbansicht anwenden</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>LUT anwenden: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>Farbansicht anwenden: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>Farbe</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>Kein Grading</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>Grading einrechnen: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>Grading</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>Audio einschließen</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>Audio</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>Untertitel einbrennen (mit dem aktuellen Untertitelstil)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>Untertitel</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>Ordner für die Frames</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>Frames werden als name.####.ext geschrieben, beginnend mit der Nummer des ersten Frames.</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>Exportiert, aber die Dauer des letzten Frames konnte nicht gesetzt werden: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>%1 gerendert</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>Rendern abgebrochen</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>Wählen Sie ein Videoformat zum Rendern</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>%1 lässt sich nicht öffnen: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>Rendern fehlgeschlagen: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ Das Original kommt in den Papierkorb.</translation>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>Datei in den Papierkorb verschieben</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>&amp;Exportieren...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ Das Original kommt in den Papierkorb.</translation>
         <source>Zoom &amp;Out</source>
         <translation>Ver&amp;kleinern</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>Bearbeiten und Rendern</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>Video &amp;rendern...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>&amp;In-Punkt setzen</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>&amp;Out-Punkt setzen</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>In und Out &amp;löschen</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>Clip am Abspielkopf &amp;teilen</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>Ausgewählte Clips &amp;zusammenfügen</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>Ausgewählte Clips &amp;entfernen</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>&amp;In bis Out rendern...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>Ausgewählte ren&amp;dern...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>A&amp;blage rendern...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ Das Original kommt in den Papierkorb.</translation>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>Das ganze Bild ins Fenster einpassen</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>Playlist</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ Das Original kommt in den Papierkorb.</translation>
     <message>
         <source>Open a clip first</source>
         <translation>Zuerst einen Clip öffnen</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>Es läuft bereits ein Export</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Schließen und das Grading verwerfen?</translation>
         <source>Chapter %1</source>
         <translation>Kapitel %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>Ablage</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>&amp;Bearbeiten</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay hat diesen Link nicht geöffnet</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>%1 wird gerendert...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>Rendern</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>In: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>Out: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>In und Out gelöscht</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>Spielen Sie einen Clip aus der Ablage ab, um ihn zu teilen</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>Am Anfang oder Ende eines Clips kann nicht geteilt werden</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>Geteilt bei %1</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>Wählen Sie zwei oder mehr Clips in der Ablage aus (Strg+Klick) und fügen Sie sie dann zusammen</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>%1 Clips zusammengefügt</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>Wählen Sie die Clips in der Ablage aus, die entfernt werden sollen</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>%1 Clip(s) aus der Ablage entfernt</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>Keine In-/Out-Punkte (I / O): das ganze Stück, das gerade läuft.</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1, von %2 bis %3 (%4 s)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>%1 Clip(s) in der Ablage ausgewählt (%2 Stück(e)), nacheinander</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>Alle Clips der Ablage: %1 Clip(s), %2 Stück(e), nacheinander</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>Es wird bereits gerendert</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>Nichts zu rendern</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,21 @@ Schließen und das Grading verwerfen?</translation>
         <source>Playlist</source>
         <translation>Playlist</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n Stück)</numerusform>
+            <numerusform>(%n Stücke)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>Ende</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>&amp;Zusammenfügen</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2272,245 @@ Schließen und das Grading verwerfen?</translation>
     <message>
         <source>Select All</source>
         <translation>Alles auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>Quelle</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Eigene</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>Qualität %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>Quellgröße</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>Quell-fps</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>Video rendern</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>In bis Out rendern</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>Ausgewählte rendern</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>Ablage rendern</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>Der laufende Clip zwischen In- und Out-Punkt (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>Die in der Ablage ausgewählten Clips, nacheinander</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>Alle Clips der Ablage, nacheinander</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>Format und Codec</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Durchsuchen...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>Speichern unter</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>Konstante Qualität</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>Zielbitrate</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>Ratensteuerung</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>Beste</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Hoch</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Mittel</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>Niedrig (kleine Datei)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>Qualität</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>Bitrate</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>Am schnellsten</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>Schneller</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>Sehr schnell</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Schnell</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>Recht schnell</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>Langsam</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>Langsamer</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>Am langsamsten (kleinste Datei)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>Encoder-Geschwindigkeit</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>Auflösung</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>Einpassen (schwarze Balken)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>Füllen (Ränder beschneiden)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Strecken</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Form</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Bildrate</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>Nummer des ersten Frames</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>Ton einschließen</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>Audio-Bitrate</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>Vom Format</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Abtastrate</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>Farbe und Untertitel</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>Farbgrading jedes Clips einrechnen</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>LUT / Farbansicht anwenden (keine aktiv)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>Untertitel einbrennen (mit dem aktuellen Untertitelstil)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>Rendern</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>Ordner für die Frames</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>Die Qualität dieses Formats legt sein Profil fest.</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>Benötigt eine NVIDIA-Grafikkarte.</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>Frames werden als name.####.ext geschrieben, beginnend mit der Nummer des ersten Frames.</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>Jeder Clip wird auf eine Bildgröße und Bildrate gebracht, damit das Ergebnis als ein Film läuft.</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>LUT anwenden: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>Farbansicht anwenden: %1</translation>
     </message>
 </context>
 <context>

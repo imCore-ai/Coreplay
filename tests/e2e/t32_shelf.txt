@@ -1,0 +1,123 @@
+# The shelf: clips as blocks along the bottom of the window, each with a picture. Ctrl+B cuts
+# the playing clip at the playhead, Ctrl+M merges the selected blocks, Delete removes them, a
+# drag moves them. A cut piece plays only its own part. The seek bar shows the frame under
+# the mouse.
+open $MEDIA/gap_a.mp4|$MEDIA/gap_b.mp4|$MEDIA/cmp_red.mp4
+until engine == mpv 5000
+expect playlist.count == 3
+expect playlist.visible == true
+expect shelf.area == bottom
+until shelf.withThumb == 3 15000
+# --- filmstrips as wide as the clips are long: 3 s, 3 s, 2 s at 30 pixels a second
+until shelf.widths == 90,90,60 8000
+grabwindow $OUT/t32_shelf.png
+# Alt+wheel zooms: the clips get longer, the shelf no taller
+expect shelf.height == 90
+shelf wheel 120 alt
+expect shelf.zoom ~ 37.2
+expect shelf.widths == 112,112,74
+expect shelf.height == 90
+# zoomed in far, the wheel alone scrolls the shelf sideways
+shelf wheel 1200 alt
+shelf wheel 240
+expect shelf.scrollMoved == -240
+shelf wheel -240
+expect shelf.scrollMoved == 240
+grabwindow $OUT/t32_shelf_zoomed.png
+# back to the start zoom for the rest
+shelf wheel -1320 alt
+# --- the picture over the seek bar (paused: a change of clip closes it, as it should)
+mpvset pause yes
+until paused == true 2000
+seekhover 1.5
+expect seekbar.hover == true
+until seekbar.hoverImage == true 5000
+# --- the shelf's playhead is the viewer's: it moves with it, and a click on a filmstrip
+# moves the viewer there
+shelf play 0
+until playlist.current == 0 2000
+mpvset pause yes
+until paused == true 2000
+mpvset time-pos 1.0
+until position ~ 1.0 2000
+expect shelf.playheadVisible == true
+until shelf.playheadAt ~ 1.0 1000
+shelf click 1 0.5
+until playlist.current == 1 3000
+until position ~ 1.5 3000
+until shelf.playheadAt ~ 1.5 1000
+mpvset pause yes
+until paused == true 2000
+shelf click 1 0.25
+until position ~ 0.75 3000
+until shelf.playheadAt ~ 0.75 1000
+# --- Left / Right step frames even while the shelf has the keyboard
+shelf focus
+mpvset pause yes
+until paused == true 2000
+mpvset time-pos 1.0
+until frame == 24 2000
+realkey Right
+until frame == 25 2000
+realkey Left
+until frame == 24 2000
+expect playlist.current == 1
+# --- Ctrl+B: gap_a in two at 1.5 s; the playhead is at the start of the second piece
+shelf play 0
+until playlist.current == 0 2000
+mpvset pause yes
+until paused == true 2000
+mpvset time-pos 1.5
+until position ~ 1.5 2000
+key Ctrl+B
+expect playlist.count == 4
+expect shelf.blocks == gap_a.mp4@-1.00-1.50 | gap_a.mp4@1.50--1.00 | gap_b.mp4 | cmp_red.mp4
+expect playlist.current == 1
+expect seg.in ~ 1.5
+until shelf.withThumb == 4 10000
+# cutting on the edge of a piece does nothing
+key Ctrl+B
+expect playlist.count == 4
+# --- a cut piece plays its part only: the first half ends at 1.5 s and the second half follows
+shelf play 0
+until playlist.current == 0 2000
+until position > 0.3 3000
+until playlist.current == 1 4000
+expect seg.in ~ 1.5
+# ... and the second half plays on to the next clip
+until playlist.current == 2 5000
+# --- Ctrl+M: the two halves join into the whole clip again
+mpvset pause yes
+until paused == true 2000
+shelf select 0 1
+key Ctrl+M
+expect playlist.count == 3
+expect shelf.blocks == gap_a.mp4 | gap_b.mp4 | cmp_red.mp4
+# two different clips: one block that plays both
+shelf select 1 2
+key Ctrl+M
+expect playlist.count == 2
+expect shelf.blocks == gap_a.mp4 | gap_b.mp4+cmp_red.mp4
+shelf play 1
+until title has gap_b 3000
+until title has cmp_red 6000
+expect playlist.current == 1
+expect seg.index == 1
+# --- the order, saved and loaded with the pieces
+shelf move 1 0
+expect shelf.blocks == gap_b.mp4+cmp_red.mp4 | gap_a.mp4
+mpvset pause yes
+shelf save $OUT/shelf.m3u8
+shelf load $OUT/shelf.m3u8
+expect shelf.blocks == gap_b.mp4+cmp_red.mp4 | gap_a.mp4
+# --- Delete: off the shelf, never off the disk (Move to Recycle Bin is Shift+Delete now)
+shelf select 1
+key Delete
+expect playlist.count == 1
+expect shelf.blocks == gap_b.mp4+cmp_red.mp4
+probe $MEDIA/gap_a.mp4 exists == yes
+# --- the keys that moved for this: M mutes (Ctrl+M merges), Ctrl+, opens Settings (O = out point)
+key M
+until mpv.mute == yes 1000
+key M
+until mpv.mute == no 1000

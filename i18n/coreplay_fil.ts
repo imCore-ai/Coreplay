@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>I-export</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Format</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>Mag-browse...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>I-save sa</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>Buong clip</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>A-B marks</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>Range</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>Unang frame number</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>Ilapat ang colour view</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>Ilapat ang LUT: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>Ilapat ang colour view: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>Kulay</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>Walang grade</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>I-bake ang grade: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>Grade</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>Isama ang audio</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>Audio</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>I-burn in ang subtitles (gamit ang kasalukuyang subtitle style)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>Subtitles</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>Folder para sa mga frame</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>Isinusulat ang mga frame bilang name.####.ext, simula sa unang frame number.</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>Na-export, pero hindi naitakda ang tagal ng huling frame: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>Na-render ang %1</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>Kinansela ang render</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>Pumili ng video format na ire-render</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>Hindi mabuksan ang %1: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>Nabigo ang render: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ Mapupunta sa Recycle Bin ang orihinal.</translation>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>Ilipat ang File sa Recycle Bin</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>I-&amp;export...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ Mapupunta sa Recycle Bin ang orihinal.</translation>
         <source>Zoom &amp;Out</source>
         <translation>Mag-zoom &amp;Out</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>Edit at Render</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>I-&amp;render ang Video...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>Itakda ang &amp;In Point</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>Itakda ang &amp;Out Point</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>I-&amp;clear ang In at Out</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>&amp;Hatiin ang Clip sa Playhead</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>&amp;Pagsamahin ang mga Napiling Clip</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>&amp;Alisin ang mga Napiling Clip</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>I-render ang &amp;In hanggang Out...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>I-render ang mga Napi&amp;li...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>I-render ang S&amp;helf...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ Mapupunta sa Recycle Bin ang orihinal.</translation>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>Ipagkasya ang buong larawan sa window</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>Playlist</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ Mapupunta sa Recycle Bin ang orihinal.</translation>
     <message>
         <source>Open a clip first</source>
         <translation>Magbukas muna ng clip</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>May tumatakbo nang export</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Isara at mawala ang mga grade?</translation>
         <source>Chapter %1</source>
         <translation>Kabanata %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>Shelf</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>&amp;Edit</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Hindi binuksan ng Coreplay ang link na ito</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>Nire-render ang %1...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>I-render</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>In: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>Out: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>Na-clear ang in at out</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>Mag-play ng clip mula sa shelf para mahati ito</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>Hindi mahahati sa simula o dulo ng clip</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>Hinati sa %1</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>Pumili ng dalawa o higit pang clip sa shelf (Ctrl+click), saka pagsamahin</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>Napagsama ang %1 clip</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>Piliin sa shelf ang mga clip na aalisin</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>Inalis ang %1 clip sa shelf</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>Walang in / out point (I / O): ang buong piraso na nagpe-play.</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1, mula %2 hanggang %3 (%4 s)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>%1 clip ang napili sa shelf (%2 piraso), sunod-sunod</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>Lahat ng clip sa shelf: %1 clip, %2 piraso, sunod-sunod</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>May render nang tumatakbo</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>Walang ire-render</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,21 @@ Isara at mawala ang mga grade?</translation>
         <source>Playlist</source>
         <translation>Playlist</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n piraso)</numerusform>
+            <numerusform>(%n piraso)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>dulo</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>&amp;Pagsamahin</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2272,245 @@ Isara at mawala ang mga grade?</translation>
     <message>
         <source>Select All</source>
         <translation>Piliin Lahat</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>Source</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Custom</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>kalidad %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>laki ng source</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>fps ng source</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>I-render ang Video</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>I-render ang In hanggang Out</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>I-render ang mga Napili</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>I-render ang Shelf</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>Ang nagpe-play na clip sa pagitan ng in at out point nito (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>Ang mga napiling clip sa shelf, sunod-sunod</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>Lahat ng clip sa shelf, sunod-sunod</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>Format at codec</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Mag-browse...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>I-save sa</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>Pare-parehong kalidad</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>Target na bitrate</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>Kontrol ng rate</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>Pinakamahusay</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Mataas</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Katamtaman</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>Mababa (maliit na file)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>Kalidad</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>Bitrate</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>Pinakamabilis</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>Mas mabilis</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>Napakabilis</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Mabilis</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>Medyo mabilis</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>Mabagal</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>Mas mabagal</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>Pinakamabagal (pinakamaliit na file)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>Bilis ng encoder</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>Resolution</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>Ipagkasya (itim na bar)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>Punuin (i-crop ang gilid)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>I-stretch</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Hugis</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Frame rate</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>Unang frame number</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>Isama ang tunog</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>Audio bitrate</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>Sa format</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Sample rate</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>Kulay at subtitle</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>Isama ang color grade ng bawat clip</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>Ilapat ang LUT / color view (walang naka-on)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>I-burn in ang subtitles (gamit ang kasalukuyang subtitle style)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>I-render</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>Folder para sa mga frame</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>Ang profile ng format na ito ang nagtatakda ng kalidad.</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>Kailangan ng NVIDIA graphics card.</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>Isinusulat ang mga frame bilang name.####.ext, simula sa unang frame number.</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>Bawat clip ay ginagawang iisang laki ng larawan at frame rate, kaya tumutugtog ang resulta bilang isang pelikula.</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>Ilapat ang LUT: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>Ilapat ang colour view: %1</translation>
     </message>
 </context>
 <context>

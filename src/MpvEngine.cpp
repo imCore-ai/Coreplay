@@ -451,9 +451,34 @@ void MpvEngine::drainEvents() {
                     emit advanced(p);
                 }
                 break;
-            case MPV_EVENT_FILE_LOADED:
+            case MPV_EVENT_FILE_LOADED: {
+                // open() forgets the old file's length and rate, but mpv reports a property
+                // only when it differs from what it reported before: a next clip of the same
+                // length and rate (gap_a -> gap_b) sent nothing, and the length stayed 0
+                // (the frame number -1). Read them now that the file is open.
+                double d = 0, f = 0;
+                if (mpv_get_property(mpv_, "duration", MPV_FORMAT_DOUBLE, &d) >= 0 && d != dur_) {
+                    dur_ = d;
+                    emit durationChanged(dur_);
+                }
+                if (mpv_get_property(mpv_, "container-fps", MPV_FORMAT_DOUBLE, &f) >= 0 && (f > 0 || !comparing())) fps_ = f;
                 emit loaded();
                 break;
+            }
+            case MPV_EVENT_VIDEO_RECONFIG: {
+                // The picture size, for the same reason (open() forgot it; the same size again
+                // sends no dwidth / dheight change).
+                int64_t w = 0, h = 0;
+                mpv_get_property(mpv_, "dwidth", MPV_FORMAT_INT64, &w);
+                mpv_get_property(mpv_, "dheight", MPV_FORMAT_INT64, &h);
+                const QSize shown{int(w), int(h)};
+                if (shown != size_ && !shown.isEmpty()) {
+                    size_ = shown;
+                    syncCompareView();
+                    emit mediaSizeChanged();
+                }
+                break;
+            }
             case MPV_EVENT_END_FILE: {
                 auto* ef = static_cast<mpv_event_end_file*>(e->data);
                 if (ef->reason == MPV_END_FILE_REASON_ERROR)

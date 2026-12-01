@@ -34,9 +34,9 @@ expect volume == 95
 until mpv.volume == 95.000000 1000
 key Up
 expect volume == 100
-key Ctrl+M
+key M
 until mpv.mute == yes 1000
-key Ctrl+M
+key M
 until mpv.mute == no 1000
 key Ctrl+Up
 until mpv.speed == 2.000000 1000
@@ -71,9 +71,9 @@ wait 400
 expect fullscreen == false
 expect menu.visible == true
 key Ctrl+7
-expect playlist.visible == true
-key Ctrl+7
 expect playlist.visible == false
+key Ctrl+7
+expect playlist.visible == true
 key 1
 expect menu.visible == false
 expect seekbar.visible == false

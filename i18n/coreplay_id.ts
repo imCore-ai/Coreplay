@@ -48,97 +48,6 @@
     </message>
 </context>
 <context>
-    <name>ExportDialog</name>
-    <message>
-        <source>Export</source>
-        <translation>Ekspor</translation>
-    </message>
-    <message>
-        <source>— %1 —</source>
-        <translation>— %1 —</translation>
-    </message>
-    <message>
-        <source>Format</source>
-        <translation>Format</translation>
-    </message>
-    <message>
-        <source>Browse...</source>
-        <translation>Telusuri...</translation>
-    </message>
-    <message>
-        <source>Save to</source>
-        <translation>Simpan ke</translation>
-    </message>
-    <message>
-        <source>Whole clip</source>
-        <translation>Seluruh klip</translation>
-    </message>
-    <message>
-        <source>A-B marks</source>
-        <translation>Tanda A-B</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <translation>Rentang</translation>
-    </message>
-    <message>
-        <source>First frame number</source>
-        <translation>Nomor frame pertama</translation>
-    </message>
-    <message>
-        <source>Apply the colour view</source>
-        <translation>Terapkan tampilan warna</translation>
-    </message>
-    <message>
-        <source>Apply the LUT: %1</source>
-        <translation>Terapkan LUT: %1</translation>
-    </message>
-    <message>
-        <source>Apply the colour view: %1</source>
-        <translation>Terapkan tampilan warna: %1</translation>
-    </message>
-    <message>
-        <source>Colour</source>
-        <translation>Warna</translation>
-    </message>
-    <message>
-        <source>No grade</source>
-        <translation>Tanpa grade</translation>
-    </message>
-    <message>
-        <source>Bake the grade: %1</source>
-        <translation>Tanamkan grade: %1</translation>
-    </message>
-    <message>
-        <source>Grade</source>
-        <translation>Grade</translation>
-    </message>
-    <message>
-        <source>Include audio</source>
-        <translation>Sertakan audio</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <translation>Audio</translation>
-    </message>
-    <message>
-        <source>Burn in subtitles (with the current subtitle style)</source>
-        <translation>Tanamkan subtitle (dengan gaya subtitle saat ini)</translation>
-    </message>
-    <message>
-        <source>Subtitles</source>
-        <translation>Subtitle</translation>
-    </message>
-    <message>
-        <source>Folder for the frames</source>
-        <translation>Folder untuk frame</translation>
-    </message>
-    <message>
-        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
-        <translation>Frame ditulis sebagai name.####.ext, dimulai dari nomor frame pertama.</translation>
-    </message>
-</context>
-<context>
     <name>ExportPresets</name>
     <message>
         <source>Video</source>
@@ -381,6 +290,26 @@
         <source>Exported, but the last frame&apos;s duration could not be set: %1</source>
         <translation>Diekspor, tetapi durasi frame terakhir tidak dapat diatur: %1</translation>
     </message>
+    <message>
+        <source>Rendered %1</source>
+        <translation>Selesai dirender: %1</translation>
+    </message>
+    <message>
+        <source>Render cancelled</source>
+        <translation>Render dibatalkan</translation>
+    </message>
+    <message>
+        <source>Choose a video format to render to</source>
+        <translation>Pilih format video untuk dirender</translation>
+    </message>
+    <message>
+        <source>Cannot open %1: %2</source>
+        <translation>Tidak dapat membuka %1: %2</translation>
+    </message>
+    <message>
+        <source>Render failed: %1</source>
+        <translation>Render gagal: %1</translation>
+    </message>
 </context>
 <context>
     <name>Grade</name>
@@ -602,10 +531,6 @@ File asli dipindahkan ke Recycle Bin.</translation>
     <message>
         <source>Move File to Recycle Bin</source>
         <translation>Pindahkan File ke Recycle Bin</translation>
-    </message>
-    <message>
-        <source>&amp;Export...</source>
-        <translation>&amp;Ekspor...</translation>
     </message>
     <message>
         <source>&amp;Save</source>
@@ -1106,6 +1031,50 @@ File asli dipindahkan ke Recycle Bin.</translation>
         <source>Zoom &amp;Out</source>
         <translation>Perke&amp;cil</translation>
     </message>
+    <message>
+        <source>Edit &amp; Render</source>
+        <translation>Edit &amp; Render</translation>
+    </message>
+    <message>
+        <source>&amp;Render Video...</source>
+        <translation>&amp;Render Video...</translation>
+    </message>
+    <message>
+        <source>Set &amp;In Point</source>
+        <translation>Atur Titik &amp;In</translation>
+    </message>
+    <message>
+        <source>Set &amp;Out Point</source>
+        <translation>Atur Titik &amp;Out</translation>
+    </message>
+    <message>
+        <source>&amp;Clear In and Out</source>
+        <translation>&amp;Hapus In dan Out</translation>
+    </message>
+    <message>
+        <source>Cu&amp;t Clip at Playhead</source>
+        <translation>Po&amp;tong Klip di Playhead</translation>
+    </message>
+    <message>
+        <source>&amp;Merge Selected Clips</source>
+        <translation>&amp;Gabungkan Klip Terpilih</translation>
+    </message>
+    <message>
+        <source>&amp;Remove Selected Clips</source>
+        <translation>&amp;Hapus Klip Terpilih</translation>
+    </message>
+    <message>
+        <source>Render &amp;In and Out...</source>
+        <translation>Render &amp;In sampai Out...</translation>
+    </message>
+    <message>
+        <source>Render Selecte&amp;d...</source>
+        <translation>Render Terpili&amp;h...</translation>
+    </message>
+    <message>
+        <source>Render S&amp;helf...</source>
+        <translation>Render R&amp;ak...</translation>
+    </message>
 </context>
 <context>
     <name>ImageDecoder</name>
@@ -1218,10 +1187,6 @@ File asli dipindahkan ke Recycle Bin.</translation>
     <message>
         <source>Fit the whole picture in the window</source>
         <translation>Paskan seluruh gambar di jendela</translation>
-    </message>
-    <message>
-        <source>Playlist</source>
-        <translation>Playlist</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1495,10 +1460,6 @@ File asli dipindahkan ke Recycle Bin.</translation>
     <message>
         <source>Open a clip first</source>
         <translation>Buka klip terlebih dahulu</translation>
-    </message>
-    <message>
-        <source>An export is already running</source>
-        <translation>Ekspor sedang berjalan</translation>
     </message>
     <message>
         <source>Exporting %1...</source>
@@ -1888,6 +1849,90 @@ Tutup dan buang grade-nya?</translation>
         <source>Chapter %1</source>
         <translation>Bab %1</translation>
     </message>
+    <message>
+        <source>Shelf</source>
+        <translation>Rak</translation>
+    </message>
+    <message>
+        <source>&amp;Edit</source>
+        <translation>&amp;Edit</translation>
+    </message>
+    <message>
+        <source>Coreplay did not open this link</source>
+        <translation>Coreplay tidak membuka tautan ini</translation>
+    </message>
+    <message>
+        <source>Rendering %1...</source>
+        <translation>Merender %1...</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>Render</translation>
+    </message>
+    <message>
+        <source>In: %1</source>
+        <translation>In: %1</translation>
+    </message>
+    <message>
+        <source>Out: %1</source>
+        <translation>Out: %1</translation>
+    </message>
+    <message>
+        <source>In and out cleared</source>
+        <translation>In dan out dihapus</translation>
+    </message>
+    <message>
+        <source>Play a clip from the shelf to cut it</source>
+        <translation>Putar klip dari rak untuk memotongnya</translation>
+    </message>
+    <message>
+        <source>Cannot cut at the start or end of a clip</source>
+        <translation>Tidak dapat memotong di awal atau akhir klip</translation>
+    </message>
+    <message>
+        <source>Cut at %1</source>
+        <translation>Dipotong di %1</translation>
+    </message>
+    <message>
+        <source>Select two or more clips on the shelf (Ctrl+click), then merge</source>
+        <translation>Pilih dua klip atau lebih di rak (Ctrl+klik), lalu gabungkan</translation>
+    </message>
+    <message>
+        <source>Merged %1 clips</source>
+        <translation>%1 klip digabungkan</translation>
+    </message>
+    <message>
+        <source>Select clips on the shelf to remove</source>
+        <translation>Pilih klip di rak yang akan dihapus</translation>
+    </message>
+    <message>
+        <source>Removed %1 clip(s) from the shelf</source>
+        <translation>%1 klip dihapus dari rak</translation>
+    </message>
+    <message>
+        <source>No in / out points (I / O): the whole piece that plays.</source>
+        <translation>Tidak ada titik in / out (I / O): seluruh potongan yang sedang diputar.</translation>
+    </message>
+    <message>
+        <source>%1, from %2 to %3 (%4 s)</source>
+        <translation>%1, dari %2 sampai %3 (%4 d)</translation>
+    </message>
+    <message>
+        <source>%1 clip(s) selected on the shelf (%2 piece(s)), one after the other</source>
+        <translation>%1 klip dipilih di rak (%2 potongan), berurutan</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf: %1 clip(s), %2 piece(s), one after the other</source>
+        <translation>Semua klip di rak: %1 klip, %2 potongan, berurutan</translation>
+    </message>
+    <message>
+        <source>A render is already running</source>
+        <translation>Render sedang berjalan</translation>
+    </message>
+    <message>
+        <source>Nothing to render</source>
+        <translation>Tidak ada yang dirender</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2057,6 +2102,20 @@ Tutup dan buang grade-nya?</translation>
         <source>Playlist</source>
         <translation>Playlist</translation>
     </message>
+    <message numerus="yes">
+        <source>(%n pieces)</source>
+        <translation>
+            <numerusform>(%n potongan)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>end</source>
+        <translation>akhir</translation>
+    </message>
+    <message>
+        <source>&amp;Merge</source>
+        <translation>&amp;Gabungkan</translation>
+    </message>
 </context>
 <context>
     <name>QAbstractSpinBox</name>
@@ -2212,6 +2271,245 @@ Tutup dan buang grade-nya?</translation>
     <message>
         <source>Select All</source>
         <translation>Pilih Semua</translation>
+    </message>
+</context>
+<context>
+    <name>RenderDialog</name>
+    <message>
+        <source>Source</source>
+        <translation>Sumber</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Kustom</translation>
+    </message>
+    <message>
+        <source>quality %1</source>
+        <translation>kualitas %1</translation>
+    </message>
+    <message>
+        <source>source size</source>
+        <translation>ukuran sumber</translation>
+    </message>
+    <message>
+        <source>source fps</source>
+        <translation>fps sumber</translation>
+    </message>
+    <message>
+        <source>Render Video</source>
+        <translation>Render Video</translation>
+    </message>
+    <message>
+        <source>Render In and Out</source>
+        <translation>Render In sampai Out</translation>
+    </message>
+    <message>
+        <source>Render Selected</source>
+        <translation>Render Terpilih</translation>
+    </message>
+    <message>
+        <source>Render Shelf</source>
+        <translation>Render Rak</translation>
+    </message>
+    <message>
+        <source>The playing clip between its in and out points (I / O)</source>
+        <translation>Klip yang diputar, di antara titik in dan out-nya (I / O)</translation>
+    </message>
+    <message>
+        <source>The clips selected on the shelf, one after the other</source>
+        <translation>Klip yang dipilih di rak, berurutan</translation>
+    </message>
+    <message>
+        <source>Every clip on the shelf, one after the other</source>
+        <translation>Semua klip di rak, berurutan</translation>
+    </message>
+    <message>
+        <source>— %1 —</source>
+        <translation>— %1 —</translation>
+    </message>
+    <message>
+        <source>Format and codec</source>
+        <translation>Format dan codec</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Telusuri...</translation>
+    </message>
+    <message>
+        <source>Save to</source>
+        <translation>Simpan ke</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Constant quality</source>
+        <translation>Kualitas konstan</translation>
+    </message>
+    <message>
+        <source>Target bitrate</source>
+        <translation>Target bitrate</translation>
+    </message>
+    <message>
+        <source>Rate control</source>
+        <translation>Kontrol rate</translation>
+    </message>
+    <message>
+        <source>Best</source>
+        <translation>Terbaik</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Tinggi</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Sedang</translation>
+    </message>
+    <message>
+        <source>Low (small file)</source>
+        <translation>Rendah (file kecil)</translation>
+    </message>
+    <message>
+        <source>Quality</source>
+        <translation>Kualitas</translation>
+    </message>
+    <message>
+        <source>Bitrate</source>
+        <translation>Bitrate</translation>
+    </message>
+    <message>
+        <source>Fastest</source>
+        <translation>Tercepat</translation>
+    </message>
+    <message>
+        <source>Faster</source>
+        <translation>Lebih cepat</translation>
+    </message>
+    <message>
+        <source>Very fast</source>
+        <translation>Sangat cepat</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Cepat</translation>
+    </message>
+    <message>
+        <source>Somewhat fast</source>
+        <translation>Agak cepat</translation>
+    </message>
+    <message>
+        <source>Slow</source>
+        <translation>Lambat</translation>
+    </message>
+    <message>
+        <source>Slower</source>
+        <translation>Lebih lambat</translation>
+    </message>
+    <message>
+        <source>Slowest (smallest file)</source>
+        <translation>Paling lambat (file terkecil)</translation>
+    </message>
+    <message>
+        <source>Encoder speed</source>
+        <translation>Kecepatan encoder</translation>
+    </message>
+    <message>
+        <source>Resolution</source>
+        <translation>Resolusi</translation>
+    </message>
+    <message>
+        <source>Fit (black bars)</source>
+        <translation>Pas (bilah hitam)</translation>
+    </message>
+    <message>
+        <source>Fill (crop the edges)</source>
+        <translation>Isi (potong tepi)</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Regangkan</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Bentuk</translation>
+    </message>
+    <message>
+        <source>Frame rate</source>
+        <translation>Frame rate</translation>
+    </message>
+    <message>
+        <source>First frame number</source>
+        <translation>Nomor frame pertama</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Include sound</source>
+        <translation>Sertakan suara</translation>
+    </message>
+    <message>
+        <source>Audio bitrate</source>
+        <translation>Bitrate audio</translation>
+    </message>
+    <message>
+        <source>Format&apos;s own</source>
+        <translation>Bawaan format</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Sample rate</translation>
+    </message>
+    <message>
+        <source>Colour and subtitles</source>
+        <translation>Warna dan subtitle</translation>
+    </message>
+    <message>
+        <source>Bake each clip&apos;s colour grade</source>
+        <translation>Terapkan grade warna tiap klip</translation>
+    </message>
+    <message>
+        <source>Apply the LUT / colour view (none is on)</source>
+        <translation>Terapkan LUT / tampilan warna (tidak ada yang aktif)</translation>
+    </message>
+    <message>
+        <source>Burn in subtitles (with the current subtitle style)</source>
+        <translation>Tanamkan subtitle (dengan gaya subtitle saat ini)</translation>
+    </message>
+    <message>
+        <source>Render</source>
+        <translation>Render</translation>
+    </message>
+    <message>
+        <source>Folder for the frames</source>
+        <translation>Folder untuk frame</translation>
+    </message>
+    <message>
+        <source>This format&apos;s quality is set by its profile.</source>
+        <translation>Kualitas format ini diatur oleh profilnya.</translation>
+    </message>
+    <message>
+        <source>Needs an NVIDIA graphics card.</source>
+        <translation>Memerlukan kartu grafis NVIDIA.</translation>
+    </message>
+    <message>
+        <source>Frames are written as name.####.ext, starting at the first frame number.</source>
+        <translation>Frame ditulis sebagai name.####.ext, dimulai dari nomor frame pertama.</translation>
+    </message>
+    <message>
+        <source>Every clip is scaled to one picture size and frame rate, so the result plays as one movie.</source>
+        <translation>Setiap klip diubah ke satu ukuran gambar dan frame rate, sehingga hasilnya diputar sebagai satu film.</translation>
+    </message>
+    <message>
+        <source>Apply the LUT: %1</source>
+        <translation>Terapkan LUT: %1</translation>
+    </message>
+    <message>
+        <source>Apply the colour view: %1</source>
+        <translation>Terapkan tampilan warna: %1</translation>
     </message>
 </context>
 <context>

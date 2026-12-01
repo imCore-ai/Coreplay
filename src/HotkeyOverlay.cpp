@@ -16,6 +16,7 @@ namespace {
 QString groupOf(const QString& id) {
     if (id.startsWith("file.")) return "File";
     if (id.startsWith("play.") || id.startsWith("nav.")) return "Playback";
+    if (id.startsWith("edit.") || id.startsWith("render.")) return "Edit & Render";
     if (id.startsWith("compare.")) return "A/B Compare";
     if (id.startsWith("pns.")) return "Pan & Scan";
     if (id == "view.grading") return "Image";  // in the Image menu
@@ -26,6 +27,7 @@ QString groupOf(const QString& id) {
 }
 // Group titles: English here (they are the keys of groupOf), translated when shown.
 const QStringList kOrder = {QT_TRANSLATE_NOOP("Hotkeys", "Playback"),
+                            QT_TRANSLATE_NOOP("Hotkeys", "Edit & Render"),
                             QT_TRANSLATE_NOOP("Hotkeys", "File"),
                             QT_TRANSLATE_NOOP("Hotkeys", "View"),
                             QT_TRANSLATE_NOOP("Hotkeys", "A/B Compare"),

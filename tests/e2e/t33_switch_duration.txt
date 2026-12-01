@@ -1,0 +1,32 @@
+# Switching to a clip of the same length and frame rate (here while it is queued for gapless
+# play) keeps its length and frame number: mpv reports a property only when it differs from
+# what it reported before, so the engine must not forget the values it was told.
+open $MEDIA/gap_a.mp4|$MEDIA/gap_b.mp4|$MEDIA/cmp_red.mp4
+until engine == mpv 5000
+until duration ~ 3 3000
+wait 2000
+action nav.next
+until playlist.current == 1 3000
+mpvset pause yes
+until paused == true 2000
+mpvset time-pos 1.2
+wait 1500
+expect title has gap_b
+expect duration ~ 3
+expect frame > 0
+expect fps.rational == 24000/1001
+expect media.w == 1280
+expect media.h == 720
+# again, from the shelf, to the first clip (same length and rate once more)
+shelf play 0
+until title has gap_a 3000
+mpvset pause yes
+until paused == true 2000
+mpvset time-pos 2.0
+wait 1000
+expect duration ~ 3
+expect frame > 0
+# a clip of another length still gets its own
+shelf play 2
+until title has cmp_red 3000
+until duration ~ 2 3000
