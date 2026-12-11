@@ -214,6 +214,12 @@ QImage Thumbnailer::grab(const Req& r) {
                              {MPV_RENDER_PARAM_SW_POINTER, buf.data()},
                              {MPV_RENDER_PARAM_INVALID, nullptr}};
     if (mpv_render_context_render(rc_, rp) < 0) return {};
+    // rgb0 leaves the 4th byte 0; some Qt paint paths read it as alpha (a see-through,
+    // blown-out picture), so make every pixel opaque.
+    for (int y = 0; y < h; ++y) {
+        unsigned char* px = buf.data() + size_t(y) * stride;
+        for (int x = 0; x < w; ++x) px[size_t(x) * 4 + 3] = 0xFF;
+    }
     QImage img(buf.data(), w, h, int(stride), QImage::Format_RGBX8888);
     return img.copy();
 }
