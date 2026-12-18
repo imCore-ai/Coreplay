@@ -1933,6 +1933,10 @@ Fechar e perder as correções?</translation>
         <source>Nothing to render</source>
         <translation>Nada para renderizar</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>Mudo: ativado (M para ligar o som)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Fechar e perder as correções?</translation>
     <message>
         <source> (external)</source>
         <translation> (externo)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>Sem som: não foi possível abrir o dispositivo de som</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>Sem som: não foi possível abrir o dispositivo de som (%1)</translation>
     </message>
 </context>
 <context>

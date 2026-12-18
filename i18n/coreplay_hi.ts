@@ -1933,6 +1933,10 @@ Close and lose the grades?</source>
         <source>Nothing to render</source>
         <translation>रेंडर करने को कुछ नहीं</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>म्यूट: चालू (आवाज़ चालू करने के लिए M दबाएँ)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Close and lose the grades?</source>
     <message>
         <source> (external)</source>
         <translation> (बाहरी)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>कोई आवाज़ नहीं: साउंड डिवाइस नहीं खुल सका</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>कोई आवाज़ नहीं: साउंड डिवाइस नहीं खुल सका (%1)</translation>
     </message>
 </context>
 <context>

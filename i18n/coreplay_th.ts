@@ -1933,6 +1933,10 @@ Close and lose the grades?</source>
         <source>Nothing to render</source>
         <translation>ไม่มีอะไรให้เรนเดอร์</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>ปิดเสียง: เปิด (กด M เพื่อเปิดเสียง)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Close and lose the grades?</source>
     <message>
         <source> (external)</source>
         <translation> (ภายนอก)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>ไม่มีเสียง: เปิดอุปกรณ์เสียงไม่ได้</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>ไม่มีเสียง: เปิดอุปกรณ์เสียงไม่ได้ (%1)</translation>
     </message>
 </context>
 <context>

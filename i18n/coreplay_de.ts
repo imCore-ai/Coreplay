@@ -1933,6 +1933,10 @@ Schließen und das Grading verwerfen?</translation>
         <source>Nothing to render</source>
         <translation>Nichts zu rendern</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>Stumm: Ein (M schaltet den Ton ein)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Schließen und das Grading verwerfen?</translation>
     <message>
         <source> (external)</source>
         <translation> (extern)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>Kein Ton: Das Audiogerät konnte nicht geöffnet werden</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>Kein Ton: Das Audiogerät konnte nicht geöffnet werden (%1)</translation>
     </message>
 </context>
 <context>

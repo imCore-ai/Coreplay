@@ -1,0 +1,31 @@
+# Sound: mute is kept between sessions, so a file that opens muted says so on the picture;
+# the keyboard's own mute and volume keys are the system's, not Coreplay's; and a sound
+# device that will not open says "No sound" instead of playing silently. Windows (wasapi).
+open $MEDIA/h264_23976.mp4
+until engine == mpv 3000
+expect mpv.ao == null
+key M
+until mpv.mute == yes 1000
+# a file that opens while muted shows it
+open $MEDIA/h264_23976.mp4
+until osd has Mute: On (M to turn the sound on) 3000
+until mpv.mute == yes 1000
+# the keyboard's mute and volume keys leave Coreplay alone
+realkey Volume Mute
+wait 200
+expect muted == true
+realkey Volume Down
+wait 200
+expect volume == 100
+# M still unmutes, through the same input path
+realkey M
+until muted == false 1000
+until mpv.mute == no 1000
+realkey M
+until mpv.mute == yes 1000
+# a sound device that cannot open: "No sound" on the picture (muted, so silent either way)
+mpvset ao wasapi
+mpvset audio-device wasapi/{00000000-0000-0000-0000-000000000000}
+open $MEDIA/h264_23976.mp4
+until osd has No sound: the sound device could not be opened 5000
+state

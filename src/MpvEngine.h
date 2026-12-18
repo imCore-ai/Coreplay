@@ -154,4 +154,5 @@ private:
     void syncCompareView();
     int expectStarts_ = 0;       // file starts that come from open(), not from the queue
     QString lastLog_;
+    QString lastAoError_;  // the sound device's own last error, for the "no sound" message
 };

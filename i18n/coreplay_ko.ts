@@ -1933,6 +1933,10 @@ Close and lose the grades?</source>
         <source>Nothing to render</source>
         <translation>렌더링할 항목이 없습니다</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>음소거: 켬 (M을 누르면 소리가 켜집니다)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Close and lose the grades?</source>
     <message>
         <source> (external)</source>
         <translation> (외부)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>소리 없음: 사운드 장치를 열 수 없습니다</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>소리 없음: 사운드 장치를 열 수 없습니다 (%1)</translation>
     </message>
 </context>
 <context>

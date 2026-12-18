@@ -1933,6 +1933,10 @@ Tutup dan buang grade-nya?</translation>
         <source>Nothing to render</source>
         <translation>Tidak ada yang dirender</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>Bisu: aktif (tekan M untuk menyalakan suara)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Tutup dan buang grade-nya?</translation>
     <message>
         <source> (external)</source>
         <translation> (eksternal)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>Tidak ada suara: perangkat suara tidak dapat dibuka</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>Tidak ada suara: perangkat suara tidak dapat dibuka (%1)</translation>
     </message>
 </context>
 <context>

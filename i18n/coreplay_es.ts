@@ -1933,6 +1933,10 @@ Close and lose the grades?</source>
         <source>Nothing to render</source>
         <translation>Nada que renderizar</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>Silencio: activado (M para activar el sonido)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Close and lose the grades?</source>
     <message>
         <source> (external)</source>
         <translation> (externo)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>Sin sonido: no se pudo abrir el dispositivo de sonido</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>Sin sonido: no se pudo abrir el dispositivo de sonido (%1)</translation>
     </message>
 </context>
 <context>

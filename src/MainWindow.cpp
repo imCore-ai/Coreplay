@@ -1102,6 +1102,10 @@ void MainWindow::connectEngine(Engine* e) {
         if (e == seq_ && !seq_->fpsFromFile())
             osd_->showMessage(tr("No frame rate in the file header: playing at %1 fps (Image > Sequence Frame Rate)")
                                   .arg(seq_->fps().value(), 0, 'f', 3), 5000);
+        // Mute is kept between sessions: say so on the picture, or a muted start reads as a
+        // file with no sound (the speaker button is out of sight in full screen).
+        else if (muted_ && e != seq_)
+            osd_->showMessage(tr("Mute: On (M to turn the sound on)"), 3000);
     });
 }
 

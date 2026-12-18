@@ -1933,6 +1933,10 @@ Tutup dan buang gred?</translation>
         <source>Nothing to render</source>
         <translation>Tiada apa untuk dirender</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>Senyap: hidup (tekan M untuk menghidupkan bunyi)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Tutup dan buang gred?</translation>
     <message>
         <source> (external)</source>
         <translation> (luaran)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>Tiada bunyi: peranti bunyi tidak dapat dibuka</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>Tiada bunyi: peranti bunyi tidak dapat dibuka (%1)</translation>
     </message>
 </context>
 <context>

@@ -131,9 +131,13 @@ const std::vector<HotkeyDef>& defaults() {
         {"pns.rotatezp", QT_TRANSLATE_NOOP("Hotkeys", "Rotate Clockwise"), {k(C | Qt::Key_Right), k(A | K | Qt::Key_1)}},
         {"pns.rotatezm", QT_TRANSLATE_NOOP("Hotkeys", "Rotate Counter-clockwise"), {k(C | Qt::Key_Left), k(A | K | Qt::Key_3)}},
         // Audio / subtitles
-        {"vol.up", QT_TRANSLATE_NOOP("Hotkeys", "Volume &Up"), {k(Qt::Key_Up), k(Qt::Key_VolumeUp)}},
-        {"vol.down", QT_TRANSLATE_NOOP("Hotkeys", "Volume &Down"), {k(Qt::Key_Down), k(Qt::Key_VolumeDown)}},
-        {"vol.mute", QT_TRANSLATE_NOOP("Hotkeys", "&Mute"), {k(Qt::Key_M), k(Qt::Key_VolumeMute)}},  // MPC-HC: Ctrl+M (Coreplay: merge clips)
+        // Not the keyboard's own Volume Up / Down / Mute keys: the system already acts on them,
+        // and Coreplay acting too put the two out of step. Its mute is kept between sessions, so
+        // one mute-key press while Coreplay was in front, the next with another window in front,
+        // left the system playing and Coreplay silent on every later start.
+        {"vol.up", QT_TRANSLATE_NOOP("Hotkeys", "Volume &Up"), {k(Qt::Key_Up)}},
+        {"vol.down", QT_TRANSLATE_NOOP("Hotkeys", "Volume &Down"), {k(Qt::Key_Down)}},
+        {"vol.mute", QT_TRANSLATE_NOOP("Hotkeys", "&Mute"), {k(Qt::Key_M)}},  // MPC-HC: Ctrl+M (Coreplay: merge clips)
         {"stream.audionext", QT_TRANSLATE_NOOP("Hotkeys", "Next Audio Track"), {k(Qt::Key_A)}},
         {"stream.audioprev", QT_TRANSLATE_NOOP("Hotkeys", "Previous Audio Track"), {k(S | Qt::Key_A)}},
         {"stream.subnext", QT_TRANSLATE_NOOP("Hotkeys", "Next Subtitle"), {k(Qt::Key_S)}},

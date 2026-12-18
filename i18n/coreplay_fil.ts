@@ -1933,6 +1933,10 @@ Isara at mawala ang mga grade?</translation>
         <source>Nothing to render</source>
         <translation>Walang ire-render</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>Mute: Naka-on (pindutin ang M para buksan ang tunog)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Isara at mawala ang mga grade?</translation>
     <message>
         <source> (external)</source>
         <translation> (external)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>Walang tunog: hindi mabuksan ang sound device</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>Walang tunog: hindi mabuksan ang sound device (%1)</translation>
     </message>
 </context>
 <context>

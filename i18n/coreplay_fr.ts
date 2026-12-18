@@ -1933,6 +1933,10 @@ Fermer et perdre les étalonnages ?</translation>
         <source>Nothing to render</source>
         <translation>Rien à rendre</translation>
     </message>
+    <message>
+        <source>Mute: On (M to turn the sound on)</source>
+        <translation>Muet : activé (M pour rétablir le son)</translation>
+    </message>
 </context>
 <context>
     <name>MovFix</name>
@@ -2034,6 +2038,14 @@ Fermer et perdre les étalonnages ?</translation>
     <message>
         <source> (external)</source>
         <translation> (externe)</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened</source>
+        <translation>Pas de son : impossible d'ouvrir le périphérique audio</translation>
+    </message>
+    <message>
+        <source>No sound: the sound device could not be opened (%1)</source>
+        <translation>Pas de son : impossible d'ouvrir le périphérique audio (%1)</translation>
     </message>
 </context>
 <context>

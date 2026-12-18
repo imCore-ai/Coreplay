@@ -457,6 +457,19 @@ void MpvEngine::drainEvents() {
                 // skip damaged or empty data and go on ("missing picture in access unit" on
                 // an ordinary H.264 movie). The movie plays; showing it read as a failure.
                 const bool parserNote = prefix == "ffmpeg" && text.startsWith("NULL:");
+                // The sound device would not open (in use, unplugged, a Bluetooth or HDMI device
+                // asleep): mpv plays on with no sound. Say so in plain words, with the device's
+                // own reason, so a silent file is not taken for a file with no sound.
+                if (prefix.startsWith("ao") && m->log_level <= MPV_LOG_LEVEL_ERROR && !text.isEmpty())
+                    lastAoError_ = text;
+                if (prefix == "cplayer" && text.contains("audio device") && text.contains("no sound")) {
+                    emit message(lastAoError_.isEmpty()
+                                     ? tr("No sound: the sound device could not be opened")
+                                     : tr("No sound: the sound device could not be opened (%1)").arg(lastAoError_));
+                    lastAoError_.clear();
+                    lastLog_ = QString("[%1] %2").arg(QString::fromUtf8(m->prefix), text);
+                    break;
+                }
                 if (m->log_level <= MPV_LOG_LEVEL_ERROR && actionable && !parserNote && !text.isEmpty() &&
                     !text.contains(hwProbe))
                     emit message(QString("%1: %2").arg(QString::fromUtf8(m->prefix), text));
