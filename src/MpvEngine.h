@@ -1,11 +1,18 @@
 #pragma once
 #include <QOpenGLExtraFunctions>
+#include <array>
+#include <chrono>
 #include <QOpenGLWidget>
 #include <QPointer>
 
 #include "Compare.h"
 #include "Engine.h"
 #include "Grade.h"
+
+// A steady clock in ms, the same in every class (QElapsedTimer starts at its own zero).
+inline qint64 steadyMs() {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
 
 struct mpv_handle;
 struct mpv_render_context;
@@ -22,6 +29,9 @@ public:
     const CompareView& compare() const { return cmp_; }
     bool software() const { return software_; }   // drawn by software OpenGL (fast scaling on)
     void setTransform(const ViewTransform& t) { xf_ = t; update(); }
+    // The longest time (ms) between two new frames that reached the screen in [from, to]
+    // (steadyMs): a stop in playback, as seen. -1 when fewer than two frames were shown.
+    qint64 longestFrameGap(qint64 from, qint64 to) const;
 
 signals:
     void doubleClicked();
@@ -52,6 +62,9 @@ private:
     mpv_handle* mpv_;
     mpv_render_context* render_ = nullptr;
     bool afterDouble_ = false;
+    bool newFrame_ = false;                 // mpv gave a new frame: the next swap shows it
+    std::array<qint64, 512> shown_{};       // steadyMs of the last frames shown (a ring)
+    size_t shownCount_ = 0;
 };
 
 class MpvEngine : public Engine {

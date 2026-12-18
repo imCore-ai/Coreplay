@@ -300,6 +300,7 @@ private:
     qint64 lastPosWall_ = -1;
     double lastPos_ = 0, lastDur_ = 0;
     qint64 switchOldEnd_ = -1;        // wall time the old clip's last frame ended
+    qint64 switchAt_ = -1;            // steadyMs of a switch made while playing
     QString switchMode_, lastSwitch_;
     bool wasMaximized_ = false;
     bool warmedUp_ = false;

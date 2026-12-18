@@ -1,6 +1,9 @@
 # Clips on the shelf play into each other with no stop, as one movie: a cut clip's two pieces,
 # the next clip, the loop back to the first clip, and the pieces of a merged block.
-# switch.last = "<mode> <ms>"; switch.gapMs = the ms between one piece's end and the next's start.
+# switch.last = "<mode> <ms>"; switch.gapMs = the longest wait between two frames on the screen
+# around the change, less one frame (what a viewer sees as a stop). Under 100 ms is the
+# goal: a release takes a miss as a timing warning (a busy PC stops the screen too). Under
+# 300 ms blocks it: the stop this guards against was ~600 ms at every change.
 # While a clip changes, nothing polls the state (a poll reads mpv synchronously and would
 # itself stop the picture): fixed waits, then the checks, as in t19.
 open $MEDIA/gap_a.mp4|$MEDIA/gap_b.mp4
@@ -18,15 +21,18 @@ expect playlist.current == 1
 expect seg.in ~ 1.5
 expect switch.last has gapless
 expect switch.gapMs < 100
+expect switch.gapMs < 300
 wait 1500
 expect playlist.current == 2
 expect switch.last has gapless
 expect switch.gapMs < 100
+expect switch.gapMs < 300
 # the end of the shelf goes on to its start (loop is on): no stop either
 wait 3000
 expect playlist.current == 0
 expect switch.last has gapless
 expect switch.gapMs < 100
+expect switch.gapMs < 300
 # a merged block (the second piece and gap_b): its pieces play into each other
 mpvset pause yes
 until paused == true 2000
@@ -39,3 +45,4 @@ expect seg.index == 1
 expect title has gap_b
 expect switch.last has gapless
 expect switch.gapMs < 100
+expect switch.gapMs < 300

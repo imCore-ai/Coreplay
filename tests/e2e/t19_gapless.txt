@@ -1,6 +1,9 @@
 # Playlist clips follow each other with no stop: movie -> movie and sequence ->
 # sequence go on inside the engine ("gapless"); a movie -> sequence change reopens.
-# switch.last = "<mode> <ms>": the gap between one clip's end and the next one's start.
+# switch.last = "<mode> <ms>"; switch.gapMs = the longest wait between two frames on the screen
+# around the change, less one frame (what a viewer sees as a stop). Under 100 ms is the
+# goal: a release takes a miss as a timing warning (a busy PC stops the screen too). Under
+# 300 ms blocks it: the stop this guards against was ~600 ms at every change.
 # The checks are made after the switch: polling the state reads mpv synchronously.
 open $MEDIA/gap_a.mp4|$MEDIA/gap_b.mp4|$MEDIA/png_seq/comp.0001.png|$MEDIA/tif_seq/plate.1001.tif
 until engine == mpv 3000
@@ -10,6 +13,7 @@ expect title == gap_b.mp4 - Coreplay
 expect switch.last has gapless
 # no stop between two movies (it was ~0.6 s: reads of mpv on the GUI thread at the file change)
 expect switch.gapMs < 100
+expect switch.gapMs < 300
 state
 until playlist.current == 2 6000
 until engine == seq 3000

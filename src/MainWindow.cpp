@@ -1200,11 +1200,15 @@ void MainWindow::showLinkRefused() {
 
 void MainWindow::markSwitch(const char* mode) {
     switchMode_ = mode;
+    // The mode at once, the ms when measured: a switch is never reported with the last one's text.
+    lastSwitch_ = mode;
     // Where the old clip's last frame ended on the wall clock (only when it played to its end).
     const double end = segOut_ >= 0 ? segOut_ : lastDur_;   // a cut piece ends at its out point
     switchOldEnd_ = lastPosWall_ >= 0 && end > 0 && end - lastPos_ < 0.5
                         ? lastPosWall_ + qint64((end - lastPos_) * 1000.0 / std::max(0.01, rate_))
                         : -1;
+    // A movie's gap is measured on the screen (testState) when the switch came during play.
+    switchAt_ = cur_ && !cur_->paused() ? steadyMs() : -1;
     lastPosWall_ = -1;
 }
 
@@ -3268,6 +3272,16 @@ QVariantMap MainWindow::testState() const {
     m["info.metadata"] = cur_ ? cur_->metadata().size() : 0;
     m["switch.last"] = lastSwitch_;
     m["switch.gapMs"] = lastSwitch_.section(' ', 1).toInt();
+    // A movie switch is measured on the screen: the longest wait between two shown frames
+    // around it, less one frame. The estimate above times mpv's position reports as they
+    // reach this thread, and at a file change this thread is busy with the new file (a late
+    // report read as a gap of 100+ ms that nobody saw).
+    if (switchAt_ >= 0 && mpv_ && cur_ == mpv_) {
+        const auto* view = static_cast<const MpvView*>(mpv_->view());
+        const qint64 longest = view->longestFrameGap(switchAt_ - 500, std::min(steadyMs(), switchAt_ + 1000));
+        const double fps = cur_->fps().valid() ? cur_->fps().value() : 24.0;
+        if (longest >= 0) m["switch.gapMs"] = qRound(longest - 1000.0 / fps);
+    }
     // Speed probes (perf reset clears them).
     if (seq_) {
         const auto [n, ns] = seq_->cache()->decodeStats();

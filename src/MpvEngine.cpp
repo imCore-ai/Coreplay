@@ -71,6 +71,10 @@ MpvView::MpvView(mpv_handle* mpv, QWidget* parent) : QOpenGLWidget(parent), mpv_
     // display instead of guessing.
     connect(this, &QOpenGLWidget::frameSwapped, this, [this] {
         if (render_) mpv_render_context_report_swap(render_);
+        if (newFrame_) {
+            newFrame_ = false;
+            shown_[shownCount_++ % shown_.size()] = steadyMs();
+        }
     });
 }
 
@@ -126,9 +130,23 @@ void MpvView::onUpdate(void* ctx) {
     // Called on an mpv thread.
     auto* self = static_cast<MpvView*>(ctx);
     QMetaObject::invokeMethod(self, [self] {
-        if (self->render_ && (mpv_render_context_update(self->render_) & MPV_RENDER_UPDATE_FRAME))
+        if (self->render_ && (mpv_render_context_update(self->render_) & MPV_RENDER_UPDATE_FRAME)) {
+            self->newFrame_ = true;
             self->update();
+        }
     }, Qt::QueuedConnection);
+}
+
+qint64 MpvView::longestFrameGap(qint64 from, qint64 to) const {
+    const size_t n = std::min(shownCount_, shown_.size());
+    qint64 prev = -1, longest = -1;
+    for (size_t i = shownCount_ - n; i < shownCount_; ++i) {
+        const qint64 t = shown_[i % shown_.size()];
+        if (t < from || t > to) continue;
+        if (prev >= 0) longest = std::max(longest, t - prev);
+        prev = t;
+    }
+    return longest;
 }
 
 void MpvView::setCompare(const CompareView& c, QSize packed) {
